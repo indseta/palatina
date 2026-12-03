@@ -590,12 +590,22 @@ button:is(.raised, .button-submit, .button-delete, .button-cancel),
     transition: background-color 0.2s;
 }
 
+@property --palatina-spotlight-progress {
+    syntax: "<number>";
+    inherits: false;
+    initial-value: 0;
+}
+
 .palatina-spotlight-fill {
+    --palatina-spotlight-edge: calc(var(--palatina-spotlight-progress) * (100% + 1px) - 1px);
+
     position: absolute;
     inset: 0;
-    background: var(--palatina-color-highlight);
-    transform: scaleX(0);
-    transform-origin: left;
+    background: linear-gradient(to right, var(--palatina-color-highlight) var(--palatina-spotlight-edge), transparent calc(var(--palatina-spotlight-edge) + 1px));
+}
+
+[dir="rtl"] .palatina-spotlight-fill {
+    background: linear-gradient(to left, var(--palatina-color-highlight) var(--palatina-spotlight-edge), transparent calc(var(--palatina-spotlight-edge) + 1px));
 }
 
 .palatina-spotlight-pager > .is-active .palatina-spotlight-fill {
@@ -604,7 +614,7 @@ button:is(.raised, .button-submit, .button-delete, .button-cancel),
 
 @keyframes palatina-spotlight-fill {
     to {
-        transform: scaleX(1);
+        --palatina-spotlight-progress: 1;
     }
 }
 
