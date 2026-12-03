@@ -1,6 +1,7 @@
 import { place } from "./place.js";
 
 const triggers = "button, select, [role='button'], [role='combobox']";
+const groups = ".MuiToolbar-dense > .MuiStack-root > .MuiButtonGroup-text";
 const recent = 1000;
 const anchors = new WeakMap();
 const state = {
@@ -9,7 +10,8 @@ const state = {
 };
 
 function remember(target) {
-    state.anchor = target?.closest?.(triggers) ?? null;
+    const trigger = target?.closest?.(triggers) ?? null;
+    state.anchor = trigger?.closest(groups) ?? trigger;
     state.time = performance.now();
     return;
 }
