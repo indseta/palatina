@@ -155,7 +155,7 @@ function click(event) {
         return;
     }
     const entry = state.items[state.index];
-    if (entry) {
+    if (entry && event.target.closest(".palatina-spotlight-body")) {
         open(entry);
     }
     return;
