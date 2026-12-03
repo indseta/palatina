@@ -17,27 +17,38 @@ function shift(slider) {
     return match ? Math.abs(Number(match[1])) : 0;
 }
 
+function side(element) {
+    return getComputedStyle(element).direction === "rtl" ? -1 : 1;
+}
+
+function travel(element) {
+    const end = Math.max(element.scrollWidth - element.clientWidth, 0);
+    return Math.min(Math.max(side(element) * element.scrollLeft, 0), end);
+}
+
 function offset(slider) {
-    const left = Math.abs(slider.scrollLeft);
+    const distance = travel(slider);
     const end = slider.scrollWidth - slider.clientWidth;
-    const sign = Math.sign(slider.scrollLeft);
-    if (end - left < 1) {
-        return sign * end;
+    if (distance < 1) {
+        return 0;
     }
-    return sign * (left < 1 ? 0 : left);
+    if (end - distance < 1) {
+        return side(slider) * end;
+    }
+    return side(slider) * distance;
 }
 
 function place(slider, item) {
-    const side = getComputedStyle(slider).direction === "rtl" ? -1 : 1;
+    const sign = side(slider);
     const outer = slider.getBoundingClientRect();
     const inner = item.getBoundingClientRect();
-    const near = side < 0 ? outer.right - inner.right : inner.left - outer.left;
+    const near = sign < 0 ? outer.right - inner.right : inner.left - outer.left;
     const visible = slider.clientWidth;
-    const start = side * (near + Math.abs(slider.scrollLeft));
+    const start = sign * (near + travel(slider));
     return {
         start: start,
-        center: start + side * (inner.width - visible) / 2,
-        end: start + side * (inner.width - visible),
+        center: start + sign * (inner.width - visible) / 2,
+        end: start + sign * (inner.width - visible),
         size: inner.width,
         isVisible: near >= 0 && near + inner.width <= visible
     };
@@ -213,7 +224,7 @@ function measure(scroller) {
     native(scroller);
     const visible = slider.clientWidth;
     const size = slider.scrollWidth;
-    const position = Math.abs(offset(slider)) + Math.abs(scroller.scrollLeft) + shift(slider);
+    const position = Math.abs(offset(slider)) + travel(scroller) + shift(slider);
     const scrolls = size > visible + slack;
     scroller.classList.toggle("palatina-scroll-start", scrolls && position > 0.5);
     scroller.classList.toggle("palatina-scroll-end", scrolls && position + visible < size - 0.5);
@@ -258,7 +269,7 @@ function sweep(node) {
 }
 
 function moved(event) {
-    if (event.type === "scroll" && event.target.matches?.(".palatina-scroll-native > .scrollSlider")) {
+    if (["scroll", "scrollend"].includes(event.type) && event.target.matches?.(".palatina-scroll-native > .scrollSlider")) {
         sync(event.target.parentElement);
     }
     if (event.type !== "transitionend" || event.propertyName === "transform") {
@@ -278,6 +289,6 @@ export function start() {
         return;
     });
     observer.observe(document.body, { childList: true, subtree: true });
-    ["scroll", "scrollanimate", "transitionend"].forEach((type) => document.addEventListener(type, moved, { capture: true, passive: true }));
+    ["scroll", "scrollend", "scrollanimate", "transitionend"].forEach((type) => document.addEventListener(type, moved, { capture: true, passive: true }));
     return;
 }
