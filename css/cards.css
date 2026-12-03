@@ -187,7 +187,7 @@
 }
 
 .card.palatina-card-bare:is(.overflowBackdropCard, .backdropCard) :is(.cardText-secondary, .cardText-secondary a[href]) {
-    color: var(--palatina-color-text);
+    color: var(--palatina-caption-color);
 }
 
 .card:is(.overflowPortraitCard, .portraitCard):not(.personCard) > .cardBox > .cardText,
