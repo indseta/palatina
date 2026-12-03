@@ -223,8 +223,14 @@ function measure(scroller) {
     const size = slider.scrollWidth;
     const position = Math.abs(offset(slider)) + travel(scroller) + shift(slider);
     const scrolls = size > visible + slack;
-    scroller.classList.toggle("palatina-scroll-start", scrolls && position > 0.5);
-    scroller.classList.toggle("palatina-scroll-end", scrolls && position + visible < size - 0.5);
+    const start = scrolls && position > 0.5;
+    const end = scrolls && position + visible < size - 0.5;
+    const buttons = scroller.previousElementSibling?.classList.contains("emby-scrollbuttons") ? scroller.previousElementSibling : null;
+    [scroller, buttons].filter(Boolean).forEach((element) => {
+        element.classList.toggle("palatina-scroll-start", start);
+        element.classList.toggle("palatina-scroll-end", end);
+        return;
+    });
     align(scroller, slider);
     return;
 }

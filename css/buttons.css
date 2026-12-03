@@ -230,7 +230,7 @@ a.button-link[style]:active {
     background-color: var(--palatina-color-glass);
     opacity: 0;
     transform: translate(-50%, -50%);
-    pointer-events: auto;
+    pointer-events: none;
     transition: opacity 0.2s, color 0.2s;
     backdrop-filter: var(--palatina-glass-blur);
 }
@@ -239,17 +239,17 @@ a.button-link[style]:active {
     left: calc(var(--palatina-arrows-right, 100%) - var(--palatina-scroll-fade) / 2);
 }
 
-.emby-scrollbuttons > .emby-scrollbuttons-button:disabled {
-    visibility: hidden;
-}
-
 .emby-scrollbuttons > .emby-scrollbuttons-button:not(:disabled):is(:hover, :active) {
     background-color: var(--palatina-color-glass);
 }
 
 @media (hover: hover) and (pointer: fine) {
-    :hover > .emby-scrollbuttons > .emby-scrollbuttons-button {
+    [dir="ltr"] :hover > .emby-scrollbuttons.palatina-scroll-start > .emby-scrollbuttons-button[data-direction="left"],
+    [dir="ltr"] :hover > .emby-scrollbuttons.palatina-scroll-end > .emby-scrollbuttons-button[data-direction="right"],
+    [dir="rtl"] :hover > .emby-scrollbuttons.palatina-scroll-start > .emby-scrollbuttons-button[data-direction="right"],
+    [dir="rtl"] :hover > .emby-scrollbuttons.palatina-scroll-end > .emby-scrollbuttons-button[data-direction="left"] {
         opacity: 1;
+        pointer-events: auto;
     }
 }
 
