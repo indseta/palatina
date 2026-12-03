@@ -122,9 +122,16 @@ function link(target, text) {
     return "<a href=\"" + route(target.Id, target.ServerId) + "\" data-id=\"" + target.Id + "\" data-serverid=\"" + target.ServerId + "\" data-type=\"" + target.Type + "\" data-mediatype=\"undefined\" data-channelid=\"undefined\" data-isfolder=\"" + target.IsFolder + "\" class=\"itemAction textActionButton\" title=\"" + label + "\" data-action=\"link\">" + label + "</a>";
 }
 
+function bare(item, art) {
+    return Boolean(art?.titled) && item.Type !== "Episode";
+}
+
 function caption(item) {
-    const text = item.Type === "Episode" ? link({ Id: item.Id, ServerId: item.ServerId, Type: item.Type, IsFolder: item.IsFolder }, title(item)) : escape((item.Genres ?? []).slice(0, 2).join(", ")) || year(item);
-    return "<div class=\"cardText cardTextCentered cardText-secondary\"><bdi>" + text + "</bdi></div><div class=\"cardText cardTextCentered\">&nbsp;</div>";
+    const filler = "<div class=\"cardText cardTextCentered\">&nbsp;</div>";
+    if (item.Type !== "Episode") {
+        return filler + filler;
+    }
+    return "<div class=\"cardText cardTextCentered cardText-secondary\"><bdi>" + link({ Id: item.Id, ServerId: item.ServerId, Type: item.Type, IsFolder: item.IsFolder }, title(item)) + "</bdi></div>" + filler;
 }
 
 function lines(item, options, titled) {
@@ -210,7 +217,7 @@ function card(client, item, index, options) {
     const mode = layout();
     const art = image(client, item, options);
     const icon = "<span class=\"cardImageIcon material-icons " + (icons[item.Type] ?? "folder") + "\" aria-hidden=\"true\"></span>";
-    const classes = ["card", options.shape + "Card", mode === "desktop" ? "card-hoverable" : "", mode === "tv" ? "show-focus" : "", "card-withuserdata"].filter(Boolean).join(" ");
+    const classes = ["card", options.shape + "Card", mode === "desktop" ? "card-hoverable" : "", mode === "tv" ? "show-focus" : "", "card-withuserdata", bare(item, art) ? "palatina-card-bare" : ""].filter(Boolean).join(" ");
     const label = " aria-label=\"" + escape(item.Name) + "\" role=\"img\"";
     const open = "<a href=\"" + route(item.Id, item.ServerId) + "\" data-action=\"link\" class=\"cardImageContainer" + (art?.cover ? " coveredImage" : "") + (art ? "" : " " + tint(item.Name)) + " cardContent itemAction" + (art ? " lazy\" data-src=\"" + art.url + "\"" + (art.blurhash ? " data-blurhash=\"" + art.blurhash + "\"" : "") : "\"") + label + ">";
     const inner = indicators(item) + (art ? "" : icon) + footer(item);

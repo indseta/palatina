@@ -118,6 +118,10 @@
     pointer-events: none;
 }
 
+.card.palatina-card-bare:is(.overflowBackdropCard, .backdropCard) :is(.cardScalable, .cardContent) > .cardImageContainer::before {
+    content: none;
+}
+
 .card:is(.overflowBackdropCard, .backdropCard) .itemLinearProgress {
     z-index: 1;
 }
