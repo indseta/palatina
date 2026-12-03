@@ -1,9 +1,12 @@
 import { onView } from "./router.js";
 
 const interval = 8000;
+const pool = 20;
+const count = 6;
 const state = {
     hero: null,
     items: [],
+    pool: "",
     index: 0,
     timer: null,
     paused: false
@@ -11,16 +14,21 @@ const state = {
 
 function query() {
     return {
-        SortBy: "DateCreated",
+        SortBy: "PremiereDate,SortName",
         SortOrder: "Descending",
-        IncludeItemTypes: "Movie,Series",
+        IncludeItemTypes: "Movie",
         Recursive: true,
+        MaxPremiereDate: new Date().toISOString(),
         ImageTypes: "Backdrop",
         Fields: "Overview,Genres",
         EnableImageTypes: "Backdrop,Logo",
         ImageTypeLimit: 1,
-        Limit: 6
+        Limit: pool
     };
+}
+
+function shuffle(items) {
+    return items.map((item) => ({ item: item, order: Math.random() })).sort((a, b) => a.order - b.order).map((entry) => entry.item);
 }
 
 function runtime(ticks) {
@@ -236,8 +244,14 @@ function load(page) {
         return;
     }
     client.getItems(client.getCurrentUserId(), query()).then((result) => {
-        const entries = (result?.Items ?? []).filter((item) => item.BackdropImageTags?.length).map((item) => ({ item: item, art: art(client, item) }));
-        render(page, entries);
+        const items = (result?.Items ?? []).filter((item) => item.BackdropImageTags?.length);
+        const key = items.map((item) => item.Id).join();
+        if (key !== state.pool || !state.items.length) {
+            state.pool = key;
+            render(page, shuffle(items).slice(0, count).map((item) => ({ item: item, art: art(client, item) })));
+            return;
+        }
+        render(page, state.items);
         return;
     }).catch(() => null);
     return;

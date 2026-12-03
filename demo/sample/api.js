@@ -66,7 +66,8 @@ function latest(screens, options) {
     for (let index = 0; index < Math.max(movies.length, shows.length); index += 1) {
         mixed.push(...[movies[index], shows[index]].filter(Boolean));
     }
-    const usable = mixed.filter((entry) => entry.BackdropImageTags.length);
+    const dated = (options.SortBy ?? "").startsWith("PremiereDate") ? [...mixed].sort((a, b) => (b.ProductionYear ?? 0) - (a.ProductionYear ?? 0)) : mixed;
+    const usable = dated.filter((entry) => entry.BackdropImageTags.length);
     return { Items: usable.slice(0, options.Limit ?? usable.length), TotalRecordCount: usable.length };
 }
 
