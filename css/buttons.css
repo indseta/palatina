@@ -145,6 +145,10 @@ a.button-link[style]:active {
     transform: none;
 }
 
+:is(.cardOverlayContainer > .cardOverlayFab-primary, .listItemImageButton, .cardScalable > .cardOverlayButton, .cardScalable > a .cardOverlayButton) {
+    transition: opacity 0.2s, color 0.2s;
+}
+
 :is(.cardOverlayContainer > .cardOverlayFab-primary, .listItemImageButton, .cardScalable > .cardOverlayButton, .cardScalable > a .cardOverlayButton):not(:active) {
     color: var(--palatina-color-translucent);
 }
@@ -277,7 +281,6 @@ a.button-link[style]:active {
 @media (hover: hover) and (pointer: fine) {
     .listItemImageButton {
         opacity: 0;
-        transition: opacity 0.2s;
     }
 
     .listItem:hover .listItemImageButton {
