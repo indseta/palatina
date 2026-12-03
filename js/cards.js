@@ -127,14 +127,12 @@ function lines(item, options, titled) {
     if (options.parent && !titled && (item.Type === "Episode" || item.Type === "Season") && item.SeriesName) {
         texts.push(item.SeriesId ? link({ Id: item.SeriesId, ServerId: item.ServerId, Type: "Series", IsFolder: true }, item.SeriesName) : escape(item.SeriesName));
     }
-    if (!titled || item.Type === "Episode") {
-        texts.push(link({ Id: item.Id, ServerId: item.ServerId, Type: item.Type, IsFolder: item.IsFolder }, title(item)));
-    }
+    texts.push(link({ Id: item.Id, ServerId: item.ServerId, Type: item.Type, IsFolder: item.IsFolder }, title(item)));
     if (!titled) {
         texts.push(year(item));
     }
     const shown = texts.filter(Boolean).slice(0, 2);
-    const html = shown.map((text, index) => "<div class=\"cardText cardTextCentered " + (index ? "cardText-secondary" : "cardText-first") + "\"><bdi>" + text + "</bdi></div>");
+    const html = shown.map((text, index) => "<div class=\"cardText cardTextCentered " + (index || titled ? "cardText-secondary" : "cardText-first") + "\"><bdi>" + text + "</bdi></div>");
     const filler = Array.from({ length: 2 - shown.length }, () => "<div class=\"cardText cardTextCentered\">&nbsp;</div>");
     return html.concat(filler).join("");
 }
