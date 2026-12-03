@@ -39,6 +39,6 @@
     scrollbar-width: none;
 }
 
-.emby-scrollbuttons {
-    min-width: 0;
+.emby-scroller-container {
+    position: relative;
 }

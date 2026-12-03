@@ -1,16 +1,13 @@
 import { onView } from "./router.js";
 import { released } from "./queries.js";
 
-const interval = 8000;
 const pool = 20;
 const count = 6;
 const state = {
     hero: null,
     items: [],
     pool: "",
-    index: 0,
-    timer: null,
-    paused: false
+    index: 0
 };
 
 function shuffle(items) {
@@ -101,32 +98,24 @@ function body(entry) {
     return content;
 }
 
-function visible() {
-    return document.visibilityState === "visible" && state.hero?.isConnected && state.hero.offsetParent !== null;
-}
-
 function show(index) {
     const hero = state.hero;
     const entry = state.items[index];
     state.index = index;
     hero.querySelectorAll(".palatina-spotlight-art").forEach((layer, position) => layer.classList.toggle("is-active", position === index));
-    hero.querySelectorAll(".palatina-spotlight-pager > button").forEach((dot, position) => dot.classList.toggle("is-active", position === index));
+    const dots = hero.querySelectorAll(".palatina-spotlight-pager > button");
+    dots.forEach((dot) => dot.classList.remove("is-active"));
+    hero.getBoundingClientRect();
+    dots[index]?.classList.add("is-active");
     hero.querySelectorAll(".palatina-spotlight-body").forEach((node) => node.remove());
     hero.append(body(entry));
     return;
 }
 
-function tick() {
-    if (state.paused || !visible() || state.items.length < 2) {
-        return;
+function advance(event) {
+    if (event.target.matches(".palatina-spotlight-pager > .is-active > .palatina-spotlight-fill") && state.items.length > 1) {
+        show((state.index + 1) % state.items.length);
     }
-    show((state.index + 1) % state.items.length);
-    return;
-}
-
-function restart() {
-    clearInterval(state.timer);
-    state.timer = setInterval(tick, interval);
     return;
 }
 
@@ -157,7 +146,6 @@ function click(event) {
     const dot = event.target.closest(".palatina-spotlight-pager > button");
     if (dot) {
         show(Number(dot.dataset.index));
-        restart();
         return;
     }
     const button = event.target.closest(".palatina-spotlight-play");
@@ -181,6 +169,9 @@ function build(entries) {
         layer.style.backgroundImage = "url(\"" + entry.art.backdrop + "\")";
         hero.append(layer);
         const dot = element("button", "");
+        const track = element("span", "palatina-spotlight-track");
+        track.append(element("span", "palatina-spotlight-fill"));
+        dot.append(track);
         dot.type = "button";
         dot.dataset.index = String(index);
         dot.setAttribute("aria-label", entry.item.Name);
@@ -191,14 +182,7 @@ function build(entries) {
         hero.append(pager);
     }
     hero.addEventListener("click", click);
-    hero.addEventListener("pointerenter", () => {
-        state.paused = true;
-        return;
-    });
-    hero.addEventListener("pointerleave", () => {
-        state.paused = false;
-        return;
-    });
+    pager.addEventListener("animationend", advance);
     return hero;
 }
 
@@ -228,7 +212,6 @@ function render(page, entries) {
     tab.prepend(state.hero);
     tab.classList.add("palatina-spotlight-home");
     show(0);
-    restart();
     return;
 }
 

@@ -203,8 +203,50 @@ a.button-link[style]:active {
     min-height: 0;
 }
 
-.emby-scrollbuttons-button:last-child {
-    margin-inline-end: calc(-0.556em - var(--palatina-icon-size) * 0.226);
+:is([dir="ltr"], [dir="rtl"]) .emby-scrollbuttons {
+    inset: auto 0 var(--palatina-arrows-bottom, 0);
+    min-width: 0;
+    height: var(--palatina-arrows-height, 100%);
+    min-height: 0;
+    padding: 0;
+    pointer-events: none;
+}
+
+.emby-scrollbuttons > .emby-scrollbuttons-button {
+    position: absolute;
+    top: 50%;
+    left: var(--palatina-arrows-left, 1.5rem);
+    justify-content: center;
+    width: var(--palatina-control-height);
+    height: var(--palatina-control-height);
+    margin: 0;
+    padding: 0;
+    border: 1px solid var(--palatina-color-divider);
+    border-radius: 50%;
+    background-color: var(--palatina-color-glass);
+    opacity: 0;
+    transform: translate(-50%, -50%);
+    pointer-events: auto;
+    transition: opacity 0.2s, color 0.2s;
+    backdrop-filter: var(--palatina-glass-blur);
+}
+
+.emby-scrollbuttons > .emby-scrollbuttons-button[data-direction="right"] {
+    left: var(--palatina-arrows-right, calc(100% - 1.5rem));
+}
+
+.emby-scrollbuttons > .emby-scrollbuttons-button:disabled {
+    visibility: hidden;
+}
+
+.emby-scrollbuttons > .emby-scrollbuttons-button:not(:disabled):is(:hover, :active) {
+    background-color: var(--palatina-color-glass);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    :hover > .emby-scrollbuttons > .emby-scrollbuttons-button {
+        opacity: 1;
+    }
 }
 
 .overview-expand.emby-button,
@@ -518,10 +560,6 @@ button:is(.raised, .button-submit, .button-delete, .button-cancel),
     .palatina-spotlight-actions > .palatina-spotlight-play:hover {
         background: var(--palatina-color-highlight);
     }
-
-    .palatina-spotlight-pager > button:hover {
-        opacity: 1;
-    }
 }
 
 .palatina-spotlight-actions > .palatina-spotlight-play:active {
@@ -529,23 +567,56 @@ button:is(.raised, .button-submit, .button-delete, .button-cancel),
 }
 
 .palatina-spotlight-pager > button {
-    width: 1.25rem;
+    display: flex;
+    align-items: center;
+    width: 1.75rem;
     height: 1rem;
     padding: 0;
     border: 0;
-    background: linear-gradient(currentcolor, currentcolor) center / 100% 3px no-repeat;
-    opacity: 0.35;
+    background: none;
     cursor: pointer;
-    transition: opacity 0.2s, color 0.2s;
 }
 
-.palatina-spotlight-pager > button.is-active {
-    color: var(--palatina-color-highlight);
-    opacity: 1;
+.palatina-spotlight-track {
+    position: relative;
+    width: 100%;
+    height: 4px;
+    overflow: hidden;
+    border-radius: 2px;
+    background: rgb(var(--palatina-color-highlight-channel) / 30%);
+    transition: background-color 0.2s;
+}
+
+.palatina-spotlight-fill {
+    position: absolute;
+    inset: 0;
+    background: var(--palatina-color-highlight);
+    transform: scaleX(0);
+    transform-origin: left;
+}
+
+.palatina-spotlight-pager > .is-active .palatina-spotlight-fill {
+    animation: palatina-spotlight-fill 8s linear forwards;
+}
+
+@keyframes palatina-spotlight-fill {
+    to {
+        transform: scaleX(1);
+    }
 }
 
 @media (hover: hover) and (pointer: fine) {
-    :is(.paper-icon-button-light, .MuiIconButton-root):not(.cardOverlayButton, .listItemImageButton),
+    .palatina-spotlight-pager > button:hover > .palatina-spotlight-track {
+        background: rgb(var(--palatina-color-highlight-channel) / 60%);
+    }
+
+    .palatina-spotlight:hover .palatina-spotlight-pager > .is-active .palatina-spotlight-fill {
+        animation-play-state: paused;
+    }
+}
+
+@media (hover: hover) and (pointer: fine) {
+    :is(.paper-icon-button-light, .MuiIconButton-root):not(.cardOverlayButton, .listItemImageButton, .emby-scrollbuttons-button),
     .detailButton {
         pointer-events: none;
     }
@@ -554,7 +625,7 @@ button:is(.raised, .button-submit, .button-delete, .button-cancel),
         pointer-events: auto;
     }
 
-    :is(.paper-icon-button-light, .MuiIconButton-root):not(.cardOverlayButton, .listItemImageButton) > * {
+    :is(.paper-icon-button-light, .MuiIconButton-root):not(.cardOverlayButton, .listItemImageButton, .emby-scrollbuttons-button) > * {
         pointer-events: auto;
     }
 

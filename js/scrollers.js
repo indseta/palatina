@@ -185,6 +185,26 @@ function native(scroller) {
     return;
 }
 
+function align(scroller, slider) {
+    const buttons = scroller.previousElementSibling;
+    const frame = buttons?.offsetParent;
+    const image = slider.querySelector(".cardScalable");
+    const button = buttons?.querySelector(".emby-scrollbuttons-button");
+    if (!buttons?.classList.contains("emby-scrollbuttons") || !frame || !image || !button) {
+        return;
+    }
+    const outer = frame.getBoundingClientRect();
+    const inner = slider.getBoundingClientRect();
+    const art = image.getBoundingClientRect();
+    const width = document.documentElement.clientWidth;
+    const half = parseFloat(getComputedStyle(button).width) / 2 + 4;
+    buttons.style.setProperty("--palatina-arrows-bottom", outer.bottom - art.bottom + "px");
+    buttons.style.setProperty("--palatina-arrows-height", art.height + "px");
+    buttons.style.setProperty("--palatina-arrows-left", Math.max(half, inner.left / 2) - outer.left + "px");
+    buttons.style.setProperty("--palatina-arrows-right", Math.min(width - half, (inner.right + width) / 2) - outer.left + "px");
+    return;
+}
+
 function measure(scroller) {
     const slider = scroller.querySelector(":scope > .scrollSlider");
     if (!slider || !scroller.isConnected) {
@@ -197,6 +217,7 @@ function measure(scroller) {
     const scrolls = size > visible + slack;
     scroller.classList.toggle("palatina-scroll-start", scrolls && position > 0.5);
     scroller.classList.toggle("palatina-scroll-end", scrolls && position + visible < size - 0.5);
+    align(scroller, slider);
     return;
 }
 
