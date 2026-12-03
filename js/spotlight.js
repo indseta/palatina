@@ -4,12 +4,30 @@ import { trimmed } from "./trim.js";
 
 const pool = 20;
 const count = 6;
+const limit = 1500;
+const backdrops = new Map();
 const state = {
     hero: null,
     items: [],
     pool: "",
-    index: 0
+    index: 0,
+    turn: 0,
+    depth: 1,
+    layer: null
 };
+
+function wait(time) {
+    return new Promise((resolve) => setTimeout(resolve, time));
+}
+
+function decode(url) {
+    if (!backdrops.has(url)) {
+        const image = new Image();
+        image.src = url;
+        backdrops.set(url, image);
+    }
+    return backdrops.get(url).decode().catch(() => null);
+}
 
 function shuffle(items) {
     return items.map((item) => ({ item: item, order: Math.random() })).sort((a, b) => a.order - b.order).map((entry) => entry.item);
@@ -53,24 +71,28 @@ function icon(name) {
 
 function title(entry) {
     const heading = element("h2", "palatina-spotlight-title");
-    if (entry.art.logo) {
-        const logo = element("img", "palatina-spotlight-logo");
-        logo.alt = entry.item.Name;
-        logo.style.visibility = "hidden";
-        trimmed(entry.art.logo).then((result) => {
-            if (result.width && result.height) {
-                logo.width = result.width;
-                logo.height = result.height;
-            }
-            logo.src = result.src;
-            logo.style.visibility = "";
-            return;
-        });
-        heading.append(logo);
-    } else {
+    if (!entry.art.logo) {
         heading.textContent = entry.item.Name;
+        return {
+            node: heading,
+            ready: Promise.resolve()
+        };
     }
-    return heading;
+    const logo = element("img", "palatina-spotlight-logo");
+    logo.alt = entry.item.Name;
+    heading.append(logo);
+    const ready = trimmed(entry.art.logo).then((result) => {
+        if (result.width && result.height) {
+            logo.width = result.width;
+            logo.height = result.height;
+        }
+        logo.src = result.src;
+        return logo.decode().catch(() => null);
+    });
+    return {
+        node: heading,
+        ready: ready
+    };
 }
 
 function meta(entry) {
@@ -99,26 +121,86 @@ function play(entry) {
 function body(entry) {
     const content = element("div", "palatina-spotlight-body");
     const actions = element("div", "palatina-spotlight-actions");
+    const heading = title(entry);
     actions.append(play(entry));
-    content.append(title(entry), meta(entry));
+    content.append(heading.node, meta(entry));
     if (entry.item.Overview) {
         content.append(element("p", "palatina-spotlight-overview", entry.item.Overview));
     }
     content.append(actions);
-    return content;
+    return {
+        node: content,
+        ready: heading.ready
+    };
+}
+
+function reveal(hero, index) {
+    const layer = hero.querySelectorAll(".palatina-spotlight-art")[index];
+    if (!layer || layer === state.layer) {
+        return;
+    }
+    if (layer.classList.contains("is-shown")) {
+        layer.classList.remove("is-shown");
+        getComputedStyle(layer).opacity;
+    }
+    state.depth += 1;
+    layer.style.zIndex = String(state.depth);
+    layer.classList.add("is-shown");
+    state.layer = layer;
+    return;
+}
+
+function leave(node) {
+    node.classList.add("is-leaving");
+    node.addEventListener("animationend", (event) => {
+        if (event.target === node) {
+            node.remove();
+        }
+        return;
+    });
+    return;
+}
+
+function swap(hero, index, node) {
+    state.index = index;
+    reveal(hero, index);
+    const dots = hero.querySelectorAll(".palatina-spotlight-pager > button");
+    dots.forEach((dot) => dot.classList.remove("is-active"));
+    hero.getBoundingClientRect();
+    dots[index]?.classList.add("is-active");
+    hero.querySelectorAll(".palatina-spotlight-body:not(.is-leaving)").forEach(leave);
+    hero.append(node);
+    return;
 }
 
 function show(index) {
     const hero = state.hero;
     const entry = state.items[index];
-    state.index = index;
-    hero.querySelectorAll(".palatina-spotlight-art").forEach((layer, position) => layer.classList.toggle("is-active", position === index));
-    const dots = hero.querySelectorAll(".palatina-spotlight-pager > button");
-    dots.forEach((dot) => dot.classList.remove("is-active"));
-    hero.getBoundingClientRect();
-    dots[index]?.classList.add("is-active");
-    hero.querySelectorAll(".palatina-spotlight-body").forEach((node) => node.remove());
-    hero.append(body(entry));
+    const next = body(entry);
+    state.turn += 1;
+    const turn = state.turn;
+    Promise.race([Promise.all([decode(entry.art.backdrop), next.ready]), wait(limit)]).then(() => {
+        if (turn === state.turn && hero.isConnected) {
+            swap(hero, index, next.node);
+        }
+        return;
+    });
+    return;
+}
+
+function settle(event) {
+    if (event.target !== state.layer || event.propertyName !== "opacity") {
+        return;
+    }
+    event.currentTarget.querySelectorAll(".palatina-spotlight-art").forEach((layer) => {
+        if (layer !== state.layer) {
+            layer.classList.remove("is-shown");
+            layer.style.zIndex = "";
+        }
+        return;
+    });
+    state.layer.style.zIndex = "1";
+    state.depth = 1;
     return;
 }
 
@@ -195,6 +277,7 @@ function build(entries) {
         hero.append(pager);
     }
     hero.addEventListener("click", click);
+    hero.addEventListener("transitionend", settle);
     hero.addEventListener("pointerover", hold);
     hero.addEventListener("pointerleave", hold);
     pager.addEventListener("animationend", advance);
@@ -229,6 +312,8 @@ function render(page, entries) {
     }
     state.hero?.remove();
     state.items = entries;
+    state.layer = null;
+    state.depth = 1;
     state.hero = build(entries);
     tab.prepend(state.hero);
     tab.classList.add("palatina-spotlight-home");
