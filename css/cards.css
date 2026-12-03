@@ -210,3 +210,11 @@
         pointer-events: auto;
     }
 }
+
+[dir="ltr"] .itemsContainer.vertical-wrap:is(.padded-right, .padded-right-withalphapicker) {
+    padding-right: calc(max(env(safe-area-inset-right), 3.3%) - 1.2em);
+}
+
+[dir="rtl"] .itemsContainer.vertical-wrap:is(.padded-right, .padded-right-withalphapicker) {
+    padding-left: calc(max(env(safe-area-inset-left), 3.3%) - 1.2em);
+}
