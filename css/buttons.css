@@ -641,3 +641,14 @@ button:is(.raised, .button-submit, .button-delete, .button-cancel),
         width: fit-content;
     }
 }
+
+.cardScalable > .cardOverlayButton[data-action="play"],
+.cardScalable > a .cardOverlayButton[data-action="play"] {
+    display: none;
+}
+
+@media not all and (hover: hover) and (pointer: fine) {
+    .listItemImageButton {
+        display: none;
+    }
+}
