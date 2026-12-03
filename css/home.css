@@ -24,7 +24,7 @@
     }
 
     .homePage .palatina-sections > .verticalSection {
-        margin-bottom: calc(max(env(safe-area-inset-left), 3.3%) - 1.2em);
+        margin-bottom: calc(max(env(safe-area-inset-left), 3.3%) * 1.5 - 1.2em);
     }
 
     .homePage .palatina-sections > .verticalSection > .sectionTitleContainer-cards {
