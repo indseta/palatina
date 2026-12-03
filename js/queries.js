@@ -73,7 +73,14 @@ export function newest(client) {
 
 export function shows(client) {
     return get(client, "Items", { userId: client.getCurrentUserId(), IncludeItemTypes: "Episode", Recursive: true, IsMissing: false, SortBy: "PremiereDate", SortOrder: "Descending", Limit: 300, EnableImages: false, EnableUserData: false, EnableTotalRecordCount: false }).then((result) => {
-        const ids = [...new Set(result.Items.filter(aired).map((episode) => episode.SeriesId).filter(Boolean))].slice(0, limit);
+        const shown = new Set();
+        const ids = result.Items.filter((episode) => aired(episode) && episode.SeriesId && episode.SeasonId).filter((episode) => {
+            if (shown.has(episode.SeriesId)) {
+                return false;
+            }
+            shown.add(episode.SeriesId);
+            return true;
+        }).map((episode) => episode.SeasonId).slice(0, limit);
         return ordered(client, ids);
     });
 }

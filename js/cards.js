@@ -123,7 +123,7 @@ function link(target, text) {
 
 function lines(item, options) {
     const texts = [];
-    if (options.parent && item.Type === "Episode" && item.SeriesName) {
+    if (options.parent && (item.Type === "Episode" || item.Type === "Season") && item.SeriesName) {
         texts.push(item.SeriesId ? link({ Id: item.SeriesId, ServerId: item.ServerId, Type: "Series", IsFolder: true }, item.SeriesName) : escape(item.SeriesName));
     }
     texts.push(link({ Id: item.Id, ServerId: item.ServerId, Type: item.Type, IsFolder: item.IsFolder }, title(item)));
@@ -135,7 +135,7 @@ function lines(item, options) {
 }
 
 function markable(item) {
-    return item.MediaType === "Video" || item.Type === "Series";
+    return item.MediaType === "Video" || item.Type === "Series" || item.Type === "Season";
 }
 
 function indicators(item) {

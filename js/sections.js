@@ -12,6 +12,11 @@ const tall = {
     thumb: false,
     parent: false
 };
+const season = {
+    shape: "overflowPortrait",
+    thumb: false,
+    parent: true
+};
 const mounted = new WeakMap();
 
 function fixed(title, fetch) {
@@ -37,14 +42,14 @@ function random(client) {
 const rows = [
     {
         card: wide,
-        open: fixed("Continue Watching / Next Up", watching)
+        open: fixed("Continue Watching", watching)
     },
     {
         card: tall,
         open: fixed("Latest Movies", newest)
     },
     {
-        card: tall,
+        card: season,
         open: fixed("Latest Shows", shows)
     },
     {

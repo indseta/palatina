@@ -125,6 +125,39 @@ function started(card, index, found, serverId) {
     };
 }
 
+function seasons(screens, found, serverId) {
+    return Object.values(screens).filter((screen) => screen.kind === "Series").flatMap((screen) => {
+        const show = found.get(params(screen.hash).id);
+        return [...parse(screen.html).querySelectorAll(".card[data-type='Season']")].map((card) => {
+            const name = card.querySelector(".cardText-first")?.textContent.trim() ?? "";
+            const entry = {
+                Id: card.dataset.id,
+                ServerId: card.dataset.serverid ?? serverId,
+                Name: name,
+                Type: "Season",
+                MediaType: "Unknown",
+                IsFolder: true,
+                IndexNumber: Number(match(name, /(\d+)/)) || 0,
+                SeriesId: show?.Id,
+                SeriesName: show?.Name,
+                ProductionYear: show?.ProductionYear,
+                ImageTags: {},
+                UserData: {
+                    Played: false,
+                    IsFavorite: false
+                }
+            };
+            const url = image(card);
+            if (url) {
+                posters.set(entry.Id, url);
+                entry.ImageTags.Primary = "sample";
+                entry.PrimaryImageAspectRatio = 2 / 3;
+            }
+            return entry;
+        });
+    });
+}
+
 function build(screens) {
     const home = parse(screens.home?.html);
     const serverId = home.querySelector(".card[data-serverid]")?.dataset.serverid ?? "";
@@ -142,6 +175,7 @@ function build(screens) {
     resume.filter((entry) => found.has(entry.Id)).forEach((entry) => found.set(entry.Id, entry));
     const movies = titles.filter((entry) => entry.Type === "Movie").map((entry) => found.get(entry.Id));
     const series = titles.filter((entry) => entry.Type === "Series");
+    const parts = seasons(screens, found, serverId);
     const order = (cards, list) => {
         const ids = cards.map((card) => card.dataset.id);
         return [...list].sort((a, b) => (ids.includes(a.Id) ? ids.indexOf(a.Id) : ids.length) - (ids.includes(b.Id) ? ids.indexOf(b.Id) : ids.length));
@@ -150,9 +184,10 @@ function build(screens) {
         resume: resume,
         movies: movies,
         series: series,
+        seasons: parts,
         added: order(section(home, "Recently Added in Movies"), movies),
         shows: order(section(home, "Recently Added in Shows"), series),
-        all: new Map([...movies, ...series].map((entry) => [entry.Id, entry]))
+        all: new Map([...movies, ...series, ...parts].map((entry) => [entry.Id, entry]))
     };
 }
 
@@ -171,7 +206,8 @@ function items(query) {
         return query.Ids.split(",").map((id) => catalog.all.get(id)).filter(Boolean);
     }
     if (types.includes("Episode")) {
-        return query.Filters === "IsPlayed" ? [] : newest(catalog.series).map((entry) => ({ Id: "episode-" + entry.Id, SeriesId: entry.Id, Type: "Episode" }));
+        const latest = [...catalog.seasons].sort((a, b) => (b.ProductionYear ?? 0) - (a.ProductionYear ?? 0) || b.IndexNumber - a.IndexNumber);
+        return query.Filters === "IsPlayed" ? [] : latest.map((entry) => ({ Id: "episode-" + entry.Id, SeriesId: entry.SeriesId, SeasonId: entry.Id, Type: "Episode" }));
     }
     if (types.includes("Series") && !types.includes("Movie")) {
         return sort.startsWith("DateLastContentAdded") ? catalog.shows : catalog.series;
