@@ -122,10 +122,6 @@ function link(target, text) {
     return "<a href=\"" + route(target.Id, target.ServerId) + "\" data-id=\"" + target.Id + "\" data-serverid=\"" + target.ServerId + "\" data-type=\"" + target.Type + "\" data-mediatype=\"undefined\" data-channelid=\"undefined\" data-isfolder=\"" + target.IsFolder + "\" class=\"itemAction textActionButton\" title=\"" + label + "\" data-action=\"link\">" + label + "</a>";
 }
 
-function bare(item, art) {
-    return Boolean(art?.titled) && item.Type !== "Episode";
-}
-
 function caption(item) {
     const filler = "<div class=\"cardText cardTextCentered\">&nbsp;</div>";
     if (item.Type !== "Episode") {
@@ -217,7 +213,7 @@ function card(client, item, index, options) {
     const mode = layout();
     const art = image(client, item, options);
     const icon = "<span class=\"cardImageIcon material-icons " + (icons[item.Type] ?? "folder") + "\" aria-hidden=\"true\"></span>";
-    const classes = ["card", options.shape + "Card", mode === "desktop" ? "card-hoverable" : "", mode === "tv" ? "show-focus" : "", "card-withuserdata", bare(item, art) ? "palatina-card-bare" : ""].filter(Boolean).join(" ");
+    const classes = ["card", options.shape + "Card", mode === "desktop" ? "card-hoverable" : "", mode === "tv" ? "show-focus" : "", "card-withuserdata", art?.titled ? "palatina-card-bare" : ""].filter(Boolean).join(" ");
     const label = " aria-label=\"" + escape(item.Name) + "\" role=\"img\"";
     const open = "<a href=\"" + route(item.Id, item.ServerId) + "\" data-action=\"link\" class=\"cardImageContainer" + (art?.cover ? " coveredImage" : "") + (art ? "" : " " + tint(item.Name)) + " cardContent itemAction" + (art ? " lazy\" data-src=\"" + art.url + "\"" + (art.blurhash ? " data-blurhash=\"" + art.blurhash + "\"" : "") : "\"") + label + ">";
     const inner = indicators(item) + (art ? "" : icon) + footer(item);
