@@ -24,18 +24,49 @@ function fixed(title, fetch) {
     return (client) => Promise.resolve({ title: title, fetch: () => fetch(client) });
 }
 
+function near(above, index) {
+    return new Set(above.slice(Math.max(0, index - 1), index + 2));
+}
+
+function spread(items, above) {
+    const left = [...items];
+    const placed = [];
+    while (left.length) {
+        const index = placed.length;
+        const pick = left.findIndex((item) => !near(above, index).has(item.Id));
+        if (pick >= 0) {
+            placed.push(left.splice(pick, 1)[0]);
+            continue;
+        }
+        const swap = placed.findIndex((item, position) => !near(above, index).has(item.Id) && !near(above, position).has(left[0].Id));
+        const item = left.shift();
+        if (swap >= 0) {
+            placed.push(placed[swap]);
+            placed[swap] = item;
+        }
+    }
+    return placed;
+}
+
 function random(slot) {
     return (client, context) => context.genres().then((found) => {
         const picked = found[slot];
         if (!picked) {
+            context.settle[slot]([]);
             return null;
         }
         let ids = [];
+        const above = slot ? context.rows[slot - 1] : Promise.resolve([]);
         return {
             title: picked.Name + " Movies",
-            fetch: () => movies(client, picked, ids).then((items) => {
-                ids = items.map((item) => item.Id);
-                return items;
+            fetch: () => above.then((previous) => movies(client, picked, ids).then((items) => {
+                const placed = spread(items, previous);
+                ids = placed.map((item) => item.Id);
+                context.settle[slot](ids);
+                return placed;
+            })).catch(() => {
+                context.settle[slot]([]);
+                return [];
             })
         };
     });
@@ -130,11 +161,14 @@ function build(tab, client) {
     tab.classList.add("palatina-sections-home");
     mounted.set(tab, entries);
     let pending = null;
+    const settle = [];
     const context = {
         genres: () => {
             pending ??= genres(client, picks);
             return pending;
-        }
+        },
+        rows: Array.from({ length: picks }, () => new Promise((resolve) => settle.push(resolve))),
+        settle: settle
     };
     entries.forEach((entry) => open(entry, client, context));
     return;
