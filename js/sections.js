@@ -52,7 +52,7 @@ const rows = [
     },
     {
         card: season,
-        open: fixed("Recently Released Seasons", shows)
+        open: fixed("New Episodes", shows)
     },
     {
         card: tall,
