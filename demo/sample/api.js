@@ -125,24 +125,6 @@ function started(card, index, found, serverId) {
     };
 }
 
-function paused(movies, resume) {
-    if (resume.some((entry) => entry.Type === "Movie")) {
-        return resume;
-    }
-    const movie = movies.find((entry) => entry.BackdropImageTags.length && entry.RunTimeTicks);
-    if (!movie) {
-        return resume;
-    }
-    movie.UserData = {
-        Played: false,
-        IsFavorite: false,
-        PlayedPercentage: 43,
-        PlaybackPositionTicks: Math.round(movie.RunTimeTicks * 0.43),
-        LastPlayedDate: new Date(Date.UTC(2026, 10, 6, 20, 1)).toISOString()
-    };
-    return [movie].concat(resume);
-}
-
 function seasons(screens, found, serverId) {
     return Object.values(screens).filter((screen) => screen.kind === "Series").flatMap((screen) => {
         const show = found.get(params(screen.hash).id);
@@ -199,7 +181,7 @@ function build(screens) {
         return [...list].sort((a, b) => (ids.includes(a.Id) ? ids.indexOf(a.Id) : ids.length) - (ids.includes(b.Id) ? ids.indexOf(b.Id) : ids.length));
     };
     return {
-        resume: paused(movies, resume),
+        resume: resume,
         movies: movies,
         series: series,
         seasons: parts,

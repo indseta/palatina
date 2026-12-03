@@ -99,12 +99,30 @@ async function mark(item, data, runtime) {
     return;
 }
 
+function paused(movies) {
+    if (movies.some((movie) => movie.UserData?.PlaybackPositionTicks)) {
+        return movies;
+    }
+    const picked = movies.find((movie) => movie.ImageTags?.Thumb && movie.RunTimeTicks);
+    return movies.map((movie) => {
+        if (movie !== picked) {
+            return movie;
+        }
+        const user = {
+            ...movie.UserData,
+            PlaybackPositionTicks: Math.round(movie.RunTimeTicks * 0.43),
+            LastPlayedDate: new Date().toISOString()
+        };
+        return { ...movie, UserData: user };
+    });
+}
+
 async function imported() {
     const library = JSON.parse(readFileSync(source, "utf8"));
     const local = (await api("/Items?Recursive=true&IncludeItemTypes=Movie,Series,Episode&Fields=People", "GET")).Items;
     const key = (item) => item.Type === "Episode" ? [item.SeriesName, item.ParentIndexNumber, item.IndexNumber].join("|") : item.Type + "|" + item.Name;
     const found = new Map(local.map((item) => [key(item), item]));
-    for (const movie of library.movies) {
+    for (const movie of paused(library.movies)) {
         const item = found.get("Movie|" + movie.Name);
         if (item) {
             await mark(item, movie.UserData, movie.RunTimeTicks);
