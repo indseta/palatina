@@ -182,8 +182,16 @@ function build(entries) {
         hero.append(pager);
     }
     hero.addEventListener("click", click);
+    hero.addEventListener("pointerover", hold);
+    hero.addEventListener("pointerleave", hold);
     pager.addEventListener("animationend", advance);
     return hero;
+}
+
+function hold(event) {
+    const over = event.type === "pointerover" && event.pointerType === "mouse" && Boolean(event.target.closest(".palatina-spotlight-body, .palatina-spotlight-pager"));
+    event.currentTarget.classList.toggle("palatina-spotlight-hold", over);
+    return;
 }
 
 function same(entries) {
