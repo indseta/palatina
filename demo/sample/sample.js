@@ -156,7 +156,12 @@ function openLayer(overlay, trigger) {
     papers.forEach((entry) => place(entry, trigger));
     nodes.forEach((node) => node.querySelectorAll(".actionSheet[style*='position: fixed']").forEach((sheet) => placeSheet(sheet, trigger)));
     if (overlay.follow) {
-        document.querySelectorAll(overlay.follow.selector).forEach((element, index) => element.setAttribute("data-sample-href", overlay.follow.targets[index] ?? ""));
+        const label = trigger.textContent.trim();
+        document.querySelectorAll(overlay.follow.selector).forEach((element, index) => {
+            element.setAttribute("data-sample-href", overlay.follow.targets[index] ?? "");
+            element.classList.toggle("Mui-selected", element.textContent.trim() === label);
+            return;
+        });
     }
     Object.entries(overlay.links ?? {}).forEach(([label, hash]) => {
         nodes.forEach((node) => node.querySelectorAll("li, a, button").forEach((element) => {
