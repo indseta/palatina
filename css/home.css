@@ -38,20 +38,20 @@
 
 .homePage .overflowBackdropCard:not([data-type="CollectionFolder"]) .cardText {
     position: absolute;
-    inset-inline: 1rem;
+    inset-inline: 0.75rem;
     z-index: 1;
     pointer-events: none;
     transition: opacity 0.2s;
 }
 
 .homePage .overflowBackdropCard:not([data-type="CollectionFolder"]) .cardText-first {
-    bottom: 2.3rem;
+    bottom: 2.15rem;
     font-size: 1.1rem;
     font-weight: 700;
 }
 
 .homePage .overflowBackdropCard:not([data-type="CollectionFolder"]) .cardText-secondary {
-    bottom: 1.15rem;
+    bottom: 1rem;
     font-size: 0.85rem;
 }
 
