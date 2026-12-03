@@ -182,6 +182,14 @@
     grid-row: 5;
 }
 
+.card.palatina-card-bare:is(.overflowBackdropCard, .backdropCard) > .cardBox > .cardText {
+    text-shadow: 0 0 2px rgb(var(--palatina-color-background-channel) / 80%), 0 0 0.5rem rgb(var(--palatina-color-background-channel) / 80%), 0 0 1.25rem rgb(var(--palatina-color-background-channel) / 60%);
+}
+
+.card.palatina-card-bare:is(.overflowBackdropCard, .backdropCard) :is(.cardText-secondary, .cardText-secondary a[href]) {
+    color: var(--palatina-color-text);
+}
+
 .card:is(.overflowPortraitCard, .portraitCard):not(.personCard) > .cardBox > .cardText,
 .card:is(.overflowBackdropCard, .backdropCard) > .cardBox > .cardText:not(.cardText-first, .cardText-secondary) {
     display: none;
