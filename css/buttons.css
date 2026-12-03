@@ -219,7 +219,7 @@ a.button-link[style]:active {
 .emby-scrollbuttons > .emby-scrollbuttons-button {
     position: absolute;
     top: 50%;
-    left: var(--palatina-arrows-left, 1.5rem);
+    left: calc(var(--palatina-arrows-left, 0px) + var(--palatina-scroll-fade) / 2);
     justify-content: center;
     width: var(--palatina-control-height);
     height: var(--palatina-control-height);
@@ -236,7 +236,7 @@ a.button-link[style]:active {
 }
 
 .emby-scrollbuttons > .emby-scrollbuttons-button[data-direction="right"] {
-    left: var(--palatina-arrows-right, calc(100% - 1.5rem));
+    left: calc(var(--palatina-arrows-right, 100%) - var(--palatina-scroll-fade) / 2);
 }
 
 .emby-scrollbuttons > .emby-scrollbuttons-button:disabled {

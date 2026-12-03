@@ -200,19 +200,16 @@ function align(scroller, slider) {
     const buttons = scroller.previousElementSibling;
     const frame = buttons?.offsetParent;
     const image = slider.querySelector(".cardScalable");
-    const button = buttons?.querySelector(".emby-scrollbuttons-button");
-    if (!buttons?.classList.contains("emby-scrollbuttons") || !frame || !image || !button) {
+    if (!buttons?.classList.contains("emby-scrollbuttons") || !frame || !image) {
         return;
     }
     const outer = frame.getBoundingClientRect();
     const inner = slider.getBoundingClientRect();
     const art = image.getBoundingClientRect();
-    const width = document.documentElement.clientWidth;
-    const half = parseFloat(getComputedStyle(button).width) / 2 + 4;
     buttons.style.setProperty("--palatina-arrows-bottom", outer.bottom - art.bottom + "px");
     buttons.style.setProperty("--palatina-arrows-height", art.height + "px");
-    buttons.style.setProperty("--palatina-arrows-left", Math.max(half, inner.left / 2) - outer.left + "px");
-    buttons.style.setProperty("--palatina-arrows-right", Math.min(width - half, (inner.right + width) / 2) - outer.left + "px");
+    buttons.style.setProperty("--palatina-arrows-left", inner.left - outer.left + "px");
+    buttons.style.setProperty("--palatina-arrows-right", inner.right - outer.left + "px");
     return;
 }
 
