@@ -8,6 +8,7 @@
     height: var(--palatina-spotlight-height);
     margin-top: calc(-1 * var(--palatina-header-height, 48px));
     overflow: hidden;
+    cursor: pointer;
 }
 
 .palatina-spotlight-art {

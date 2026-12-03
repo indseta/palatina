@@ -89,17 +89,10 @@ function play(entry) {
     return button;
 }
 
-function info(entry) {
-    const link = element("a", "palatina-spotlight-info");
-    link.href = "#/details?id=" + entry.item.Id + "&serverId=" + entry.item.ServerId;
-    link.append(icon("info"), element("span", "", "More info"));
-    return link;
-}
-
 function body(entry) {
     const content = element("div", "palatina-spotlight-body");
     const actions = element("div", "palatina-spotlight-actions");
-    actions.append(play(entry), info(entry));
+    actions.append(play(entry));
     content.append(title(entry), meta(entry));
     if (entry.item.Overview) {
         content.append(element("p", "palatina-spotlight-overview", entry.item.Overview));
@@ -161,6 +154,11 @@ function click(event) {
     if (button) {
         event.preventDefault();
         forward(button);
+        return;
+    }
+    const entry = state.items[state.index];
+    if (entry) {
+        window.location.href = "#/details?id=" + entry.item.Id + "&serverId=" + entry.item.ServerId;
     }
     return;
 }

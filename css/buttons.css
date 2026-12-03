@@ -495,7 +495,7 @@ button:is(.raised, .button-submit, .button-delete, .button-cancel),
     color: var(--palatina-color-highlight);
 }
 
-.palatina-spotlight-actions > :is(.palatina-spotlight-play, .palatina-spotlight-info) {
+.palatina-spotlight-actions > .palatina-spotlight-play {
     display: inline-flex;
     gap: 0.5rem;
     align-items: center;
@@ -506,20 +506,10 @@ button:is(.raised, .button-submit, .button-delete, .button-cancel),
     font: inherit;
     font-size: 0.95rem;
     font-weight: 600;
-    text-decoration: none;
     cursor: pointer;
     transition: background-color 0.2s, color 0.2s;
-}
-
-.palatina-spotlight-actions > .palatina-spotlight-play {
     background: var(--palatina-color-interactive);
     color: var(--palatina-color-contrast);
-}
-
-.palatina-spotlight-actions > .palatina-spotlight-info {
-    background: var(--palatina-color-glass);
-    box-shadow: inset 0 0 0 1px var(--palatina-color-divider);
-    backdrop-filter: var(--palatina-glass-blur);
 }
 
 @media (hover: hover) and (pointer: fine) {
