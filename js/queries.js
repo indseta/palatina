@@ -8,7 +8,7 @@ function get(client, path, query) {
 function base(client) {
     return {
         userId: client.getCurrentUserId(),
-        Fields: "PrimaryImageAspectRatio,Path,MediaSourceCount",
+        Fields: "PrimaryImageAspectRatio,Path,MediaSourceCount,Genres",
         ImageTypeLimit: 1,
         EnableImageTypes: "Primary,Backdrop,Thumb",
         EnableTotalRecordCount: false

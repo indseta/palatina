@@ -117,27 +117,13 @@ function year(item) {
     return start;
 }
 
-function left(item) {
-    const total = item.RunTimeTicks ?? 0;
-    const position = item.UserData?.PlaybackPositionTicks ?? 0;
-    if (!total || !position || position >= total) {
-        return "";
-    }
-    const minutes = Math.max(1, Math.round((total - position) / 600000000));
-    const hours = Math.floor(minutes / 60);
-    if (!hours) {
-        return minutes + "m left";
-    }
-    return minutes % 60 ? hours + "h " + (minutes % 60) + "m left" : hours + "h left";
-}
-
 function link(target, text) {
     const label = escape(text);
     return "<a href=\"" + route(target.Id, target.ServerId) + "\" data-id=\"" + target.Id + "\" data-serverid=\"" + target.ServerId + "\" data-type=\"" + target.Type + "\" data-mediatype=\"undefined\" data-channelid=\"undefined\" data-isfolder=\"" + target.IsFolder + "\" class=\"itemAction textActionButton\" title=\"" + label + "\" data-action=\"link\">" + label + "</a>";
 }
 
 function caption(item) {
-    const text = item.Type === "Episode" ? link({ Id: item.Id, ServerId: item.ServerId, Type: item.Type, IsFolder: item.IsFolder }, title(item)) : left(item) || year(item);
+    const text = item.Type === "Episode" ? link({ Id: item.Id, ServerId: item.ServerId, Type: item.Type, IsFolder: item.IsFolder }, title(item)) : escape((item.Genres ?? []).slice(0, 2).join(", ")) || year(item);
     return "<div class=\"cardText cardTextCentered cardText-secondary\"><bdi>" + text + "</bdi></div><div class=\"cardText cardTextCentered\">&nbsp;</div>";
 }
 
