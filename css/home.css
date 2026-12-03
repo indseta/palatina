@@ -63,17 +63,6 @@
     color: var(--palatina-caption-muted);
 }
 
-.homePage .overflowBackdropCard:not([data-type="CollectionFolder"]) .innerCardFooter {
-    right: 1rem;
-    bottom: 0.7rem;
-    left: 1rem;
-    border-radius: 2px;
-}
-
-.homePage .overflowBackdropCard:not([data-type="CollectionFolder"]) .itemProgressBar {
-    height: 3px;
-}
-
 @media (hover: hover) and (pointer: fine) {
     .homePage .overflowBackdropCard:not([data-type="CollectionFolder"]):hover .cardText {
         opacity: 0;
@@ -130,6 +119,6 @@
     }
 }
 
-.layout-mobile .homePage .overflowBackdropCard:not([data-type="CollectionFolder"]) :is(.cardText, .innerCardFooter) {
+.layout-mobile .homePage .overflowBackdropCard:not([data-type="CollectionFolder"]) .cardText {
     right: calc(var(--palatina-icon-size) + var(--palatina-gap-row) * 2 + 0.5rem);
 }
