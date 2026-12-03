@@ -1,6 +1,6 @@
 import { onView } from "./router.js";
 import { cards, escape } from "./cards.js";
-import { added, genre, movies, newest, shows, watching } from "./queries.js";
+import { genres, movies, newest, shows, watching } from "./queries.js";
 
 const wide = {
     shape: "overflowBackdrop",
@@ -17,14 +17,16 @@ const season = {
     thumb: false,
     parent: true
 };
+const picks = 3;
 const mounted = new WeakMap();
 
 function fixed(title, fetch) {
     return (client) => Promise.resolve({ title: title, fetch: () => fetch(client) });
 }
 
-function random(client) {
-    return genre(client).then((picked) => {
+function random(slot) {
+    return (client, context) => context.genres().then((found) => {
+        const picked = found[slot];
         if (!picked) {
             return null;
         }
@@ -46,23 +48,23 @@ const rows = [
     },
     {
         card: tall,
-        open: fixed("Latest Movies", newest)
+        open: fixed("Recently Released Movies", newest)
     },
     {
         card: season,
-        open: fixed("Latest Shows", shows)
+        open: fixed("Recently Released Seasons", shows)
     },
     {
         card: tall,
-        open: random
+        open: random(0)
     },
     {
         card: tall,
-        open: fixed("Recently Added Movies", (client) => added(client, "Movie"))
+        open: random(1)
     },
     {
         card: tall,
-        open: fixed("Recently Added Shows", (client) => added(client, "Series"))
+        open: random(2)
     }
 ];
 
@@ -93,8 +95,8 @@ function wake(entry, client) {
     return;
 }
 
-function open(entry, client) {
-    entry.row.open(client).then((opened) => {
+function open(entry, client, context) {
+    entry.row.open(client, context).then((opened) => {
         if (!opened) {
             return;
         }
@@ -127,7 +129,14 @@ function build(tab, client) {
     }
     tab.classList.add("palatina-sections-home");
     mounted.set(tab, entries);
-    entries.forEach((entry) => open(entry, client));
+    let pending = null;
+    const context = {
+        genres: () => {
+            pending ??= genres(client, picks);
+            return pending;
+        }
+    };
+    entries.forEach((entry) => open(entry, client, context));
     return;
 }
 

@@ -85,17 +85,11 @@ export function shows(client) {
     });
 }
 
-export function added(client, type) {
-    const sort = type === "Series" ? "DateLastContentAdded,SortName" : "DateCreated,SortName";
-    return get(client, "Items", { ...base(client), IncludeItemTypes: type, Recursive: true, SortBy: sort, SortOrder: "Descending", Limit: limit }).then((result) => result.Items);
-}
-
-export function genre(client) {
+export function genres(client, count) {
     return get(client, "Genres", { userId: client.getCurrentUserId(), IncludeItemTypes: "Movie", Recursive: true, Fields: "ItemCounts", EnableTotalRecordCount: false }).then((result) => {
-        const counted = result.Items.filter((item) => item.MovieCount);
-        const most = Math.max(0, ...counted.map((item) => item.MovieCount));
-        const pool = counted.filter((item) => item.MovieCount >= Math.min(8, most));
-        return pool[Math.floor(Math.random() * pool.length)] ?? null;
+        const ranked = result.Items.filter((item) => item.MovieCount).sort((a, b) => b.MovieCount - a.MovieCount);
+        const full = ranked.filter((item) => item.MovieCount >= 8).map((item) => ({ item: item, order: Math.random() })).sort((a, b) => a.order - b.order).map((entry) => entry.item);
+        return full.concat(ranked.filter((item) => item.MovieCount < 8)).slice(0, count);
     });
 }
 
