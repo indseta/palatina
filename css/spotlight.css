@@ -41,6 +41,7 @@
     bottom: calc(var(--palatina-spotlight-overlap) + 2.25rem);
     inset-inline-start: 3.3%;
     width: min(34rem, 80%);
+    padding-top: 1rem;
     cursor: pointer;
     animation: palatina-spotlight-in 0.5s ease-out;
 }
