@@ -143,6 +143,16 @@
     color: var(--palatina-caption-muted);
 }
 
+.card:is(.overflowBackdropCard, .backdropCard) .cardText-first a[data-type="Episode"] {
+    display: block;
+    overflow: hidden;
+    color: var(--palatina-caption-muted);
+    font-size: 0.85rem;
+    font-weight: 400;
+    line-height: 1.25;
+    text-overflow: ellipsis;
+}
+
 .card:is(.overflowBackdropCard, .backdropCard) > .cardBox > .cardText {
     z-index: 1;
     grid-column: 1;
