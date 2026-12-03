@@ -20,15 +20,17 @@
     mask-image: linear-gradient(#000 45%, rgb(0 0 0 / 35%) 78%, transparent);
 }
 
-.palatina-spotlight-art::after {
-    position: absolute;
-    inset: 0;
-    content: "";
-    background: linear-gradient(to var(--palatina-spotlight-side, right), rgb(var(--palatina-color-background-channel) / 85%), rgb(var(--palatina-color-background-channel) / 55%) 32%, transparent 62%);
-}
+@media (width > 50em) {
+    .palatina-spotlight-art::after {
+        position: absolute;
+        inset: 0;
+        content: "";
+        background: linear-gradient(to var(--palatina-spotlight-side, right), rgb(var(--palatina-color-background-channel) / 85%), rgb(var(--palatina-color-background-channel) / 55%) 32%, transparent 62%);
+    }
 
-[dir="rtl"] .palatina-spotlight-art::after {
-    --palatina-spotlight-side: left;
+    [dir="rtl"] .palatina-spotlight-art::after {
+        --palatina-spotlight-side: left;
+    }
 }
 
 .palatina-spotlight-art.is-active {
