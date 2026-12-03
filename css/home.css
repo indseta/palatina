@@ -1,5 +1,6 @@
-#homeTab.palatina-sections-home > .sections {
-    display: none;
+#homeTab.palatina-sections-home > .sections,
+.lnkHomePreferences {
+    display: none !important;
 }
 
 .homePage .sectionTitle-cards {
