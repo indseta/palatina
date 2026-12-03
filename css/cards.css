@@ -218,3 +218,9 @@
 [dir="rtl"] .itemsContainer.vertical-wrap:is(.padded-right, .padded-right-withalphapicker) {
     padding-left: calc(max(env(safe-area-inset-left), 3.3%) - 1.2em);
 }
+
+@media (width < 35em) and (orientation: portrait) {
+    :is(.overflowBackdropCard, .overflowSmallBackdropCard) {
+        width: 45.5vw;
+    }
+}
