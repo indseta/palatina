@@ -1,4 +1,4 @@
-#homeTab.palatina-spotlight-home > .sections {
+#homeTab.palatina-spotlight-home > :is(.sections, .palatina-sections) {
     position: relative;
     margin-top: calc(-1 * var(--palatina-spotlight-overlap));
 }

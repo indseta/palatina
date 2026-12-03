@@ -1,4 +1,5 @@
 import { onView } from "./router.js";
+import { released } from "./queries.js";
 
 const interval = 8000;
 const pool = 20;
@@ -11,21 +12,6 @@ const state = {
     timer: null,
     paused: false
 };
-
-function query() {
-    return {
-        SortBy: "PremiereDate,SortName",
-        SortOrder: "Descending",
-        IncludeItemTypes: "Movie",
-        Recursive: true,
-        MaxPremiereDate: new Date().toISOString(),
-        ImageTypes: "Backdrop",
-        Fields: "Overview,Genres",
-        EnableImageTypes: "Backdrop,Logo",
-        ImageTypeLimit: 1,
-        Limit: pool
-    };
-}
 
 function shuffle(items) {
     return items.map((item) => ({ item: item, order: Math.random() })).sort((a, b) => a.order - b.order).map((entry) => entry.item);
@@ -243,8 +229,8 @@ function load(page) {
     if (!client) {
         return;
     }
-    client.getItems(client.getCurrentUserId(), query()).then((result) => {
-        const items = (result?.Items ?? []).filter((item) => item.BackdropImageTags?.length);
+    released(client, pool, { ImageTypes: "Backdrop", Fields: "Overview,Genres", EnableImageTypes: "Backdrop,Logo" }).then((result) => {
+        const items = result.filter((item) => item.BackdropImageTags?.length);
         const key = items.map((item) => item.Id).join();
         if (key !== state.pool || !state.items.length) {
             state.pool = key;

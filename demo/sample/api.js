@@ -1,4 +1,7 @@
 const art = new Map();
+const posters = new Map();
+const thumbs = new Map();
+let catalog = null;
 
 function params(hash) {
     return Object.fromEntries(new URLSearchParams(hash.split("?")[1] ?? ""));
@@ -45,30 +48,165 @@ function details(screen, id, serverId) {
         MediaType: screen.kind === "Movie" ? "Video" : "Unknown",
         IsFolder: screen.kind === "Series",
         ProductionYear: Number(match(info[0] ?? "", /^(\d{4})/)) || null,
+        Status: /Present/.test(info[0] ?? "") ? "Continuing" : "Ended",
         RunTimeTicks: length ? ticks(length) : null,
         OfficialRating: match(html, /mediaInfoOfficialRating">([^<]+)</),
         Overview: text(match(html, /<p class="overview[^"]*"><bdi>([\s\S]*?)<\/bdi><\/p>/)),
         Genres: [...html.matchAll(/href="#\/list\?genreId=[^"]*"[^>]*>([^<]+)<\/a>/g)].map((entry) => text(entry[1])),
         BackdropImageTags: backdrop ? ["sample"] : [],
-        ImageTags: logo ? { Logo: "sample" } : {}
+        ImageTags: logo ? { Logo: "sample" } : {},
+        UserData: {
+            Played: false,
+            IsFavorite: false,
+            PlaybackPositionTicks: 0
+        }
     };
 }
 
-function latest(screens, options) {
-    const home = screens.home?.html ?? "";
-    const serverId = match(home, /data-serverid="([^"]+)"/);
-    const types = (options.IncludeItemTypes ?? "Movie,Series").split(",");
-    const ids = [...new Set([...home.matchAll(/data-id="([^"]+)"/g)].map((entry) => entry[1]))];
-    const found = ids.map((id) => ({ id: id, screen: screens["item-" + id] })).filter((entry) => entry.screen && types.includes(entry.screen.kind)).map((entry) => details(entry.screen, entry.id, serverId));
-    const movies = found.filter((entry) => entry.Type === "Movie");
-    const shows = found.filter((entry) => entry.Type !== "Movie");
-    const mixed = [];
-    for (let index = 0; index < Math.max(movies.length, shows.length); index += 1) {
-        mixed.push(...[movies[index], shows[index]].filter(Boolean));
+function parse(html) {
+    return new DOMParser().parseFromString(html ?? "", "text/html");
+}
+
+function image(card) {
+    return match(card.querySelector(".cardImageContainer")?.getAttribute("style") ?? "", /url\("?([^")]+)"?\)/);
+}
+
+function section(home, title) {
+    const heading = [...home.querySelectorAll(".sectionTitle")].find((node) => node.textContent.trim() === title);
+    return [...(heading?.closest(".verticalSection")?.querySelectorAll(".card[data-id]") ?? [])];
+}
+
+function collect(documents) {
+    documents.forEach((page) => page.querySelectorAll(".card[data-id]").forEach((card) => {
+        const url = image(card);
+        const store = card.classList.contains("overflowPortraitCard") || card.classList.contains("portraitCard") ? posters : thumbs;
+        if (url && !store.has(card.dataset.id)) {
+            store.set(card.dataset.id, url);
+        }
+        return;
+    }));
+    return;
+}
+
+function progress(card) {
+    return Number(match(card.querySelector(".itemProgressBarForeground")?.getAttribute("style") ?? "", /width:\s*([\d.]+)%/)) || 0;
+}
+
+function started(card, index, found, serverId) {
+    const user = {
+        Played: false,
+        IsFavorite: false,
+        PlayedPercentage: progress(card),
+        PlaybackPositionTicks: Number(card.dataset.positionticks ?? 0),
+        LastPlayedDate: new Date(Date.UTC(2026, 10, 6, 20, 0) - index * 60000).toISOString()
+    };
+    const known = found.get(card.dataset.id);
+    if (known) {
+        return { ...known, UserData: user };
     }
-    const dated = (options.SortBy ?? "").startsWith("PremiereDate") ? [...mixed].sort((a, b) => (b.ProductionYear ?? 0) - (a.ProductionYear ?? 0)) : mixed;
-    const usable = dated.filter((entry) => entry.BackdropImageTags.length);
-    return { Items: usable.slice(0, options.Limit ?? usable.length), TotalRecordCount: usable.length };
+    const lines = [...card.querySelectorAll(".cardText a")];
+    const episode = (lines[1]?.textContent ?? "").match(/^S(\d+):E(\d+) - (.*)$/);
+    return {
+        Id: card.dataset.id,
+        ServerId: card.dataset.serverid ?? serverId,
+        Name: episode?.[3] ?? card.querySelector(".cardImageContainer")?.getAttribute("aria-label") ?? "",
+        Type: card.dataset.type,
+        MediaType: card.dataset.mediatype,
+        IsFolder: false,
+        Path: card.dataset.path,
+        SeriesName: lines[0]?.textContent ?? "",
+        SeriesId: lines[0]?.dataset.id,
+        ParentIndexNumber: episode ? Number(episode[1]) : undefined,
+        IndexNumber: episode ? Number(episode[2]) : undefined,
+        ImageTags: {
+            Thumb: "sample"
+        },
+        UserData: user
+    };
+}
+
+function build(screens) {
+    const home = parse(screens.home?.html);
+    const serverId = home.querySelector(".card[data-serverid]")?.dataset.serverid ?? "";
+    collect([home, parse(screens.movies?.html), parse(screens.tvshows?.html)]);
+    const titles = Object.values(screens).filter((screen) => screen.kind === "Movie" || screen.kind === "Series").map((screen) => details(screen, params(screen.hash).id, serverId));
+    titles.forEach((entry) => {
+        if (posters.has(entry.Id)) {
+            entry.ImageTags.Primary = "sample";
+            entry.PrimaryImageAspectRatio = 2 / 3;
+        }
+        return;
+    });
+    const found = new Map(titles.map((entry) => [entry.Id, entry]));
+    const resume = section(home, "Continue Watching").map((card, index) => started(card, index, found, serverId));
+    resume.filter((entry) => found.has(entry.Id)).forEach((entry) => found.set(entry.Id, entry));
+    const movies = titles.filter((entry) => entry.Type === "Movie").map((entry) => found.get(entry.Id));
+    const series = titles.filter((entry) => entry.Type === "Series");
+    const order = (cards, list) => {
+        const ids = cards.map((card) => card.dataset.id);
+        return [...list].sort((a, b) => (ids.includes(a.Id) ? ids.indexOf(a.Id) : ids.length) - (ids.includes(b.Id) ? ids.indexOf(b.Id) : ids.length));
+    };
+    return {
+        resume: resume,
+        movies: movies,
+        series: series,
+        added: order(section(home, "Recently Added in Movies"), movies),
+        shows: order(section(home, "Recently Added in Shows"), series),
+        all: new Map([...movies, ...series].map((entry) => [entry.Id, entry]))
+    };
+}
+
+function shuffle(list) {
+    return list.map((entry) => ({ entry: entry, order: Math.random() })).sort((a, b) => a.order - b.order).map((pair) => pair.entry);
+}
+
+function newest(list) {
+    return [...list].sort((a, b) => (b.ProductionYear ?? 0) - (a.ProductionYear ?? 0));
+}
+
+function items(query) {
+    const types = (query.IncludeItemTypes ?? "Movie,Series").split(",");
+    const sort = query.SortBy ?? "";
+    if (query.Ids) {
+        return query.Ids.split(",").map((id) => catalog.all.get(id)).filter(Boolean);
+    }
+    if (types.includes("Episode")) {
+        return query.Filters === "IsPlayed" ? [] : newest(catalog.series).map((entry) => ({ Id: "episode-" + entry.Id, SeriesId: entry.Id, Type: "Episode" }));
+    }
+    if (types.includes("Series") && !types.includes("Movie")) {
+        return sort.startsWith("DateLastContentAdded") ? catalog.shows : catalog.series;
+    }
+    const movies = query.GenreIds ? catalog.movies.filter((entry) => entry.Genres.includes(query.GenreIds)) : catalog.movies;
+    const backdrop = query.ImageTypes === "Backdrop" ? movies.filter((entry) => entry.BackdropImageTags.length) : movies;
+    if (sort.startsWith("PremiereDate")) {
+        return newest(backdrop);
+    }
+    if (sort.startsWith("DateCreated")) {
+        return catalog.added;
+    }
+    return sort === "Random" ? shuffle(backdrop) : backdrop;
+}
+
+function genres() {
+    const counts = new Map();
+    catalog.movies.forEach((entry) => entry.Genres.forEach((name) => counts.set(name, (counts.get(name) ?? 0) + 1)));
+    return [...counts].map(([name, count]) => ({ Id: name, Name: name, Type: "Genre", MovieCount: count }));
+}
+
+function answer(path, query, screens) {
+    catalog ??= build(screens);
+    const routes = {
+        "UserItems/Resume": () => catalog.resume,
+        "Shows/NextUp": () => [],
+        "Items": () => items(query),
+        "Genres": genres
+    };
+    const found = (routes[path] ?? (() => []))();
+    const limited = query.Limit ? found.slice(0, Number(query.Limit)) : found;
+    return {
+        Items: structuredClone(limited),
+        TotalRecordCount: found.length
+    };
 }
 
 export function viewParams(screen) {
@@ -79,7 +217,10 @@ export function serveItems(screens) {
     window.ApiClient = {
         getCurrentUserId: () => "sample",
         getItem: (user, id) => Promise.resolve(item(screens, id)),
-        getItems: (user, options) => Promise.resolve(latest(screens, options ?? {})),
+        getItems: (user, options) => Promise.resolve(answer("Items", options ?? {}, screens)),
+        getUrl: (path, query) => path + "?" + new URLSearchParams(Object.entries(query ?? {}).map(([key, value]) => [key, String(value)])).toString(),
+        getJSON: (url) => Promise.resolve(answer(url.split("?")[0], params(url), screens)),
+        getImageUrl: (id, options) => (options.type === "Primary" ? posters.get(id) : thumbs.get(id) ?? art.get(id)?.Backdrop) ?? "",
         getScaledImageUrl: (id, options) => art.get(id)?.[options.type] ?? ""
     };
     return;
