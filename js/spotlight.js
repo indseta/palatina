@@ -255,14 +255,16 @@ function click(event) {
 
 function build(entries) {
     const hero = element("section", "palatina-spotlight");
+    const arts = element("div", "palatina-spotlight-arts");
     const pager = element("div", "palatina-spotlight-pager");
+    hero.append(arts);
     entries.forEach((entry, index) => {
         if (entry.art.logo) {
             trimmed(entry.art.logo);
         }
         const layer = element("div", "palatina-spotlight-art");
         layer.style.backgroundImage = "url(\"" + entry.art.backdrop + "\")";
-        hero.append(layer);
+        arts.append(layer);
         const dot = element("button", "");
         const track = element("span", "palatina-spotlight-track");
         track.append(element("span", "palatina-spotlight-fill"));
