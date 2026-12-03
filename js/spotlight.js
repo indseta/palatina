@@ -143,6 +143,16 @@ function forward(button) {
     return;
 }
 
+function open(entry) {
+    const link = element("a", "");
+    link.href = "#/details?id=" + entry.item.Id + "&serverId=" + entry.item.ServerId;
+    link.hidden = true;
+    document.body.append(link);
+    link.click();
+    link.remove();
+    return;
+}
+
 function click(event) {
     const dot = event.target.closest(".palatina-spotlight-pager > button");
     if (dot) {
@@ -158,7 +168,7 @@ function click(event) {
     }
     const entry = state.items[state.index];
     if (entry) {
-        window.location.href = "#/details?id=" + entry.item.Id + "&serverId=" + entry.item.ServerId;
+        open(entry);
     }
     return;
 }
