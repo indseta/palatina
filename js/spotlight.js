@@ -1,5 +1,6 @@
 import { onView } from "./router.js";
 import { released } from "./queries.js";
+import { trimmed } from "./trim.js";
 
 const pool = 20;
 const count = 6;
@@ -54,8 +55,17 @@ function title(entry) {
     const heading = element("h2", "palatina-spotlight-title");
     if (entry.art.logo) {
         const logo = element("img", "palatina-spotlight-logo");
-        logo.src = entry.art.logo;
         logo.alt = entry.item.Name;
+        logo.style.visibility = "hidden";
+        trimmed(entry.art.logo).then((result) => {
+            if (result.width && result.height) {
+                logo.width = result.width;
+                logo.height = result.height;
+            }
+            logo.src = result.src;
+            logo.style.visibility = "";
+            return;
+        });
         heading.append(logo);
     } else {
         heading.textContent = entry.item.Name;
@@ -165,6 +175,9 @@ function build(entries) {
     const hero = element("section", "palatina-spotlight");
     const pager = element("div", "palatina-spotlight-pager");
     entries.forEach((entry, index) => {
+        if (entry.art.logo) {
+            trimmed(entry.art.logo);
+        }
         const layer = element("div", "palatina-spotlight-art");
         layer.style.backgroundImage = "url(\"" + entry.art.backdrop + "\")";
         hero.append(layer);

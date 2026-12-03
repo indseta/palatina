@@ -41,7 +41,7 @@
 
 @media (width <= 50em) {
     :root {
-        --palatina-spotlight-height: max(18rem, 75vw);
+        --palatina-spotlight-height: max(20rem, 85vw);
         --palatina-spotlight-overlap: 3.5rem;
     }
 }

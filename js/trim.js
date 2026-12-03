@@ -1,0 +1,94 @@
+const threshold = 10;
+const cache = new Map();
+
+function bounds(data, width, height) {
+    let top = height;
+    let bottom = -1;
+    let left = width;
+    let right = -1;
+    for (let y = 0; y < height; y += 1) {
+        const row = y * width * 4;
+        for (let x = 0; x < width; x += 1) {
+            if (data[row + x * 4 + 3] > threshold) {
+                top = Math.min(top, y);
+                bottom = y;
+                left = Math.min(left, x);
+                right = Math.max(right, x);
+            }
+        }
+    }
+    if (right < 0) {
+        return null;
+    }
+    return {
+        left: left,
+        top: top,
+        width: right - left + 1,
+        height: bottom - top + 1
+    };
+}
+
+function cut(image) {
+    const width = image.naturalWidth;
+    const height = image.naturalHeight;
+    const canvas = document.createElement("canvas");
+    canvas.width = width;
+    canvas.height = height;
+    const context = canvas.getContext("2d", { willReadFrequently: true });
+    context.drawImage(image, 0, 0);
+    const box = bounds(context.getImageData(0, 0, width, height).data, width, height);
+    if (!box || (box.width === width && box.height === height)) {
+        return Promise.resolve({
+            src: image.src,
+            width: width,
+            height: height
+        });
+    }
+    const out = document.createElement("canvas");
+    out.width = box.width;
+    out.height = box.height;
+    out.getContext("2d").drawImage(canvas, box.left, box.top, box.width, box.height, 0, 0, box.width, box.height);
+    return new Promise((resolve) => out.toBlob((blob) => {
+        resolve({
+            src: blob ? URL.createObjectURL(blob) : image.src,
+            width: blob ? box.width : width,
+            height: blob ? box.height : height
+        });
+        return;
+    }));
+}
+
+function load(url) {
+    return new Promise((resolve) => {
+        const image = new Image();
+        image.onload = () => {
+            try {
+                resolve(cut(image));
+            } catch {
+                resolve({
+                    src: url,
+                    width: image.naturalWidth,
+                    height: image.naturalHeight
+                });
+            }
+            return;
+        };
+        image.onerror = () => {
+            resolve({
+                src: url,
+                width: 0,
+                height: 0
+            });
+            return;
+        };
+        image.src = url;
+        return;
+    });
+}
+
+export function trimmed(url) {
+    if (!cache.has(url)) {
+        cache.set(url, load(url));
+    }
+    return cache.get(url);
+}
