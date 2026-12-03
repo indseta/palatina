@@ -1,0 +1,250 @@
+import { onView } from "./router.js";
+
+const interval = 8000;
+const state = {
+    hero: null,
+    items: [],
+    index: 0,
+    timer: null,
+    paused: false
+};
+
+function query() {
+    return {
+        SortBy: "DateCreated",
+        SortOrder: "Descending",
+        IncludeItemTypes: "Movie,Series",
+        Recursive: true,
+        ImageTypes: "Backdrop",
+        Fields: "Overview,Genres",
+        EnableImageTypes: "Backdrop,Logo",
+        ImageTypeLimit: 1,
+        Limit: 6
+    };
+}
+
+function runtime(ticks) {
+    const minutes = Math.round(ticks / 600000000);
+    const hours = Math.floor(minutes / 60);
+    if (!hours) {
+        return minutes + "m";
+    }
+    return minutes % 60 ? hours + "h " + (minutes % 60) + "m" : hours + "h";
+}
+
+function facts(item) {
+    const parts = [item.ProductionYear, (item.Genres ?? []).slice(0, 2).join(", "), item.Type === "Movie" && item.RunTimeTicks ? runtime(item.RunTimeTicks) : "", item.OfficialRating];
+    return parts.filter(Boolean).map(String);
+}
+
+function art(client, item) {
+    return {
+        backdrop: client.getScaledImageUrl(item.Id, { type: "Backdrop", tag: item.BackdropImageTags[0], maxWidth: 1920, quality: 90 }),
+        logo: item.ImageTags?.Logo ? client.getScaledImageUrl(item.Id, { type: "Logo", tag: item.ImageTags.Logo, maxWidth: 800, quality: 90 }) : ""
+    };
+}
+
+function element(tag, className, text) {
+    const node = document.createElement(tag);
+    node.className = className;
+    if (text) {
+        node.textContent = text;
+    }
+    return node;
+}
+
+function icon(name) {
+    const node = element("span", "material-icons " + name);
+    node.setAttribute("aria-hidden", "true");
+    return node;
+}
+
+function title(entry) {
+    const heading = element("h2", "palatina-spotlight-title");
+    if (entry.art.logo) {
+        const logo = element("img", "palatina-spotlight-logo");
+        logo.src = entry.art.logo;
+        logo.alt = entry.item.Name;
+        heading.append(logo);
+    } else {
+        heading.textContent = entry.item.Name;
+    }
+    return heading;
+}
+
+function meta(entry) {
+    const line = element("div", "palatina-spotlight-meta");
+    facts(entry.item).forEach((fact) => line.append(element("span", "", fact)));
+    return line;
+}
+
+function play(entry) {
+    const button = element("button", "palatina-spotlight-play itemAction");
+    const item = entry.item;
+    button.type = "button";
+    Object.entries({
+        action: "resume",
+        id: item.Id,
+        serverid: item.ServerId,
+        type: item.Type,
+        mediatype: item.MediaType ?? "",
+        isfolder: String(Boolean(item.IsFolder)),
+        positionticks: String(item.UserData?.PlaybackPositionTicks ?? 0)
+    }).forEach(([key, value]) => button.setAttribute("data-" + key, value));
+    button.append(icon("play_arrow"), element("span", "", "Play"));
+    return button;
+}
+
+function info(entry) {
+    const link = element("a", "palatina-spotlight-info");
+    link.href = "#/details?id=" + entry.item.Id + "&serverId=" + entry.item.ServerId;
+    link.append(icon("info"), element("span", "", "More info"));
+    return link;
+}
+
+function body(entry) {
+    const content = element("div", "palatina-spotlight-body");
+    const actions = element("div", "palatina-spotlight-actions");
+    actions.append(play(entry), info(entry));
+    content.append(title(entry), meta(entry));
+    if (entry.item.Overview) {
+        content.append(element("p", "palatina-spotlight-overview", entry.item.Overview));
+    }
+    content.append(actions);
+    return content;
+}
+
+function visible() {
+    return document.visibilityState === "visible" && state.hero?.isConnected && state.hero.offsetParent !== null;
+}
+
+function show(index) {
+    const hero = state.hero;
+    const entry = state.items[index];
+    state.index = index;
+    hero.querySelectorAll(".palatina-spotlight-art").forEach((layer, position) => layer.classList.toggle("is-active", position === index));
+    hero.querySelectorAll(".palatina-spotlight-pager > button").forEach((dot, position) => dot.classList.toggle("is-active", position === index));
+    hero.querySelectorAll(".palatina-spotlight-body").forEach((node) => node.remove());
+    hero.append(body(entry));
+    hero.dispatchEvent(new CustomEvent("palatina-art", { bubbles: true, detail: { url: "url(\"" + entry.art.backdrop + "\")" } }));
+    return;
+}
+
+function tick() {
+    if (state.paused || !visible() || state.items.length < 2) {
+        return;
+    }
+    show((state.index + 1) % state.items.length);
+    return;
+}
+
+function restart() {
+    clearInterval(state.timer);
+    state.timer = setInterval(tick, interval);
+    return;
+}
+
+function forward(button) {
+    const host = document.querySelector("#indexPage .itemsContainer");
+    if (!host) {
+        return;
+    }
+    const proxy = button.cloneNode(false);
+    proxy.hidden = true;
+    host.append(proxy);
+    proxy.click();
+    proxy.remove();
+    return;
+}
+
+function click(event) {
+    const dot = event.target.closest(".palatina-spotlight-pager > button");
+    if (dot) {
+        show(Number(dot.dataset.index));
+        restart();
+        return;
+    }
+    const button = event.target.closest(".palatina-spotlight-play");
+    if (button) {
+        event.preventDefault();
+        forward(button);
+    }
+    return;
+}
+
+function build(entries) {
+    const hero = element("section", "palatina-spotlight");
+    const pager = element("div", "palatina-spotlight-pager");
+    entries.forEach((entry, index) => {
+        const layer = element("div", "palatina-spotlight-art");
+        layer.style.backgroundImage = "url(\"" + entry.art.backdrop + "\")";
+        hero.append(layer);
+        const dot = element("button", "");
+        dot.type = "button";
+        dot.dataset.index = String(index);
+        dot.setAttribute("aria-label", entry.item.Name);
+        pager.append(dot);
+        return;
+    });
+    if (entries.length > 1) {
+        hero.append(pager);
+    }
+    hero.addEventListener("click", click);
+    hero.addEventListener("pointerenter", () => {
+        state.paused = true;
+        return;
+    });
+    hero.addEventListener("pointerleave", () => {
+        state.paused = false;
+        return;
+    });
+    return hero;
+}
+
+function same(entries) {
+    return entries.length === state.items.length && entries.every((entry, index) => entry.item.Id === state.items[index].item.Id);
+}
+
+function render(page, entries) {
+    const tab = page.querySelector("#homeTab");
+    if (!tab) {
+        return;
+    }
+    if (!entries.length) {
+        state.hero?.remove();
+        state.hero = null;
+        state.items = [];
+        tab.classList.remove("palatina-spotlight-home");
+        return;
+    }
+    if (state.hero?.isConnected && tab.contains(state.hero) && same(entries)) {
+        show(state.index);
+        return;
+    }
+    state.hero?.remove();
+    state.items = entries;
+    state.hero = build(entries);
+    tab.prepend(state.hero);
+    tab.classList.add("palatina-spotlight-home");
+    show(0);
+    restart();
+    return;
+}
+
+function load(page) {
+    const client = window.ApiClient;
+    if (!client) {
+        return;
+    }
+    client.getItems(client.getCurrentUserId(), query()).then((result) => {
+        const entries = (result?.Items ?? []).filter((item) => item.BackdropImageTags?.length).map((item) => ({ item: item, art: art(client, item) }));
+        render(page, entries);
+        return;
+    }).catch(() => null);
+    return;
+}
+
+export function start() {
+    onView("indexPage", load);
+    return;
+}

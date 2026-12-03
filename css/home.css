@@ -1,0 +1,130 @@
+.homePage .sectionTitle-cards {
+    font-size: 1.9rem;
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.015em;
+}
+
+.homePage :is(.sectionTitleContainer-cards, div:not(.sectionTitleContainer-cards) > .sectionTitle-cards) {
+    margin-top: 1.25rem;
+}
+
+.homePage :is(.overflowPortraitCard, .overflowBackdropCard:not([data-type="CollectionFolder"])) :is(.cardText, .cardText > .textActionButton) {
+    text-align: start !important;
+}
+
+.homePage .overflowPortraitCard .cardText-first,
+.homePage .overflowPortraitCard .cardText-first a[href] {
+    color: var(--palatina-color-text);
+    font-weight: 600;
+}
+
+.homePage .overflowBackdropCard:not([data-type="CollectionFolder"]) > .cardBox {
+    position: relative;
+}
+
+.homePage .overflowBackdropCard:not([data-type="CollectionFolder"]) .cardImageContainer::before {
+    position: absolute;
+    inset: 0;
+    content: "";
+    background: linear-gradient(transparent 40%, rgb(var(--palatina-color-background-channel) / 80%));
+    pointer-events: none;
+}
+
+.homePage .overflowBackdropCard:not([data-type="CollectionFolder"]) .cardText {
+    position: absolute;
+    inset-inline: 1rem;
+    z-index: 1;
+    pointer-events: none;
+    transition: opacity 0.2s;
+}
+
+.homePage .overflowBackdropCard:not([data-type="CollectionFolder"]) .cardText-first {
+    bottom: 2.3rem;
+    font-size: 1.1rem;
+    font-weight: 700;
+}
+
+.homePage .overflowBackdropCard:not([data-type="CollectionFolder"]) .cardText-secondary {
+    bottom: 1.15rem;
+    font-size: 0.85rem;
+}
+
+.homePage .overflowBackdropCard:not([data-type="CollectionFolder"]) :is(.cardText-first, .cardText-first a[href]) {
+    color: var(--palatina-caption-color);
+}
+
+.homePage .overflowBackdropCard:not([data-type="CollectionFolder"]) :is(.cardText-secondary, .cardText-secondary a[href]) {
+    color: var(--palatina-caption-muted);
+}
+
+.homePage .overflowBackdropCard:not([data-type="CollectionFolder"]) .innerCardFooter {
+    right: 1rem;
+    bottom: 0.7rem;
+    left: 1rem;
+    border-radius: 2px;
+}
+
+.homePage .overflowBackdropCard:not([data-type="CollectionFolder"]) .itemProgressBar {
+    height: 3px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .homePage .overflowBackdropCard:not([data-type="CollectionFolder"]):hover .cardText {
+        opacity: 0;
+    }
+}
+
+@media (width >= 48.125em) {
+    .homePage .overflowBackdropCard:not([data-type="CollectionFolder"]) {
+        width: 38vw;
+    }
+}
+
+@media (width >= 75em) {
+    .homePage .overflowBackdropCard:not([data-type="CollectionFolder"]) {
+        width: 30vw;
+    }
+
+    .homePage .overflowPortraitCard {
+        width: 17.5vw;
+    }
+}
+
+@media (width >= 87.5em) {
+    .homePage .overflowPortraitCard {
+        width: 15.2vw;
+    }
+}
+
+@media (width >= 100em) {
+    .homePage .overflowBackdropCard:not([data-type="CollectionFolder"]) {
+        width: 28vw;
+    }
+
+    .homePage .overflowPortraitCard {
+        width: 14.4vw;
+    }
+}
+
+@media (width >= 120em) {
+    .homePage .overflowPortraitCard {
+        width: 12.9vw;
+    }
+}
+
+@media (width >= 131.25em) {
+    .homePage .overflowPortraitCard {
+        width: 11.6vw;
+    }
+}
+
+@media (width >= 156.25em) {
+    .homePage .overflowBackdropCard:not([data-type="CollectionFolder"]) {
+        width: 27vw;
+    }
+}
+
+.layout-mobile .homePage .overflowBackdropCard:not([data-type="CollectionFolder"]) :is(.cardText, .innerCardFooter) {
+    right: calc(var(--palatina-icon-size) + var(--palatina-gap-row) * 2 + 0.5rem);
+}

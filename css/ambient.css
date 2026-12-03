@@ -1,0 +1,32 @@
+#homeTab.palatina-ambient-home {
+    position: relative;
+    isolation: isolate;
+}
+
+.palatina-ambient {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: -1;
+    height: 100vh;
+    overflow: hidden;
+    pointer-events: none;
+    mask-image: linear-gradient(#000, rgb(0 0 0 / 55%) 45%, transparent 90%);
+}
+
+.palatina-ambient-layer {
+    position: absolute;
+    top: -10%;
+    left: -10%;
+    width: 12%;
+    height: 12%;
+    background: center / cover no-repeat;
+    opacity: 0;
+    transform: scale(10);
+    transform-origin: 0 0;
+    filter: blur(6px) saturate(1.4);
+    transition: opacity 0.8s;
+}
+
+.palatina-ambient-layer.is-active {
+    opacity: var(--palatina-ambient-strength);
+}

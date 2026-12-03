@@ -1,0 +1,130 @@
+#homeTab.palatina-spotlight-home > .sections {
+    position: relative;
+    margin-top: calc(-1 * var(--palatina-spotlight-overlap));
+}
+
+.palatina-spotlight {
+    position: relative;
+    height: var(--palatina-spotlight-height);
+    margin-top: calc(-1 * var(--palatina-header-height, 48px));
+    overflow: hidden;
+}
+
+.palatina-spotlight-art {
+    position: absolute;
+    inset: 0;
+    background: center 25% / cover no-repeat;
+    opacity: 0;
+    transition: opacity 0.8s;
+    mask-image: linear-gradient(#000 45%, rgb(0 0 0 / 35%) 78%, transparent);
+}
+
+.palatina-spotlight-art::after {
+    position: absolute;
+    inset: 0;
+    content: "";
+    background: linear-gradient(to var(--palatina-spotlight-side, right), rgb(var(--palatina-color-background-channel) / 85%), rgb(var(--palatina-color-background-channel) / 55%) 32%, transparent 62%);
+}
+
+[dir="rtl"] .palatina-spotlight-art::after {
+    --palatina-spotlight-side: left;
+}
+
+.palatina-spotlight-art.is-active {
+    opacity: 1;
+}
+
+.palatina-spotlight-body {
+    position: absolute;
+    bottom: calc(var(--palatina-spotlight-overlap) + 2.25rem);
+    inset-inline-start: 3.3%;
+    width: min(34rem, 80%);
+    animation: palatina-spotlight-in 0.5s ease-out;
+}
+
+@keyframes palatina-spotlight-in {
+    from {
+        opacity: 0;
+        transform: translateY(0.5rem);
+    }
+}
+
+.palatina-spotlight-title {
+    margin: 0 0 1.1rem;
+    font-size: 3rem;
+    font-weight: 700;
+    line-height: 1.05;
+}
+
+.palatina-spotlight-logo {
+    display: block;
+    max-width: min(26rem, 100%);
+    max-height: 8rem;
+    object-fit: contain;
+    object-position: left bottom;
+}
+
+[dir="rtl"] .palatina-spotlight-logo {
+    object-position: right bottom;
+}
+
+.palatina-spotlight-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 0.55rem;
+    margin-bottom: 0.7rem;
+    font-size: 0.95rem;
+}
+
+.palatina-spotlight-meta > span + span::before {
+    margin-inline-end: 0.55rem;
+    content: "·";
+}
+
+.palatina-spotlight-overview {
+    display: -webkit-box;
+    margin: 0 0 1.4rem;
+    overflow: hidden;
+    font-size: 1rem;
+    line-height: 1.45;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+}
+
+.palatina-spotlight-actions {
+    display: flex;
+    gap: 0.6rem;
+}
+
+.palatina-spotlight-pager {
+    position: absolute;
+    bottom: calc(var(--palatina-spotlight-overlap) + 2.25rem);
+    inset-inline-end: 3.3%;
+    display: flex;
+    gap: 0.4rem;
+}
+
+@media (width <= 50em) {
+    .palatina-spotlight-body {
+        width: calc(100% - 6.6%);
+    }
+
+    .palatina-spotlight-title {
+        margin-bottom: 0.8rem;
+        font-size: 2rem;
+    }
+
+    .palatina-spotlight-logo {
+        max-width: 70%;
+        max-height: 5rem;
+    }
+
+    .palatina-spotlight-overview {
+        margin-bottom: 1rem;
+        -webkit-line-clamp: 2;
+    }
+
+    .palatina-spotlight-pager {
+        display: none;
+    }
+}
