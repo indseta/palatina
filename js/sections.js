@@ -1,6 +1,6 @@
 import { onView } from "./router.js";
 import { cards, escape } from "./cards.js";
-import { genres, movies, newest, shows, watching } from "./queries.js";
+import { added, genres, movies, newest, shows, watching } from "./queries.js";
 
 const wide = {
     shape: "overflowBackdrop",
@@ -96,6 +96,14 @@ const rows = [
     {
         card: tall,
         open: random(2)
+    },
+    {
+        card: tall,
+        open: fixed("Recently Added Movies", (client) => added(client, "Movie"))
+    },
+    {
+        card: tall,
+        open: fixed("Recently Added Shows", (client) => added(client, "Series"))
     }
 ];
 

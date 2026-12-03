@@ -85,6 +85,11 @@ export function shows(client) {
     });
 }
 
+export function added(client, type) {
+    const sort = type === "Series" ? "DateLastContentAdded,SortName" : "DateCreated,SortName";
+    return get(client, "Items", { ...base(client), IncludeItemTypes: type, Recursive: true, SortBy: sort, SortOrder: "Descending", Limit: limit }).then((result) => result.Items);
+}
+
 export function genres(client, count) {
     return get(client, "Genres", { userId: client.getCurrentUserId(), IncludeItemTypes: "Movie", Recursive: true, Fields: "ItemCounts", EnableTotalRecordCount: false }).then((result) => {
         const ranked = result.Items.filter((item) => item.MovieCount).sort((a, b) => b.MovieCount - a.MovieCount);
