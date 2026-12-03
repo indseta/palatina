@@ -113,7 +113,7 @@ function show(index) {
 }
 
 function advance(event) {
-    if (event.target.matches(".palatina-spotlight-pager > .is-active > .palatina-spotlight-fill") && state.items.length > 1) {
+    if (event.target.matches(".palatina-spotlight-pager > .is-active .palatina-spotlight-fill") && state.items.length > 1) {
         show((state.index + 1) % state.items.length);
     }
     return;

@@ -126,6 +126,6 @@
     }
 
     .palatina-spotlight-pager {
-        display: none;
+        visibility: hidden;
     }
 }
