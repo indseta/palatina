@@ -102,9 +102,13 @@ function started(card, index, found, serverId) {
     };
     const known = found.get(card.dataset.id);
     if (known) {
-        return { ...known, UserData: user };
+        const tags = thumbs.has(known.Id) ? { ...known.ImageTags, Thumb: "sample" } : known.ImageTags;
+        return { ...known, ImageTags: tags, UserData: user };
     }
     const lines = [...card.querySelectorAll(".cardText a")];
+    if (lines[0]?.dataset.id && thumbs.has(card.dataset.id) && !thumbs.has(lines[0].dataset.id)) {
+        thumbs.set(lines[0].dataset.id, thumbs.get(card.dataset.id));
+    }
     const episode = (lines[1]?.textContent ?? "").match(/^S(\d+):E(\d+) - (.*)$/);
     return {
         Id: card.dataset.id,
@@ -118,9 +122,8 @@ function started(card, index, found, serverId) {
         SeriesId: lines[0]?.dataset.id,
         ParentIndexNumber: episode ? Number(episode[1]) : undefined,
         IndexNumber: episode ? Number(episode[2]) : undefined,
-        ImageTags: {
-            Thumb: "sample"
-        },
+        ImageTags: lines[0]?.dataset.id ? {} : { Thumb: "sample" },
+        SeriesThumbImageTag: lines[0]?.dataset.id ? "sample" : undefined,
         UserData: user
     };
 }
