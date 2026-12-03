@@ -75,7 +75,8 @@ function image(client, item, options) {
     return {
         url: url,
         blurhash: item.ImageBlurHashes?.[picked.type]?.[picked.tag],
-        cover: picked.type === "Primary" && Boolean(shaped) && Math.abs(shaped - aspect) / aspect <= 0.2
+        cover: picked.type === "Primary" && Boolean(shaped) && Math.abs(shaped - aspect) / aspect <= 0.2,
+        titled: picked.type === "Thumb" && (item.Type !== "Episode" || picked.id !== item.Id)
     };
 }
 
@@ -116,12 +117,34 @@ function year(item) {
     return start;
 }
 
+function left(item) {
+    const total = item.RunTimeTicks ?? 0;
+    const position = item.UserData?.PlaybackPositionTicks ?? 0;
+    if (!total || !position || position >= total) {
+        return "";
+    }
+    const minutes = Math.max(1, Math.round((total - position) / 600000000));
+    const hours = Math.floor(minutes / 60);
+    if (!hours) {
+        return minutes + "m left";
+    }
+    return minutes % 60 ? hours + "h " + (minutes % 60) + "m left" : hours + "h left";
+}
+
 function link(target, text) {
     const label = escape(text);
     return "<a href=\"" + route(target.Id, target.ServerId) + "\" data-id=\"" + target.Id + "\" data-serverid=\"" + target.ServerId + "\" data-type=\"" + target.Type + "\" data-mediatype=\"undefined\" data-channelid=\"undefined\" data-isfolder=\"" + target.IsFolder + "\" class=\"itemAction textActionButton\" title=\"" + label + "\" data-action=\"link\">" + label + "</a>";
 }
 
-function lines(item, options) {
+function caption(item) {
+    const text = item.Type === "Episode" ? link({ Id: item.Id, ServerId: item.ServerId, Type: item.Type, IsFolder: item.IsFolder }, title(item)) : left(item) || year(item);
+    return "<div class=\"cardText cardTextCentered cardText-secondary\"><bdi>" + text + "</bdi></div><div class=\"cardText cardTextCentered\">&nbsp;</div>";
+}
+
+function lines(item, options, titled) {
+    if (titled) {
+        return caption(item);
+    }
     const texts = [];
     if (options.parent && (item.Type === "Episode" || item.Type === "Season") && item.SeriesName) {
         texts.push(item.SeriesId ? link({ Id: item.SeriesId, ServerId: item.ServerId, Type: "Series", IsFolder: true }, item.SeriesName) : escape(item.SeriesName));
@@ -206,7 +229,7 @@ function card(client, item, index, options) {
     const open = "<a href=\"" + route(item.Id, item.ServerId) + "\" data-action=\"link\" class=\"cardImageContainer" + (art?.cover ? " coveredImage" : "") + (art ? "" : " " + tint(item.Name)) + " cardContent itemAction" + (art ? " lazy\" data-src=\"" + art.url + "\"" + (art.blurhash ? " data-blurhash=\"" + art.blurhash + "\"" : "") : "\"") + label + ">";
     const inner = indicators(item) + (art ? "" : icon) + footer(item);
     const overlay = (mode === "mobile" ? corner(item) : "") + (mode === "desktop" ? hover(item) : "");
-    return "<div" + attributes(item, String(index)) + " class=\"" + classes + "\"><div class=\"cardBox cardBox-bottompadded\"><div class=\"cardScalable\"><div class=\"cardPadder cardPadder-" + options.shape + "\">" + (art ? icon : "") + "</div>" + open + inner + "</a>" + overlay + "</div>" + lines(item, options) + "</div></div>";
+    return "<div" + attributes(item, String(index)) + " class=\"" + classes + "\"><div class=\"cardBox cardBox-bottompadded\"><div class=\"cardScalable\"><div class=\"cardPadder cardPadder-" + options.shape + "\">" + (art ? icon : "") + "</div>" + open + inner + "</a>" + overlay + "</div>" + lines(item, options, Boolean(art?.titled)) + "</div></div>";
 }
 
 export function cards(client, items, options) {
