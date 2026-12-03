@@ -1,7 +1,6 @@
 const showAtSecondsLeft = 12;
 const minimumSecondsLeft = 5;
 const next = {
-    title: "Harbor Lights - S1:E2 - Low Water",
     runtime: "1m",
     seconds: 60
 };
@@ -23,7 +22,7 @@ function getHtml() {
         + "</div>";
 }
 
-export function startUpNext(video, view, osdVisible, finish) {
+export function startUpNext(video, view, osdVisible, finish, title) {
     const element = view.querySelector(".upNextContainer");
     const state = {
         displayed: false,
@@ -75,7 +74,7 @@ export function startUpNext(video, view, osdVisible, finish) {
         element.innerHTML = getHtml();
         element.classList.add("hide", "upNextDialog", "upNextDialog-hidden");
         element.querySelector(".upNextDialog-mediainfo").innerHTML = "<div class=\"mediaInfoItem\">" + next.runtime + "</div><div class=\"endsAt mediaInfoItem\">" + endsAt(next.seconds) + "</div>";
-        element.querySelector(".upNextDialog-title").innerText = next.title;
+        element.querySelector(".upNextDialog-title").innerText = title;
         element.querySelector(".btnHide").addEventListener("click", hide);
         element.querySelector(".btnStartNow").addEventListener("click", () => hide().then(finish));
         clearHideListener();

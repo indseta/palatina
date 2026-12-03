@@ -28,7 +28,9 @@ count() {
     curl -fs "$DEMO_URL/Items?IncludeItemTypes=$1&Recursive=true&Limit=0" -H "$auth" | sed 's/.*"TotalRecordCount":\([0-9]*\).*/\1/I'
     return 0
 }
-until [ "$(count Movie)" = "$(grep -c '^movie|' demo/catalog.txt)" ] && [ "$(count Episode)" = "$(( $(grep -c '^series|' demo/catalog.txt) * 5 ))" ]; do
+movies=$(find "$DEMO_DIR/media/Movies" -name '*.webm' | wc -l)
+episodes=$(find "$DEMO_DIR/media/Shows" -name '*.webm' | wc -l)
+until [ "$(count Movie)" = "$movies" ] && [ "$(count Episode)" = "$episodes" ]; do
     if curl -fs "$DEMO_URL/ScheduledTasks" -H "$auth" | sed 's/},{"Name"/}\n{"Name"/g' | grep '"Key":"RefreshLibrary"' | grep -q '"State":"Idle"'; then
         curl -fs -X POST "$DEMO_URL/Library/Refresh" -H "$auth"
     fi

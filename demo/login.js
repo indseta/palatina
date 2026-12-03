@@ -10,6 +10,6 @@ export async function login(page) {
     await page.fill("#txtManualName", user);
     await page.fill("#txtManualPassword", password);
     await page.click(".manualLoginForm button[type=submit]");
-    await page.waitForSelector("#indexPage .card");
+    await page.waitForSelector("#indexPage .card >> visible=true");
     return;
 }

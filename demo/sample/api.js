@@ -245,6 +245,15 @@ function answer(path, query, screens) {
     };
 }
 
+export function nextTitle(screens) {
+    catalog ??= build(screens);
+    const episode = catalog.resume.find((entry) => entry.Type === "Episode" && entry.SeriesName);
+    if (!episode) {
+        return "";
+    }
+    return episode.SeriesName + " - S" + episode.ParentIndexNumber + ":E" + episode.IndexNumber + " - " + episode.Name;
+}
+
 export function viewParams(screen) {
     return params(screen.hash);
 }

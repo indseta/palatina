@@ -33,7 +33,7 @@ function fullscreenElement() {
     return document.fullscreenElement ?? document.webkitFullscreenElement ?? null;
 }
 
-export function startPlayer(back) {
+export function startPlayer(back, title) {
     const view = document.querySelector("#videoOsdPage");
     const video = document.querySelector("video");
     if (!view || !video) {
@@ -57,7 +57,7 @@ export function startPlayer(back) {
     const timers = { hide: 0, click: 0, fade: 0 };
     const state = { visible: true, mouseDown: false, lastMove: null, lastTouch: 0 };
     const skip = startSkip(video, seek);
-    const upNext = startUpNext(video, view, () => state.visible, back);
+    const upNext = startUpNext(video, view, () => state.visible, back, title);
 
     function listen(target, type, handler, settings) {
         target.addEventListener(type, handler, settings);

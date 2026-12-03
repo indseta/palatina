@@ -1,4 +1,4 @@
-import { serveItems, viewParams } from "./api.js";
+import { nextTitle, serveItems, viewParams } from "./api.js";
 import { hasBackdrop, loadBackdrop } from "./backdrop.js";
 import { loadImages } from "./images.js";
 import { bindScrollers } from "./scroller.js";
@@ -193,7 +193,7 @@ function begin(screen) {
         return;
     }
     if (screen.kind === "player") {
-        stopPlayer = startPlayer(back);
+        stopPlayer = startPlayer(back, nextTitle(data.screens));
         if (autoplay) {
             document.querySelector("video")?.play().catch(() => null);
         }
