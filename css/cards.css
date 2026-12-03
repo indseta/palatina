@@ -224,3 +224,15 @@
         width: 45.5vw;
     }
 }
+
+@media (width < 25em) and (orientation: portrait) {
+    .overflowPortraitCard {
+        width: 32vw;
+    }
+}
+
+@media (25em <= width < 35em) and (orientation: portrait) {
+    .overflowPortraitCard {
+        width: 24.96vw;
+    }
+}
