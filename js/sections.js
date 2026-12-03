@@ -48,11 +48,11 @@ const rows = [
     },
     {
         card: tall,
-        open: fixed("Recently Released Movies", newest)
+        open: fixed("Latest Movies", newest)
     },
     {
         card: season,
-        open: fixed("New Episodes", shows)
+        open: fixed("Latest Seasons", shows)
     },
     {
         card: tall,
