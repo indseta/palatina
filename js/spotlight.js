@@ -126,7 +126,6 @@ function show(index) {
     hero.querySelectorAll(".palatina-spotlight-pager > button").forEach((dot, position) => dot.classList.toggle("is-active", position === index));
     hero.querySelectorAll(".palatina-spotlight-body").forEach((node) => node.remove());
     hero.append(body(entry));
-    hero.dispatchEvent(new CustomEvent("palatina-art", { bubbles: true, detail: { url: "url(\"" + entry.art.backdrop + "\")" } }));
     return;
 }
 

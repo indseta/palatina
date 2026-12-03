@@ -1,5 +1,4 @@
 import { start } from "./router.js";
-import { start as startAmbient } from "./ambient.js";
 import { start as startBackdrop } from "./backdrop.js";
 import { start as startDetails } from "./details.js";
 import { start as startHeader } from "./header.js";
@@ -19,7 +18,6 @@ import { start as startUpNext } from "./upnext.js";
 import { start as startWheel } from "./wheel.js";
 
 start();
-startAmbient();
 startBackdrop();
 startDetails();
 startHeader();
