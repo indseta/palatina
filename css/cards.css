@@ -192,3 +192,13 @@
 .layout-mobile .card:is(.overflowBackdropCard, .backdropCard) > .cardBox > .cardText {
     margin-inline-end: calc(var(--palatina-icon-size) + var(--palatina-gap-row) * 2 + 0.5rem);
 }
+
+@media (hover: hover) and (pointer: fine) {
+    .card {
+        pointer-events: none;
+    }
+
+    .card > .cardBox {
+        pointer-events: auto;
+    }
+}

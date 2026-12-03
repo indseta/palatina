@@ -1,4 +1,5 @@
 import { start } from "./router.js";
+import { start as startAutoscroll } from "./autoscroll.js";
 import { start as startBackdrop } from "./backdrop.js";
 import { start as startDetails } from "./details.js";
 import { start as startHeader } from "./header.js";
@@ -19,6 +20,7 @@ import { start as startUpNext } from "./upnext.js";
 import { start as startWheel } from "./wheel.js";
 
 start();
+startAutoscroll();
 startBackdrop();
 startDetails();
 startHeader();

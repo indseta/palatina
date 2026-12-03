@@ -497,14 +497,16 @@ button:is(.raised, .button-submit, .button-delete, .button-cancel),
 
 .palatina-spotlight-actions > .palatina-spotlight-play {
     display: inline-flex;
-    gap: 0.5rem;
+    gap: 0.6rem;
     align-items: center;
-    height: var(--palatina-control-height);
-    padding: 0 1.15rem 0 0.95rem;
+    justify-content: center;
+    min-width: 10rem;
+    height: 3rem;
+    padding: 0 1.75rem 0 1.5rem;
     border: 0;
     border-radius: var(--palatina-radius);
     font: inherit;
-    font-size: 0.95rem;
+    font-size: 1.05rem;
     font-weight: 600;
     cursor: pointer;
     transition: background-color 0.2s, color 0.2s;
@@ -540,4 +542,31 @@ button:is(.raised, .button-submit, .button-delete, .button-cancel),
 .palatina-spotlight-pager > button.is-active {
     color: var(--palatina-color-highlight);
     opacity: 1;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    :is(.paper-icon-button-light, .MuiIconButton-root):not(.cardOverlayButton, .listItemImageButton),
+    .detailButton {
+        pointer-events: none;
+    }
+
+    .detailButton-content > * {
+        pointer-events: auto;
+    }
+
+    :is(.paper-icon-button-light, .MuiIconButton-root):not(.cardOverlayButton, .listItemImageButton) > * {
+        pointer-events: auto;
+    }
+
+    .MuiToolbar-root a.MuiButton-text {
+        clip-path: inset(6px 8px 6px 4px);
+    }
+
+    .searchSuggestionsList a.button-link {
+        clip-path: inset(0.5em 1em);
+    }
+
+    a.MuiLink-root {
+        width: fit-content;
+    }
 }

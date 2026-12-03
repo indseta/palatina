@@ -143,3 +143,19 @@
 .MuiSvgIcon-root.MuiSelect-icon.MuiSelect-iconOpen {
     transform: none;
 }
+
+@media (hover: hover) and (pointer: fine) {
+    .MuiFormControlLabel-root,
+    .emby-checkbox-label {
+        pointer-events: none;
+    }
+
+    .MuiFormControlLabel-root > *,
+    .emby-checkbox-label > :is(.checkboxLabel, .checkboxOutline) {
+        pointer-events: auto;
+    }
+
+    :is(.MuiCheckbox-root, .MuiRadio-root) {
+        clip-path: inset(9px);
+    }
+}
