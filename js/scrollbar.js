@@ -7,7 +7,6 @@ const state = {
     travel: 0,
     rtl: false,
     pointer: null,
-    armed: false,
     drag: null
 };
 
@@ -55,35 +54,15 @@ function aim() {
 }
 
 function follow(event) {
-    state.pointer = {
+    state.pointer = event.type === "mouseleave" ? null : {
         x: event.clientX,
         y: event.clientY
     };
-    const hot = aim();
-    if (event.type === "mouseleave") {
-        state.armed = hot;
-    }
-    return;
-}
-
-function begin(event, y) {
-    state.armed = false;
-    state.drag = {
-        y: y,
-        top: window.scrollY,
-        ratio: state.range / state.travel
-    };
-    state.bar.classList.add("is-dragging");
-    try {
-        state.thumb.setPointerCapture(event.pointerId);
-    } catch {
-        return;
-    }
+    aim();
     return;
 }
 
 function grab(event) {
-    state.armed = false;
     if (event.button !== 0 || event.pointerType === "touch" || !state.travel) {
         return;
     }
@@ -93,32 +72,26 @@ function grab(event) {
     }
     event.preventDefault();
     event.stopPropagation();
-    begin(event, event.clientY);
+    state.thumb.setPointerCapture(event.pointerId);
+    state.drag = {
+        y: event.clientY,
+        top: window.scrollY,
+        ratio: state.range / state.travel
+    };
+    state.bar.classList.add("is-dragging");
+    return;
+}
+
+function pull(event) {
+    if (state.drag) {
+        window.scrollTo({ top: state.drag.top + (event.clientY - state.drag.y) * state.drag.ratio, behavior: "instant" });
+    }
     return;
 }
 
 function drop() {
     state.drag = null;
     state.bar.classList.remove("is-dragging");
-    return;
-}
-
-function pull(event) {
-    const pressed = event.buttons % 2 === 1;
-    if (!state.drag && state.armed && pressed && state.travel) {
-        begin(event, state.pointer.y);
-    }
-    if (!pressed) {
-        state.armed = false;
-    }
-    if (!state.drag) {
-        return;
-    }
-    if (!pressed) {
-        drop();
-        return;
-    }
-    window.scrollTo({ top: state.drag.top + (event.clientY - state.drag.y) * state.drag.ratio, behavior: "instant" });
     return;
 }
 
@@ -133,8 +106,7 @@ export function start() {
     document.addEventListener("pointerdown", grab, { capture: true });
     document.addEventListener("mousemove", follow, { passive: true });
     document.documentElement.addEventListener("mouseleave", follow);
-    document.addEventListener("pointermove", pull, { passive: true });
-    document.addEventListener("pointerup", drop);
+    state.thumb.addEventListener("pointermove", pull);
     state.thumb.addEventListener("lostpointercapture", drop);
     window.addEventListener("scroll", schedule, { passive: true });
     window.addEventListener("resize", schedule);
