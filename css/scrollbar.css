@@ -35,11 +35,11 @@
     inset-inline: 0 0.25rem;
     content: "";
     border-radius: var(--palatina-radius);
-    background-color: var(--palatina-color-translucent);
+    background-color: rgb(var(--palatina-color-highlight-channel) / 35%);
     transition: background-color 0.2s;
 }
 
 .palatina-scrollbar-thumb:hover::before,
 .palatina-scrollbar.is-dragging > .palatina-scrollbar-thumb::before {
-    background-color: var(--palatina-color-highlight);
+    background-color: rgb(var(--palatina-color-highlight-channel) / 50%);
 }
