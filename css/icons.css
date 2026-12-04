@@ -886,11 +886,11 @@
 }
 
 #sort-popover .MuiSvgIcon-root[data-testid="ArrowUpwardIcon"] {
-    --palatina-icon: url("../icons/fluent/chevron_up_24_filled.svg");
-    --palatina-icon-scale: 0.903;
+    --palatina-icon: url("../icons/fluent/arrow_sort_up_lines_16_filled.svg");
+    --palatina-icon-scale: 0.952;
 }
 
 #sort-popover .MuiSvgIcon-root[data-testid="ArrowDownwardIcon"] {
-    --palatina-icon: url("../icons/fluent/chevron_down_24_filled.svg");
-    --palatina-icon-scale: 0.897;
+    --palatina-icon: url("../icons/fluent/arrow_sort_down_lines_16_filled.svg");
+    --palatina-icon-scale: 0.952;
 }
