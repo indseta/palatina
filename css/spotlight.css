@@ -7,33 +7,52 @@
     position: relative;
     height: var(--palatina-spotlight-height);
     margin-top: calc(-1 * var(--palatina-header-height, 48px));
-    overflow: clip visible;
+    overflow: hidden;
 }
 
 .palatina-spotlight-arts {
     position: absolute;
-    inset: calc(-1 * var(--palatina-spotlight-height)) 0 0;
-    mask-image: linear-gradient(#000 72.5%, rgb(0 0 0 / 35%) 89%, transparent);
+    inset: 0;
+    mask-image: linear-gradient(#000 45%, rgb(0 0 0 / 35%) 78%, transparent);
 }
 
 .palatina-spotlight-art {
     position: absolute;
-    inset: 50% 0 0;
+    inset: 0;
     background: center 25% / cover no-repeat;
     opacity: 0;
 }
 
-.palatina-spotlight-art::before {
+.palatina-spotlight-glow {
+    position: fixed;
+    top: 0;
+    inset-inline: 0;
+    height: calc(var(--palatina-spotlight-height) * 0.45);
+    overflow: hidden;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.palatina-spotlight-top .palatina-spotlight-glow {
+    visibility: visible;
+}
+
+.palatina-spotlight-glow::before {
     position: absolute;
-    inset: auto 0 100%;
-    height: 100%;
+    inset: 0 0 auto;
+    height: var(--palatina-spotlight-height);
     content: "";
-    background: inherit;
-    transform: scaleY(-1);
+    background: var(--palatina-spotlight-art) center 25% / cover no-repeat;
+    transform: scaleY(20);
+    transform-origin: top;
+}
+
+html.palatina-spotlight-top {
+    background-color: var(--palatina-spotlight-edge, var(--palatina-color-background));
 }
 
 @media (width > 50em) {
-    .palatina-spotlight-arts::after {
+    :is(.palatina-spotlight-arts, .palatina-spotlight-glow)::after {
         position: absolute;
         inset: 0;
         z-index: 99;
@@ -41,7 +60,7 @@
         background: linear-gradient(to var(--palatina-spotlight-side, right), rgb(var(--palatina-color-background-channel) / 85%), rgb(var(--palatina-color-background-channel) / 55%) 32%, transparent 62%);
     }
 
-    [dir="rtl"] .palatina-spotlight-arts::after {
+    [dir="rtl"] :is(.palatina-spotlight-arts, .palatina-spotlight-glow)::after {
         --palatina-spotlight-side: left;
     }
 }

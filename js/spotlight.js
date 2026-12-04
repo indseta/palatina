@@ -6,6 +6,7 @@ const pool = 20;
 const count = 6;
 const limit = 1500;
 const backdrops = new Map();
+const wide = window.matchMedia("(width > 50em)");
 const state = {
     hero: null,
     items: [],
@@ -134,6 +135,61 @@ function body(entry) {
     };
 }
 
+function shade(image, hero) {
+    const width = hero.clientWidth;
+    const height = hero.clientHeight;
+    if (!image?.naturalWidth || !width || !height) {
+        return "";
+    }
+    const scale = Math.max(width / image.naturalWidth, height / image.naturalHeight);
+    const canvas = document.createElement("canvas");
+    canvas.width = 64;
+    canvas.height = 2;
+    const context = canvas.getContext("2d", { willReadFrequently: true });
+    context.imageSmoothingQuality = "high";
+    context.drawImage(image, (image.naturalWidth * scale - width) / 2 / scale, (image.naturalHeight * scale - height) / 4 / scale, width / scale, 8 / scale, 0, 0, 64, 2);
+    if (wide.matches) {
+        const channel = getComputedStyle(document.documentElement).getPropertyValue("--palatina-color-background-channel").trim();
+        const rtl = getComputedStyle(hero).direction === "rtl";
+        const gradient = context.createLinearGradient(rtl ? 64 : 0, 0, rtl ? 0 : 64, 0);
+        gradient.addColorStop(0, "rgb(" + channel + " / 85%)");
+        gradient.addColorStop(0.32, "rgb(" + channel + " / 55%)");
+        gradient.addColorStop(0.62, "rgb(" + channel + " / 0%)");
+        context.fillStyle = gradient;
+        context.fillRect(0, 0, 64, 2);
+    }
+    try {
+        const data = context.getImageData(0, 0, 64, 2).data;
+        const sum = [0, 0, 0];
+        for (let offset = 0; offset < data.length; offset += 4) {
+            sum[0] += data[offset];
+            sum[1] += data[offset + 1];
+            sum[2] += data[offset + 2];
+        }
+        return "rgb(" + sum.map((value) => Math.round(value / (data.length / 4))).join(" ") + ")";
+    } catch {
+        return "";
+    }
+}
+
+function edge(hero, entry) {
+    const root = document.documentElement;
+    const color = shade(backdrops.get(entry.art.backdrop), hero);
+    hero.querySelector(".palatina-spotlight-glow")?.style.setProperty("--palatina-spotlight-art", "url(\"" + entry.art.backdrop + "\")");
+    if (color) {
+        root.style.setProperty("--palatina-spotlight-edge", color);
+    } else {
+        root.style.removeProperty("--palatina-spotlight-edge");
+    }
+    return;
+}
+
+function top() {
+    const hero = state.hero;
+    document.documentElement.classList.toggle("palatina-spotlight-top", Boolean(hero?.isConnected && hero.offsetParent && window.scrollY <= 0));
+    return;
+}
+
 function reveal(hero, index) {
     const layer = hero.querySelectorAll(".palatina-spotlight-art")[index];
     if (!layer || layer === state.layer) {
@@ -164,6 +220,7 @@ function leave(node) {
 function swap(hero, index, node) {
     state.index = index;
     reveal(hero, index);
+    edge(hero, state.items[index]);
     const dots = hero.querySelectorAll(".palatina-spotlight-pager > button");
     dots.forEach((dot) => dot.classList.remove("is-active"));
     hero.getBoundingClientRect();
@@ -257,7 +314,7 @@ function build(entries) {
     const hero = element("section", "palatina-spotlight");
     const arts = element("div", "palatina-spotlight-arts");
     const pager = element("div", "palatina-spotlight-pager");
-    hero.append(arts);
+    hero.append(element("div", "palatina-spotlight-glow"), arts);
     entries.forEach((entry, index) => {
         if (entry.art.logo) {
             trimmed(entry.art.logo);
@@ -306,6 +363,7 @@ function render(page, entries) {
         state.hero = null;
         state.items = [];
         tab.classList.remove("palatina-spotlight-home");
+        top();
         return;
     }
     if (state.hero?.isConnected && tab.contains(state.hero) && same(entries)) {
@@ -319,6 +377,7 @@ function render(page, entries) {
     state.hero = build(entries);
     tab.prepend(state.hero);
     tab.classList.add("palatina-spotlight-home");
+    top();
     show(0);
     return;
 }
@@ -344,5 +403,7 @@ function load(page) {
 
 export function start() {
     onView("indexPage", load);
+    document.addEventListener("viewshow", top);
+    ["scroll", "wheel", "touchstart"].forEach((type) => window.addEventListener(type, top, { passive: true }));
     return;
 }
