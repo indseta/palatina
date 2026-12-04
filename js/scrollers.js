@@ -6,6 +6,7 @@ const pending = new Set();
 const watched = new WeakSet();
 const dragging = new WeakSet();
 const instances = new WeakMap();
+const hovered = { buttons: null };
 const resizer = new ResizeObserver((entries) => {
     entries.forEach((entry) => queue(entry.target));
     return;
@@ -281,6 +282,26 @@ function moved(event) {
     return;
 }
 
+function approach(event) {
+    const scroller = event.target.closest?.(selector);
+    const sibling = scroller?.previousElementSibling;
+    const buttons = event.target.closest?.(".emby-scrollbuttons") ?? (sibling?.classList.contains("emby-scrollbuttons") ? sibling : null);
+    if (hovered.buttons && hovered.buttons !== buttons) {
+        hovered.buttons.querySelectorAll(".palatina-near").forEach((button) => button.classList.remove("palatina-near"));
+    }
+    hovered.buttons = buttons;
+    if (!buttons) {
+        return;
+    }
+    const poster = buttons.nextElementSibling?.querySelector(".cardScalable")?.getBoundingClientRect().width ?? 0;
+    buttons.querySelectorAll(".emby-scrollbuttons-button").forEach((button) => {
+        const box = button.getBoundingClientRect();
+        button.classList.toggle("palatina-near", Math.abs(event.clientX - box.left - box.width / 2) <= poster);
+        return;
+    });
+    return;
+}
+
 export function start() {
     sweep(document.body);
     const observer = new MutationObserver((records) => {
@@ -293,5 +314,6 @@ export function start() {
     });
     observer.observe(document.body, { childList: true, subtree: true });
     ["scroll", "scrollend", "scrollanimate", "transitionend"].forEach((type) => document.addEventListener(type, moved, { capture: true, passive: true }));
+    document.addEventListener("mousemove", approach, { passive: true });
     return;
 }

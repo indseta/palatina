@@ -244,10 +244,10 @@ a.button-link[style]:active {
 }
 
 @media (hover: hover) and (pointer: fine) {
-    [dir="ltr"] :hover > .emby-scrollbuttons.palatina-scroll-start > .emby-scrollbuttons-button[data-direction="left"],
-    [dir="ltr"] :hover > .emby-scrollbuttons.palatina-scroll-end > .emby-scrollbuttons-button[data-direction="right"],
-    [dir="rtl"] :hover > .emby-scrollbuttons.palatina-scroll-start > .emby-scrollbuttons-button[data-direction="right"],
-    [dir="rtl"] :hover > .emby-scrollbuttons.palatina-scroll-end > .emby-scrollbuttons-button[data-direction="left"] {
+    [dir="ltr"] :hover > .emby-scrollbuttons.palatina-scroll-start > .emby-scrollbuttons-button.palatina-near[data-direction="left"],
+    [dir="ltr"] :hover > .emby-scrollbuttons.palatina-scroll-end > .emby-scrollbuttons-button.palatina-near[data-direction="right"],
+    [dir="rtl"] :hover > .emby-scrollbuttons.palatina-scroll-start > .emby-scrollbuttons-button.palatina-near[data-direction="right"],
+    [dir="rtl"] :hover > .emby-scrollbuttons.palatina-scroll-end > .emby-scrollbuttons-button.palatina-near[data-direction="left"] {
         opacity: 1;
         pointer-events: auto;
     }
