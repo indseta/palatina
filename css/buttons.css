@@ -355,8 +355,8 @@ a.button-link[style]:active {
     height: var(--palatina-header-icon);
     background-color: currentcolor;
     content: "";
-    -webkit-mask: url("../icons/fluent/home_24_filled.svg") center / 105.3% no-repeat;
-    mask: url("../icons/fluent/home_24_filled.svg") center / 105.3% no-repeat;
+    -webkit-mask: var(--palatina-svg-home-24-filled) center / 105.3% no-repeat;
+    mask: var(--palatina-svg-home-24-filled) center / 105.3% no-repeat;
 }
 
 body:has(#indexPage:not(.hide) #homeTab.is-active) .MuiToolbar-root a.MuiButton-root[href="#/"] {

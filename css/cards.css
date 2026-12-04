@@ -144,6 +144,7 @@
     grid-column: 1;
     margin-inline: 0.75rem;
     line-height: 1.25;
+    text-shadow: 0 1px 2px rgb(var(--palatina-color-background-channel) / 50%);
     pointer-events: none;
     transition: opacity 0.2s;
 }
