@@ -28,7 +28,7 @@
     top: 0;
     inset-inline: 0;
     height: calc(var(--palatina-spotlight-height) * 0.45);
-    overflow: hidden;
+    background: center / 100% 100% no-repeat;
     visibility: hidden;
     pointer-events: none;
 }
@@ -37,22 +37,12 @@
     visibility: visible;
 }
 
-.palatina-spotlight-glow::before {
-    position: absolute;
-    inset: 0 0 auto;
-    height: var(--palatina-spotlight-height);
-    content: "";
-    background: var(--palatina-spotlight-art) center 25% / cover no-repeat;
-    transform: scaleY(20);
-    transform-origin: top;
-}
-
 html.palatina-spotlight-top {
     background-color: var(--palatina-spotlight-edge, var(--palatina-color-background));
 }
 
 @media (width > 50em) {
-    :is(.palatina-spotlight-arts, .palatina-spotlight-glow)::after {
+    .palatina-spotlight-arts::after {
         position: absolute;
         inset: 0;
         z-index: 99;
@@ -60,7 +50,7 @@ html.palatina-spotlight-top {
         background: linear-gradient(to var(--palatina-spotlight-side, right), rgb(var(--palatina-color-background-channel) / 85%), rgb(var(--palatina-color-background-channel) / 55%) 32%, transparent 62%);
     }
 
-    [dir="rtl"] :is(.palatina-spotlight-arts, .palatina-spotlight-glow)::after {
+    [dir="rtl"] .palatina-spotlight-arts::after {
         --palatina-spotlight-side: left;
     }
 }
