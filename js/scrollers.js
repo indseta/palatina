@@ -2,6 +2,7 @@ const selector = ".emby-scroller:not([data-horizontal='false'])";
 const slack = 20;
 const threshold = 3;
 const lock = 10;
+const reach = 2.5;
 const pending = new Set();
 const watched = new WeakSet();
 const dragging = new WeakSet();
@@ -296,7 +297,7 @@ function approach(event) {
     const poster = buttons.nextElementSibling?.querySelector(".cardScalable")?.getBoundingClientRect().width ?? 0;
     buttons.querySelectorAll(".emby-scrollbuttons-button").forEach((button) => {
         const box = button.getBoundingClientRect();
-        button.classList.toggle("palatina-near", Math.abs(event.clientX - box.left - box.width / 2) <= poster);
+        button.classList.toggle("palatina-near", Math.abs(event.clientX - box.left - box.width / 2) <= poster * reach);
         return;
     });
     return;
