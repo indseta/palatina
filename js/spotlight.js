@@ -46,10 +46,12 @@ function facts(item) {
 }
 
 function art(client, item) {
+    const index = Math.floor(Math.random() * item.BackdropImageTags.length);
     return {
         backdrop: client.getScaledImageUrl(item.Id, {
             type: "Backdrop",
-            tag: item.BackdropImageTags[0],
+            index: index,
+            tag: item.BackdropImageTags[index],
             maxWidth: 1920,
             quality: 90
         }),
