@@ -1,0 +1,38 @@
+@media (hover: hover) and (pointer: fine) {
+    html {
+        scrollbar-width: none;
+    }
+
+    html::-webkit-scrollbar {
+        display: none;
+    }
+}
+
+.palatina-scrollbar {
+    position: fixed;
+    top: calc(var(--palatina-header-height, 48px) + 0.25rem);
+    bottom: 0.25rem;
+    inset-inline-end: 0.25rem;
+    z-index: 1099;
+    width: 0.5rem;
+    pointer-events: none;
+}
+
+.palatina-scrollbar.is-off {
+    visibility: hidden;
+}
+
+.palatina-scrollbar-thumb {
+    position: absolute;
+    top: 0;
+    inset-inline: 0;
+    border-radius: 0.25rem;
+    background-color: rgb(var(--palatina-color-interactive-channel) / 50%);
+    pointer-events: auto;
+    transition: background-color 0.2s;
+}
+
+.palatina-scrollbar-thumb:hover,
+.palatina-scrollbar.is-dragging > .palatina-scrollbar-thumb {
+    background-color: var(--palatina-color-highlight);
+}
