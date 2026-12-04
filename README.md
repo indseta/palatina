@@ -21,6 +21,10 @@ JS Injector > Add Script:
 
 Every push to `main` raises `version` in `package.json` (`0.1.0`, `0.1.1`, ...), and CI tags the commit with it once the lint check passes.
 
+## Home page
+
+The theme builds the home page itself. A spotlight of six recent movies sits on top. Below it are Continue Watching, Latest Movies, Latest Seasons, three random genre rows, Recently Added Movies and Recently Added Shows. The Home Screen Sections plugin is not needed. Jellyfin's own home sections stay hidden, and so does the Home entry in user settings.
+
 ## Layout
 
 - `css/palatina.css` imports one file per section. All button styling lives in `css/buttons.css`.

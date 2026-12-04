@@ -70,7 +70,13 @@ function image(client, item, options) {
     const aspect = aspects[options.shape];
     const width = share(options.shape);
     const ratio = window.devicePixelRatio || 1;
-    const url = client.getImageUrl(picked.id, { type: picked.type, fillHeight: Math.ceil(width / aspect * ratio), fillWidth: Math.ceil(width * ratio), quality: 96, tag: picked.tag });
+    const url = client.getImageUrl(picked.id, {
+        type: picked.type,
+        fillHeight: Math.ceil(width / aspect * ratio),
+        fillWidth: Math.ceil(width * ratio),
+        quality: 96,
+        tag: picked.tag
+    });
     const shaped = item.PrimaryImageAspectRatio;
     return {
         url: url,
@@ -123,7 +129,7 @@ function year(item) {
 
 function link(target, text) {
     const label = escape(text);
-    return "<a href=\"" + route(target.Id, target.ServerId) + "\" data-id=\"" + target.Id + "\" data-serverid=\"" + target.ServerId + "\" data-type=\"" + target.Type + "\" data-mediatype=\"undefined\" data-channelid=\"undefined\" data-isfolder=\"" + target.IsFolder + "\" class=\"itemAction textActionButton\" title=\"" + label + "\" data-action=\"link\">" + label + "</a>";
+    return "<a href=\"" + route(target.Id, target.ServerId) + "\" data-id=\"" + target.Id + "\" data-serverid=\"" + target.ServerId + "\" data-type=\"" + target.Type + "\" data-mediatype=\"undefined\" data-channelid=\"undefined\" data-isfolder=\"" + target.IsFolder + "\" class=\"itemAction textActionButton\" data-action=\"link\">" + label + "</a>";
 }
 
 function caption(item) {
@@ -131,7 +137,12 @@ function caption(item) {
     if (item.Type !== "Episode") {
         return filler + filler;
     }
-    return "<div class=\"cardText cardTextCentered cardText-secondary\"><bdi>" + link({ Id: item.Id, ServerId: item.ServerId, Type: item.Type, IsFolder: item.IsFolder }, title(item)) + "</bdi></div>" + filler;
+    return "<div class=\"cardText cardTextCentered cardText-secondary\"><bdi>" + link({
+        Id: item.Id,
+        ServerId: item.ServerId,
+        Type: item.Type,
+        IsFolder: item.IsFolder
+    }, title(item)) + "</bdi></div>" + filler;
 }
 
 function lines(item, options, titled) {
@@ -140,9 +151,19 @@ function lines(item, options, titled) {
     }
     const texts = [];
     if (options.parent && (item.Type === "Episode" || item.Type === "Season") && item.SeriesName) {
-        texts.push(item.SeriesId ? link({ Id: item.SeriesId, ServerId: item.ServerId, Type: "Series", IsFolder: true }, item.SeriesName) : escape(item.SeriesName));
+        texts.push(item.SeriesId ? link({
+            Id: item.SeriesId,
+            ServerId: item.ServerId,
+            Type: "Series",
+            IsFolder: true
+        }, item.SeriesName) : escape(item.SeriesName));
     }
-    texts.push(link({ Id: item.Id, ServerId: item.ServerId, Type: item.Type, IsFolder: item.IsFolder }, title(item, options.brief)));
+    texts.push(link({
+        Id: item.Id,
+        ServerId: item.ServerId,
+        Type: item.Type,
+        IsFolder: item.IsFolder
+    }, title(item, options.brief)));
     if (!options.brief) {
         texts.push(year(item));
     }
@@ -184,10 +205,10 @@ function footer(item) {
 
 function hover(item) {
     const data = item.UserData ?? {};
-    const play = "<button is=\"paper-icon-button-light\" class=\"" + button + " cardOverlayFab-primary\" data-action=\"resume\" title=\"Play\"><span class=\"material-icons cardOverlayButtonIcon cardOverlayButtonIcon-hover play_arrow\" aria-hidden=\"true\"></span></button>";
+    const play = "<button is=\"paper-icon-button-light\" class=\"" + button + " cardOverlayFab-primary\" data-action=\"resume\" aria-label=\"Play\"><span class=\"material-icons cardOverlayButtonIcon cardOverlayButtonIcon-hover play_arrow\" aria-hidden=\"true\"></span></button>";
     const played = markable(item) ? "<button is=\"emby-playstatebutton\" type=\"button\" data-action=\"none\" class=\"" + button + "\" data-id=\"" + item.Id + "\" data-serverid=\"" + item.ServerId + "\" data-itemtype=\"" + item.Type + "\" data-played=\"" + data.Played + "\"><span class=\"material-icons cardOverlayButtonIcon cardOverlayButtonIcon-hover check\" aria-hidden=\"true\"></span></button>" : "";
     const rated = item.UserData ? "<button is=\"emby-ratingbutton\" type=\"button\" data-action=\"none\" class=\"" + button + "\" data-id=\"" + item.Id + "\" data-serverid=\"" + item.ServerId + "\" data-itemtype=\"" + item.Type + "\" data-likes=\"" + (data.Likes ?? "") + "\" data-isfavorite=\"" + data.IsFavorite + "\"><span class=\"material-icons cardOverlayButtonIcon cardOverlayButtonIcon-hover favorite\" aria-hidden=\"true\"></span></button>" : "";
-    const more = "<button is=\"paper-icon-button-light\" class=\"" + button + "\" data-action=\"menu\" title=\"More\"><span class=\"material-icons cardOverlayButtonIcon cardOverlayButtonIcon-hover more_vert\" aria-hidden=\"true\"></span></button>";
+    const more = "<button is=\"paper-icon-button-light\" class=\"" + button + "\" data-action=\"menu\" aria-label=\"More\"><span class=\"material-icons cardOverlayButtonIcon cardOverlayButtonIcon-hover more_vert\" aria-hidden=\"true\"></span></button>";
     return "<div class=\"cardOverlayContainer itemAction\" data-action=\"link\">" + play + "<div class=\"cardOverlayButton-br flex\">" + played + rated + more + "</div></div>";
 }
 
@@ -195,7 +216,7 @@ function corner(item) {
     if (item.LocationType === "Virtual" && item.MediaType) {
         return "";
     }
-    return "<button is=\"paper-icon-button-light\" class=\"cardOverlayButton cardOverlayButton-br itemAction\" data-action=\"play\" title=\"Play\"><span class=\"material-icons cardOverlayButtonIcon play_arrow\" aria-hidden=\"true\"></span></button>";
+    return "<button is=\"paper-icon-button-light\" class=\"cardOverlayButton cardOverlayButton-br itemAction\" data-action=\"play\" aria-label=\"Play\"><span class=\"material-icons cardOverlayButtonIcon play_arrow\" aria-hidden=\"true\"></span></button>";
 }
 
 function attributes(item, index) {

@@ -84,7 +84,10 @@ function grab(event) {
 
 function pull(event) {
     if (state.drag) {
-        window.scrollTo({ top: state.drag.top + (event.clientY - state.drag.y) * state.drag.ratio, behavior: "instant" });
+        window.scrollTo({
+            top: state.drag.top + (event.clientY - state.drag.y) * state.drag.ratio,
+            behavior: "instant"
+        });
     }
     return;
 }
@@ -112,7 +115,12 @@ export function start() {
     window.addEventListener("resize", schedule);
     fine.addEventListener("change", schedule);
     new ResizeObserver(schedule).observe(state.bar);
-    new MutationObserver(schedule).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["class", "hidden"] });
+    new MutationObserver(schedule).observe(document.body, {
+        childList: true,
+        subtree: true,
+        attributes: true,
+        attributeFilter: ["class", "hidden"]
+    });
     schedule();
     return;
 }

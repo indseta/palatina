@@ -147,7 +147,10 @@ function drag(event) {
         state.started = true;
         if (!state.locked && path > lock) {
             state.locked = true;
-            window.addEventListener("click", block, { capture: true, once: true });
+            window.addEventListener("click", block, {
+                capture: true,
+                once: true
+            });
         }
         slider.scrollLeft = origin.left - x;
         if (released) {
@@ -313,8 +316,14 @@ export function start() {
         });
         return;
     });
-    observer.observe(document.body, { childList: true, subtree: true });
-    ["scroll", "scrollend", "scrollanimate", "transitionend"].forEach((type) => document.addEventListener(type, moved, { capture: true, passive: true }));
+    observer.observe(document.body, {
+        childList: true,
+        subtree: true
+    });
+    ["scroll", "scrollend", "scrollanimate", "transitionend"].forEach((type) => document.addEventListener(type, moved, {
+        capture: true,
+        passive: true
+    }));
     document.addEventListener("mousemove", approach, { passive: true });
     return;
 }

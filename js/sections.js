@@ -22,7 +22,10 @@ const picks = 3;
 const mounted = new WeakMap();
 
 function fixed(title, fetch) {
-    return (client) => Promise.resolve({ title: title, fetch: () => fetch(client) });
+    return (client) => Promise.resolve({
+        title: title,
+        fetch: () => fetch(client)
+    });
 }
 
 function near(above, index) {

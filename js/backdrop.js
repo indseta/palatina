@@ -1,6 +1,5 @@
 import { lookup } from "./lookup.js";
 
-const art = new Map();
 const shown = new WeakMap();
 
 function facts(item) {
@@ -31,18 +30,13 @@ function show(event) {
     const id = event.detail?.params?.id;
     const client = window.ApiClient;
     shown.set(page, id);
-    if (art.has(id)) {
-        apply(page, art.get(id));
-        return;
-    }
     page.classList.remove("palatina-bare");
     if (!id || !client) {
         return;
     }
     lookup(client, id).then((item) => {
-        art.set(id, facts(item));
         if (shown.get(page) === id) {
-            apply(page, art.get(id));
+            apply(page, facts(item));
         }
         return;
     }).catch(() => null);

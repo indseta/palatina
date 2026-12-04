@@ -6,7 +6,7 @@
 .itemProgressBar,
 .itemLinearProgress {
     background: rgb(var(--palatina-color-highlight-channel) / 20%);
-    backdrop-filter: blur(8px);
+    backdrop-filter: var(--palatina-poster-blur);
     transition: opacity 0.2s;
 }
 
@@ -22,7 +22,7 @@
 }
 
 .cardOverlayContainer {
-    backdrop-filter: blur(8px);
+    backdrop-filter: var(--palatina-poster-blur);
 }
 
 .countIndicator,
@@ -56,7 +56,7 @@
         background-color: rgb(var(--palatina-color-background-channel) / 50%);
         opacity: 0;
         transition: opacity 0.2s;
-        backdrop-filter: blur(8px);
+        backdrop-filter: var(--palatina-poster-blur);
         pointer-events: none;
     }
 

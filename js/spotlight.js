@@ -1,15 +1,13 @@
 import { onView } from "./router.js";
 import { released } from "./queries.js";
+import { shuffle } from "./shuffle.js";
 import { trimmed } from "./trim.js";
+import { paint, track } from "./overscroll.js";
 
 const pool = 20;
 const count = 6;
 const limit = 1500;
 const backdrops = new Map();
-const wide = window.matchMedia("(width > 50em)");
-const samples = 256;
-const rows = 4;
-const columns = 32;
 const state = {
     hero: null,
     items: [],
@@ -33,10 +31,6 @@ function decode(url) {
     return backdrops.get(url).decode().catch(() => null);
 }
 
-function shuffle(items) {
-    return items.map((item) => ({ item: item, order: Math.random() })).sort((a, b) => a.order - b.order).map((entry) => entry.item);
-}
-
 function runtime(ticks) {
     const minutes = Math.round(ticks / 600000000);
     const hours = Math.floor(minutes / 60);
@@ -53,8 +47,18 @@ function facts(item) {
 
 function art(client, item) {
     return {
-        backdrop: client.getScaledImageUrl(item.Id, { type: "Backdrop", tag: item.BackdropImageTags[0], maxWidth: 1920, quality: 90 }),
-        logo: item.ImageTags?.Logo ? client.getScaledImageUrl(item.Id, { type: "Logo", tag: item.ImageTags.Logo, maxWidth: 800, quality: 90 }) : ""
+        backdrop: client.getScaledImageUrl(item.Id, {
+            type: "Backdrop",
+            tag: item.BackdropImageTags[0],
+            maxWidth: 1920,
+            quality: 90
+        }),
+        logo: item.ImageTags?.Logo ? client.getScaledImageUrl(item.Id, {
+            type: "Logo",
+            tag: item.ImageTags.Logo,
+            maxWidth: 800,
+            quality: 90
+        }) : ""
     };
 }
 
@@ -138,88 +142,6 @@ function body(entry) {
     };
 }
 
-function sample(context, hero, width) {
-    if (!wide.matches) {
-        return;
-    }
-    const channel = getComputedStyle(document.documentElement).getPropertyValue("--palatina-color-background-channel").trim();
-    const rtl = getComputedStyle(hero).direction === "rtl";
-    const gradient = context.createLinearGradient(rtl ? width : 0, 0, rtl ? 0 : width, 0);
-    gradient.addColorStop(0, "rgb(" + channel + " / 85%)");
-    gradient.addColorStop(0.32, "rgb(" + channel + " / 55%)");
-    gradient.addColorStop(0.62, "rgb(" + channel + " / 0%)");
-    context.fillStyle = gradient;
-    context.fillRect(0, 0, width, rows);
-    return;
-}
-
-function blend(data, from, to) {
-    const sum = [0, 0, 0];
-    for (let row = 0; row < rows; row += 1) {
-        for (let column = from; column < to; column += 1) {
-            const offset = (row * samples + column) * 4;
-            sum[0] += data[offset];
-            sum[1] += data[offset + 1];
-            sum[2] += data[offset + 2];
-        }
-    }
-    return sum.map((value) => Math.round(value / ((to - from) * rows)));
-}
-
-function shade(image, hero) {
-    const width = hero.clientWidth;
-    const height = hero.clientHeight;
-    if (!image?.naturalWidth || !width || !height) {
-        return null;
-    }
-    const scale = Math.max(width / image.naturalWidth, height / image.naturalHeight);
-    const canvas = document.createElement("canvas");
-    canvas.width = samples;
-    canvas.height = rows;
-    const context = canvas.getContext("2d", { willReadFrequently: true });
-    context.imageSmoothingQuality = "high";
-    context.drawImage(image, (image.naturalWidth * scale - width) / 2 / scale, (image.naturalHeight * scale - height) / 4 / scale, width / scale, 8 / scale, 0, 0, samples, rows);
-    sample(context, hero, samples);
-    try {
-        const data = context.getImageData(0, 0, samples, rows).data;
-        const strip = new ImageData(columns, 1);
-        const step = samples / columns;
-        for (let column = 0; column < columns; column += 1) {
-            strip.data.set([...blend(data, column * step, (column + 1) * step), 255], column * 4);
-        }
-        canvas.width = columns;
-        canvas.height = 1;
-        context.putImageData(strip, 0, 0);
-        return {
-            color: "rgb(" + blend(data, 0, samples).join(" ") + ")",
-            strip: canvas.toDataURL()
-        };
-    } catch {
-        return null;
-    }
-}
-
-function edge(hero, entry) {
-    const root = document.documentElement;
-    const result = shade(backdrops.get(entry.art.backdrop), hero);
-    const glow = hero.querySelector(".palatina-spotlight-glow");
-    if (glow) {
-        glow.style.backgroundImage = result ? "url(\"" + result.strip + "\")" : "";
-    }
-    if (result) {
-        root.style.setProperty("--palatina-spotlight-edge", result.color);
-    } else {
-        root.style.removeProperty("--palatina-spotlight-edge");
-    }
-    return;
-}
-
-function top() {
-    const hero = state.hero;
-    document.documentElement.classList.toggle("palatina-spotlight-top", Boolean(hero?.isConnected && hero.offsetParent && window.scrollY <= 0));
-    return;
-}
-
 function reveal(hero, index) {
     const layer = hero.querySelectorAll(".palatina-spotlight-art")[index];
     if (!layer || layer === state.layer) {
@@ -229,10 +151,21 @@ function reveal(hero, index) {
         layer.classList.remove("is-shown");
         getComputedStyle(layer).opacity;
     }
+    if (!layer.style.backgroundImage) {
+        layer.style.backgroundImage = "url(\"" + state.items[index].art.backdrop + "\")";
+    }
     state.depth += 1;
     layer.style.zIndex = String(state.depth);
     layer.classList.add("is-shown");
     state.layer = layer;
+    return;
+}
+
+function ahead(entry) {
+    decode(entry.art.backdrop);
+    if (entry.art.logo) {
+        trimmed(entry.art.logo);
+    }
     return;
 }
 
@@ -250,13 +183,14 @@ function leave(node) {
 function swap(hero, index, node) {
     state.index = index;
     reveal(hero, index);
-    edge(hero, state.items[index]);
+    paint(hero, backdrops.get(state.items[index].art.backdrop));
     const dots = hero.querySelectorAll(".palatina-spotlight-pager > button");
     dots.forEach((dot) => dot.classList.remove("is-active"));
     hero.getBoundingClientRect();
     dots[index]?.classList.add("is-active");
     hero.querySelectorAll(".palatina-spotlight-body:not(.is-leaving)").forEach(leave);
     hero.append(node);
+    ahead(state.items[(index + 1) % state.items.length]);
     return;
 }
 
@@ -344,14 +278,9 @@ function build(entries) {
     const hero = element("section", "palatina-spotlight");
     const arts = element("div", "palatina-spotlight-arts");
     const pager = element("div", "palatina-spotlight-pager");
-    hero.append(element("div", "palatina-spotlight-glow"), arts);
+    hero.append(arts);
     entries.forEach((entry, index) => {
-        if (entry.art.logo) {
-            trimmed(entry.art.logo);
-        }
-        const layer = element("div", "palatina-spotlight-art");
-        layer.style.backgroundImage = "url(\"" + entry.art.backdrop + "\")";
-        arts.append(layer);
+        arts.append(element("div", "palatina-spotlight-art"));
         const dot = element("button", "");
         const track = element("span", "palatina-spotlight-track");
         track.append(element("span", "palatina-spotlight-fill"));
@@ -393,7 +322,7 @@ function render(page, entries) {
         state.hero = null;
         state.items = [];
         tab.classList.remove("palatina-spotlight-home");
-        top();
+        track(null);
         return;
     }
     if (state.hero?.isConnected && tab.contains(state.hero) && same(entries)) {
@@ -407,7 +336,7 @@ function render(page, entries) {
     state.hero = build(entries);
     tab.prepend(state.hero);
     tab.classList.add("palatina-spotlight-home");
-    top();
+    track(state.hero);
     show(0);
     return;
 }
@@ -417,12 +346,19 @@ function load(page) {
     if (!client) {
         return;
     }
-    released(client, pool, { ImageTypes: "Backdrop", Fields: "Overview,Genres", EnableImageTypes: "Backdrop,Logo" }).then((result) => {
+    released(client, pool, {
+        ImageTypes: "Backdrop",
+        Fields: "Overview,Genres",
+        EnableImageTypes: "Backdrop,Logo"
+    }).then((result) => {
         const items = result.filter((item) => item.BackdropImageTags?.length);
         const key = items.map((item) => item.Id).join();
         if (key !== state.pool || !state.items.length) {
             state.pool = key;
-            render(page, shuffle(items).slice(0, count).map((item) => ({ item: item, art: art(client, item) })));
+            render(page, shuffle(items).slice(0, count).map((item) => ({
+                item: item,
+                art: art(client, item)
+            })));
             return;
         }
         render(page, state.items);
@@ -433,7 +369,5 @@ function load(page) {
 
 export function start() {
     onView("indexPage", load);
-    document.addEventListener("viewshow", top);
-    ["scroll", "wheel", "touchstart"].forEach((type) => window.addEventListener(type, top, { passive: true }));
     return;
 }

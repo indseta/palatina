@@ -18,7 +18,10 @@ function choose(select, value) {
     close();
     if (select.value !== value) {
         select.value = value;
-        select.dispatchEvent(new Event("change", { bubbles: false, cancelable: true }));
+        select.dispatchEvent(new Event("change", {
+            bubbles: false,
+            cancelable: true
+        }));
     }
     return;
 }

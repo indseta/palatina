@@ -23,7 +23,11 @@ function watch(link) {
     }
     watched.add(link);
     rename(link);
-    new MutationObserver(() => rename(link)).observe(link, { childList: true, characterData: true, subtree: true });
+    new MutationObserver(() => rename(link)).observe(link, {
+        childList: true,
+        characterData: true,
+        subtree: true
+    });
     return;
 }
 
@@ -44,6 +48,9 @@ export function start() {
         records.forEach((record) => record.addedNodes.forEach(sweep));
         return;
     });
-    observer.observe(document.body, { childList: true, subtree: true });
+    observer.observe(document.body, {
+        childList: true,
+        subtree: true
+    });
     return;
 }

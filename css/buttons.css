@@ -108,7 +108,7 @@ a.button-link[style]:active {
     border: 1px solid transparent;
     border-radius: var(--palatina-radius);
     font-size: 0.875rem;
-    font-weight: 500;
+    font-weight: 400;
     line-height: normal;
 }
 
@@ -131,6 +131,14 @@ a.button-link[style]:active {
 .upNextDialog-buttons > .btnHide {
     border-color: var(--palatina-color-divider);
     background: transparent;
+}
+
+.skip-button-container > .skip-button {
+    margin: 0 0 0 auto;
+}
+
+.upNextContainer .upNextDialog-button {
+    margin: 0;
 }
 
 .button-link:hover,
@@ -259,7 +267,7 @@ a.button-link[style]:active {
     margin: 0;
     padding: 0;
     font-size: inherit;
-    font-weight: 500;
+    font-weight: 400;
 }
 
 .sectionTitleContainer .more.raised,
@@ -343,7 +351,7 @@ a.button-link[style]:active {
     margin-inline-start: -4px;
     padding: 6px 8px;
     font-size: 0.875rem;
-    font-weight: 500;
+    font-weight: 400;
 }
 
 .MuiToolbar-root a.MuiButton-root[href="#/"] > .MuiButton-startIcon > img {
@@ -561,7 +569,7 @@ button:is(.raised, .button-submit, .button-delete, .button-cancel),
     border-radius: var(--palatina-radius);
     font: inherit;
     font-size: 1.05rem;
-    font-weight: 600;
+    font-weight: 700;
     cursor: pointer;
     transition: background-color 0.2s, color 0.2s;
     background: var(--palatina-color-interactive);
