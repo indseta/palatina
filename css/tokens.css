@@ -36,7 +36,6 @@
     --palatina-spotlight-height: max(22rem, min(70vh, 56.25vw));
     --palatina-spotlight-overlap: 5.5rem;
     --palatina-caption-color: rgb(var(--palatina-color-highlight-channel) / 88%);
-    --palatina-caption-muted: rgb(var(--palatina-color-highlight-channel) / 62%);
 }
 
 @media (width <= 50em) {

@@ -109,19 +109,6 @@
     grid-area: 1 / 1 / -1 / -1;
 }
 
-.card:is(.overflowBackdropCard, .backdropCard) :is(.cardScalable, .cardContent) > .cardImageContainer::before {
-    position: absolute;
-    inset: 0;
-    z-index: 1;
-    content: "";
-    background: linear-gradient(transparent 40%, rgb(var(--palatina-color-background-channel) / 80%));
-    pointer-events: none;
-}
-
-.card.palatina-card-bare:is(.overflowBackdropCard, .backdropCard) :is(.cardScalable, .cardContent) > .cardImageContainer::before {
-    content: none;
-}
-
 .card:is(.overflowBackdropCard, .backdropCard) .itemLinearProgress {
     z-index: 1;
 }
@@ -139,18 +126,13 @@
     font-size: 0.85rem;
 }
 
-.card:is(.overflowBackdropCard, .backdropCard) :is(.cardText-first, .cardText-first a[href]) {
+.card:is(.overflowBackdropCard, .backdropCard) :is(.cardText, .cardText a[href]) {
     color: var(--palatina-caption-color);
-}
-
-.card:is(.overflowBackdropCard, .backdropCard) :is(.cardText-secondary, .cardText-secondary a[href]) {
-    color: var(--palatina-caption-muted);
 }
 
 .card:is(.overflowBackdropCard, .backdropCard) .cardText-first a[data-type="Episode"] {
     display: block;
     overflow: hidden;
-    color: var(--palatina-caption-muted);
     font-size: 0.85rem;
     font-weight: 400;
     line-height: 1.25;
@@ -180,10 +162,6 @@
 
 .card:is(.overflowBackdropCard, .backdropCard) > .cardBox > .cardText:nth-child(5) {
     grid-row: 5;
-}
-
-.card.palatina-card-bare:is(.overflowBackdropCard, .backdropCard) :is(.cardText-secondary, .cardText-secondary a[href]) {
-    color: var(--palatina-caption-color);
 }
 
 .card:is(.overflowPortraitCard, .portraitCard):not(.personCard) > .cardBox > .cardText,
