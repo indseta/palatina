@@ -104,3 +104,11 @@ export function movies(client, picked, ids) {
     }
     return get(client, "Items", { ...base(client), IncludeItemTypes: "Movie", Recursive: true, GenreIds: picked.Id, SortBy: "Random", Limit: limit }).then((result) => result.Items);
 }
+
+export function seasons(client, series) {
+    return get(client, "Shows/" + series + "/Seasons", { ...base(client), Fields: "ItemCounts,PrimaryImageAspectRatio,MediaSourceCount" }).then((result) => result.Items);
+}
+
+export function episodes(client, series, season) {
+    return get(client, "Shows/" + series + "/Episodes", { ...base(client), seasonId: season }).then((result) => result.Items);
+}

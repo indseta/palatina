@@ -87,7 +87,7 @@ function tint(name) {
     return "defaultCardBackground defaultCardBackground" + (Number(String(sum).slice(-1)) % 5 + 1);
 }
 
-function title(item) {
+function title(item, brief) {
     const name = item.Name ?? "";
     if (item.Type !== "Episode") {
         return name;
@@ -98,7 +98,11 @@ function title(item) {
     if (typeof item.IndexNumber !== "number" || typeof item.ParentIndexNumber !== "number") {
         return name;
     }
-    const number = "S" + item.ParentIndexNumber + ":E" + item.IndexNumber + (item.IndexNumberEnd ? "-" + item.IndexNumberEnd : "");
+    const end = item.IndexNumberEnd ? "-" + item.IndexNumberEnd : "";
+    if (brief) {
+        return name ? item.IndexNumber + end + ". " + name : item.IndexNumber + end;
+    }
+    const number = "S" + item.ParentIndexNumber + ":E" + item.IndexNumber + end;
     return name ? number + " - " + name : number;
 }
 
@@ -138,8 +142,10 @@ function lines(item, options, titled) {
     if (options.parent && (item.Type === "Episode" || item.Type === "Season") && item.SeriesName) {
         texts.push(item.SeriesId ? link({ Id: item.SeriesId, ServerId: item.ServerId, Type: "Series", IsFolder: true }, item.SeriesName) : escape(item.SeriesName));
     }
-    texts.push(link({ Id: item.Id, ServerId: item.ServerId, Type: item.Type, IsFolder: item.IsFolder }, title(item)));
-    texts.push(year(item));
+    texts.push(link({ Id: item.Id, ServerId: item.ServerId, Type: item.Type, IsFolder: item.IsFolder }, title(item, options.brief)));
+    if (!options.brief) {
+        texts.push(year(item));
+    }
     const shown = texts.filter(Boolean).slice(0, 2);
     const html = shown.map((text, index) => "<div class=\"cardText cardTextCentered " + (index ? "cardText-secondary" : "cardText-first") + "\"><bdi>" + text + "</bdi></div>");
     const filler = Array.from({ length: 2 - shown.length }, () => "<div class=\"cardText cardTextCentered\">&nbsp;</div>");

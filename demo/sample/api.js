@@ -28,6 +28,7 @@ function item(screens, id) {
     return {
         Id: id,
         Type: screen?.kind,
+        SeriesId: match(screen?.html ?? "", /class="parentName[^"]*"><bdi><a [^>]*data-id="([^"]+)"/) || undefined,
         BackdropImageTags: backdrop ? ["sample"] : [],
         ImageTags: primary ? { Primary: "sample" } : {}
     };
@@ -161,6 +162,53 @@ function seasons(screens, found, serverId) {
     });
 }
 
+function episodes(screens, seasonId) {
+    const screen = Object.values(screens).find((entry) => params(entry.hash).id === seasonId);
+    const page = parse(screen?.html);
+    const series = page.querySelector(".parentName a[data-id]");
+    const season = Number(match(page.querySelector(".itemName")?.textContent ?? "", /(\d+)/)) || 0;
+    return [...page.querySelectorAll("#listChildrenCollapsible .listItem[data-id]")].map((row) => {
+        const name = row.querySelector(".listItemBodyText bdi")?.textContent.trim() ?? "";
+        const parts = name.match(/^(\d+)\. (.*)$/);
+        const url = match(row.querySelector(".listItemImage")?.getAttribute("style") ?? "", /url\("?([^")]+)"?\)/);
+        if (url) {
+            posters.set(row.dataset.id, url);
+        }
+        return {
+            Id: row.dataset.id,
+            ServerId: row.dataset.serverid,
+            Name: parts?.[2] ?? name,
+            Type: "Episode",
+            MediaType: "Video",
+            IsFolder: false,
+            IndexNumber: parts ? Number(parts[1]) : undefined,
+            ParentIndexNumber: season,
+            SeasonId: seasonId,
+            SeriesId: series?.dataset.id,
+            SeriesName: series?.textContent.trim(),
+            ImageTags: url ? { Primary: "sample" } : {},
+            PrimaryImageAspectRatio: url ? 16 / 9 : undefined,
+            UserData: {
+                Played: row.querySelector("[data-played]")?.dataset.played === "true",
+                IsFavorite: row.querySelector("[data-isfavorite]")?.dataset.isfavorite === "true",
+                PlayedPercentage: progress(row),
+                PlaybackPositionTicks: Number(row.dataset.positionticks ?? 0)
+            }
+        };
+    });
+}
+
+function children(path, query, screens) {
+    const [, id, kind] = path.match(/^Shows\/([^/]+)\/(Seasons|Episodes)$/) ?? [];
+    if (kind === "Seasons") {
+        return catalog.seasons.filter((entry) => entry.SeriesId === id);
+    }
+    if (kind === "Episodes") {
+        return episodes(screens, query.seasonId);
+    }
+    return null;
+}
+
 function build(screens) {
     const home = parse(screens.home?.html);
     const serverId = home.querySelector(".card[data-serverid]")?.dataset.serverid ?? "";
@@ -240,7 +288,7 @@ function answer(path, query, screens) {
         "Items": () => items(query),
         "Genres": genres
     };
-    const found = (routes[path] ?? (() => []))();
+    const found = children(path, query, screens) ?? (routes[path] ?? (() => []))();
     const limited = query.Limit ? found.slice(0, Number(query.Limit)) : found;
     return {
         Items: structuredClone(limited),

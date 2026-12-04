@@ -75,7 +75,7 @@
     padding-left: max(env(safe-area-inset-left), 3.3%);
 }
 
-:is([dir="ltr"], [dir="rtl"]) .detailPageSecondaryContainer :is(.emby-scroller, .emby-scrollbuttons) {
+:is([dir="ltr"], [dir="rtl"]) :is(.detailPageSecondaryContainer, .palatina-children-row) :is(.emby-scroller, .emby-scrollbuttons) {
     padding-right: 0;
     padding-left: 0;
 }
@@ -138,4 +138,8 @@
 .itemDetailPage .sectionTitleContainer-cards > .clearLink {
     margin-block: 0;
     padding: 0;
+}
+
+.itemDetailPage.palatina-children #listChildrenCollapsible {
+    display: none;
 }

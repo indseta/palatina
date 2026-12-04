@@ -1,3 +1,5 @@
+import { lookup } from "./lookup.js";
+
 const art = new Map();
 const shown = new WeakMap();
 
@@ -37,7 +39,7 @@ function show(event) {
     if (!id || !client) {
         return;
     }
-    client.getItem(client.getCurrentUserId(), id).then((item) => {
+    lookup(client, id).then((item) => {
         art.set(id, facts(item));
         if (shown.get(page) === id) {
             apply(page, art.get(id));

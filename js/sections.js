@@ -1,5 +1,6 @@
 import { onView } from "./router.js";
 import { cards, escape } from "./cards.js";
+import { fill } from "./shelf.js";
 import { added, genres, movies, newest, shows, watching } from "./queries.js";
 
 const wide = {
@@ -111,26 +112,11 @@ function frame(title) {
     return "<div class=\"sectionTitleContainer sectionTitleContainer-cards padded-left\"><h2 class=\"sectionTitle sectionTitle-cards\">" + escape(title) + "</h2></div><div is=\"emby-scroller\" class=\"padded-top-focusscale padded-bottom-focusscale\" data-centerfocus=\"true\"><div is=\"emby-itemscontainer\" class=\"itemsContainer scrollSlider focuscontainer-x\" data-monitor=\"videoplayback,markplayed\"></div></div>";
 }
 
-function refresh(container, tries) {
-    if (typeof container.resume === "function") {
-        container.resume({ refresh: true });
-        return;
-    }
-    if (tries > 0) {
-        setTimeout(() => refresh(container, tries - 1), 50);
-    }
-    return;
-}
-
 function wake(entry, client) {
-    const container = entry.section.querySelector(".itemsContainer");
-    if (!container || !entry.opened) {
+    if (!entry.opened) {
         return;
     }
-    container.fetchData = () => entry.opened.fetch().catch(() => []);
-    container.getItemsHtml = (items) => cards(client, items, entry.row.card);
-    container.parentContainer = entry.section;
-    refresh(container, 40);
+    fill(entry.section, entry.opened.fetch, (items) => cards(client, items, entry.row.card));
     return;
 }
 
