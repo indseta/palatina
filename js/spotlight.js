@@ -351,7 +351,8 @@ function load(page) {
     released(client, pool, {
         ImageTypes: "Backdrop",
         Fields: "Overview,Genres",
-        EnableImageTypes: "Backdrop,Logo"
+        EnableImageTypes: "Backdrop,Logo",
+        ImageTypeLimit: 20
     }).then((result) => {
         const items = result.filter((item) => item.BackdropImageTags?.length);
         const key = items.map((item) => item.Id).join();
