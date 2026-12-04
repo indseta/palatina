@@ -35,6 +35,11 @@ export function start() {
         });
         return;
     });
-    observer.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["title"] });
+    observer.observe(document.body, {
+        childList: true,
+        subtree: true,
+        attributes: true,
+        attributeFilter: ["title"]
+    });
     return;
 }

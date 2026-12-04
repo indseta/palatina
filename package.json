@@ -8,6 +8,7 @@
         "demo:source": "sh demo/source.sh",
         "demo:up": "sh demo/up.sh",
         "demo:down": "docker rm -f palatina-demo",
+        "icons": "node demo/iconset.js",
         "screen": "node demo/screen.js",
         "demo:page": "node demo/page.js",
         "demo:verify": "node demo/verify.js"

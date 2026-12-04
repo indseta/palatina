@@ -2,10 +2,12 @@ const selector = ".emby-scroller:not([data-horizontal='false'])";
 const slack = 20;
 const threshold = 3;
 const lock = 10;
+const reach = 2.5;
 const pending = new Set();
 const watched = new WeakSet();
 const dragging = new WeakSet();
 const instances = new WeakMap();
+const hovered = { buttons: null };
 const resizer = new ResizeObserver((entries) => {
     entries.forEach((entry) => queue(entry.target));
     return;
@@ -17,27 +19,38 @@ function shift(slider) {
     return match ? Math.abs(Number(match[1])) : 0;
 }
 
+function side(element) {
+    return getComputedStyle(element).direction === "rtl" ? -1 : 1;
+}
+
+function travel(element) {
+    const end = Math.max(element.scrollWidth - element.clientWidth, 0);
+    return Math.min(Math.max(side(element) * element.scrollLeft, 0), end);
+}
+
 function offset(slider) {
-    const left = Math.abs(slider.scrollLeft);
+    const distance = travel(slider);
     const end = slider.scrollWidth - slider.clientWidth;
-    const sign = Math.sign(slider.scrollLeft);
-    if (end - left < 1) {
-        return sign * end;
+    if (distance < 1) {
+        return 0;
     }
-    return sign * (left < 1 ? 0 : left);
+    if (end - distance < 1) {
+        return side(slider) * end;
+    }
+    return side(slider) * distance;
 }
 
 function place(slider, item) {
-    const side = getComputedStyle(slider).direction === "rtl" ? -1 : 1;
+    const sign = side(slider);
     const outer = slider.getBoundingClientRect();
     const inner = item.getBoundingClientRect();
-    const near = side < 0 ? outer.right - inner.right : inner.left - outer.left;
+    const near = sign < 0 ? outer.right - inner.right : inner.left - outer.left;
     const visible = slider.clientWidth;
-    const start = side * (near + Math.abs(slider.scrollLeft));
+    const start = sign * (near + travel(slider));
     return {
         start: start,
-        center: start + side * (inner.width - visible) / 2,
-        end: start + side * (inner.width - visible),
+        center: start + sign * (inner.width - visible) / 2,
+        end: start + sign * (inner.width - visible),
         size: inner.width,
         isVisible: near >= 0 && near + inner.width <= visible
     };
@@ -134,7 +147,10 @@ function drag(event) {
         state.started = true;
         if (!state.locked && path > lock) {
             state.locked = true;
-            window.addEventListener("click", block, { capture: true, once: true });
+            window.addEventListener("click", block, {
+                capture: true,
+                once: true
+            });
         }
         slider.scrollLeft = origin.left - x;
         if (released) {
@@ -185,6 +201,23 @@ function native(scroller) {
     return;
 }
 
+function align(scroller, slider) {
+    const buttons = scroller.previousElementSibling;
+    const frame = buttons?.offsetParent;
+    const image = slider.querySelector(".cardScalable");
+    if (!buttons?.classList.contains("emby-scrollbuttons") || !frame || !image) {
+        return;
+    }
+    const outer = frame.getBoundingClientRect();
+    const inner = slider.getBoundingClientRect();
+    const art = image.getBoundingClientRect();
+    buttons.style.setProperty("--palatina-arrows-bottom", outer.bottom - art.bottom + "px");
+    buttons.style.setProperty("--palatina-arrows-height", art.height + "px");
+    buttons.style.setProperty("--palatina-arrows-left", inner.left - outer.left + "px");
+    buttons.style.setProperty("--palatina-arrows-right", inner.right - outer.left + "px");
+    return;
+}
+
 function measure(scroller) {
     const slider = scroller.querySelector(":scope > .scrollSlider");
     if (!slider || !scroller.isConnected) {
@@ -193,10 +226,17 @@ function measure(scroller) {
     native(scroller);
     const visible = slider.clientWidth;
     const size = slider.scrollWidth;
-    const position = Math.abs(offset(slider)) + Math.abs(scroller.scrollLeft) + shift(slider);
+    const position = Math.abs(offset(slider)) + travel(scroller) + shift(slider);
     const scrolls = size > visible + slack;
-    scroller.classList.toggle("palatina-scroll-start", scrolls && position > 0.5);
-    scroller.classList.toggle("palatina-scroll-end", scrolls && position + visible < size - 0.5);
+    const start = scrolls && position > 0.5;
+    const end = scrolls && position + visible < size - 0.5;
+    const buttons = scroller.previousElementSibling?.classList.contains("emby-scrollbuttons") ? scroller.previousElementSibling : null;
+    [scroller, buttons].filter(Boolean).forEach((element) => {
+        element.classList.toggle("palatina-scroll-start", start);
+        element.classList.toggle("palatina-scroll-end", end);
+        return;
+    });
+    align(scroller, slider);
     return;
 }
 
@@ -237,12 +277,32 @@ function sweep(node) {
 }
 
 function moved(event) {
-    if (event.type === "scroll" && event.target.matches?.(".palatina-scroll-native > .scrollSlider")) {
+    if (["scroll", "scrollend"].includes(event.type) && event.target.matches?.(".palatina-scroll-native > .scrollSlider")) {
         sync(event.target.parentElement);
     }
     if (event.type !== "transitionend" || event.propertyName === "transform") {
         owner(event.target);
     }
+    return;
+}
+
+function approach(event) {
+    const scroller = event.target.closest?.(selector);
+    const sibling = scroller?.previousElementSibling;
+    const buttons = event.target.closest?.(".emby-scrollbuttons") ?? (sibling?.classList.contains("emby-scrollbuttons") ? sibling : null);
+    if (hovered.buttons && hovered.buttons !== buttons) {
+        hovered.buttons.querySelectorAll(".palatina-near").forEach((button) => button.classList.remove("palatina-near"));
+    }
+    hovered.buttons = buttons;
+    if (!buttons) {
+        return;
+    }
+    const poster = buttons.nextElementSibling?.querySelector(".cardScalable")?.getBoundingClientRect().width ?? 0;
+    buttons.querySelectorAll(".emby-scrollbuttons-button").forEach((button) => {
+        const box = button.getBoundingClientRect();
+        button.classList.toggle("palatina-near", Math.abs(event.clientX - box.left - box.width / 2) <= poster * reach);
+        return;
+    });
     return;
 }
 
@@ -256,7 +316,14 @@ export function start() {
         });
         return;
     });
-    observer.observe(document.body, { childList: true, subtree: true });
-    ["scroll", "scrollanimate", "transitionend"].forEach((type) => document.addEventListener(type, moved, { capture: true, passive: true }));
+    observer.observe(document.body, {
+        childList: true,
+        subtree: true
+    });
+    ["scroll", "scrollend", "scrollanimate", "transitionend"].forEach((type) => document.addEventListener(type, moved, {
+        capture: true,
+        passive: true
+    }));
+    document.addEventListener("mousemove", approach, { passive: true });
     return;
 }

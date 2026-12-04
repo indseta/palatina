@@ -8,20 +8,20 @@
     backdrop-filter: var(--palatina-glass-blur);
 }
 
-.MuiAppBar-root.MuiAppBar-positionFixed:has(> .MuiToolbar-root + .MuiToolbar-root) {
+.palatina-header-split .MuiAppBar-root.MuiAppBar-positionFixed {
     position: absolute;
     background-color: transparent;
     box-shadow: none;
     backdrop-filter: none;
 }
 
-.MuiAppBar-root.MuiAppBar-positionFixed:has(> .MuiToolbar-root + .MuiToolbar-root)::before {
+.palatina-header-split .MuiAppBar-root.MuiAppBar-positionFixed::before {
     flex-shrink: 0;
     height: var(--palatina-header-height, 48px);
     content: "";
 }
 
-.MuiAppBar-root.MuiAppBar-positionFixed:has(> .MuiToolbar-root + .MuiToolbar-root) > .MuiToolbar-root:first-child {
+.palatina-header-split .MuiAppBar-root.MuiAppBar-positionFixed > .MuiToolbar-root:first-child {
     position: fixed;
     top: 0;
     right: 0;

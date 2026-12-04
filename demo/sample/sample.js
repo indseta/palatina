@@ -1,10 +1,11 @@
-import { serveItems, viewParams } from "./api.js";
+import { nextTitle, serveItems, viewParams } from "./api.js";
 import { hasBackdrop, loadBackdrop } from "./backdrop.js";
 import { loadImages } from "./images.js";
 import { bindScrollers } from "./scroller.js";
 import { bindSliders } from "./slider.js";
 import { startPlayer } from "./player.js";
 import { bindDialogs, closesDialog, isFormDialog } from "./dialogs.js";
+import { watchElements } from "./elements.js";
 
 document.head.append(...document.body.querySelectorAll("meta"));
 const handheld = matchMedia("(max-width: 600px), (max-height: 500px)");
@@ -12,6 +13,7 @@ const all = await (await fetch("screens.json")).json();
 const data = handheld.matches && all.phone ? all.phone : all;
 const names = Object.keys(data.screens);
 serveItems(data.screens);
+watchElements();
 const trail = [];
 let classes = [];
 let current = null;
@@ -154,7 +156,12 @@ function openLayer(overlay, trigger) {
     papers.forEach((entry) => place(entry, trigger));
     nodes.forEach((node) => node.querySelectorAll(".actionSheet[style*='position: fixed']").forEach((sheet) => placeSheet(sheet, trigger)));
     if (overlay.follow) {
-        document.querySelectorAll(overlay.follow.selector).forEach((element, index) => element.setAttribute("data-sample-href", overlay.follow.targets[index] ?? ""));
+        const label = trigger.textContent.trim();
+        document.querySelectorAll(overlay.follow.selector).forEach((element, index) => {
+            element.setAttribute("data-sample-href", overlay.follow.targets[index] ?? "");
+            element.classList.toggle("Mui-selected", element.textContent.trim() === label);
+            return;
+        });
     }
     Object.entries(overlay.links ?? {}).forEach(([label, hash]) => {
         nodes.forEach((node) => node.querySelectorAll("li, a, button").forEach((element) => {
@@ -191,7 +198,7 @@ function begin(screen) {
         return;
     }
     if (screen.kind === "player") {
-        stopPlayer = startPlayer(back);
+        stopPlayer = startPlayer(back, nextTitle(data.screens));
         if (autoplay) {
             document.querySelector("video")?.play().catch(() => null);
         }

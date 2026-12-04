@@ -6,7 +6,7 @@
 .itemProgressBar,
 .itemLinearProgress {
     background: rgb(var(--palatina-color-highlight-channel) / 20%);
-    backdrop-filter: blur(8px);
+    backdrop-filter: var(--palatina-poster-blur);
     transition: opacity 0.2s;
 }
 
@@ -22,7 +22,7 @@
 }
 
 .cardOverlayContainer {
-    backdrop-filter: blur(8px);
+    backdrop-filter: var(--palatina-poster-blur);
 }
 
 .countIndicator,
@@ -56,7 +56,7 @@
         background-color: rgb(var(--palatina-color-background-channel) / 50%);
         opacity: 0;
         transition: opacity 0.2s;
-        backdrop-filter: blur(8px);
+        backdrop-filter: var(--palatina-poster-blur);
         pointer-events: none;
     }
 
@@ -96,5 +96,122 @@
 
     to {
         box-shadow: inset 0 0 0 100vmax transparent;
+    }
+}
+
+.card:is(.overflowBackdropCard, .backdropCard) > .cardBox:not(.visualCardBox) {
+    display: grid;
+    grid-template-rows: 1fr repeat(4, auto) 1rem;
+    grid-template-columns: minmax(0, 1fr);
+}
+
+.card:is(.overflowBackdropCard, .backdropCard) > .cardBox > .cardScalable {
+    grid-area: 1 / 1 / -1 / -1;
+}
+
+.card:is(.overflowBackdropCard, .backdropCard) .itemLinearProgress {
+    z-index: 1;
+}
+
+.card:is(.overflowBackdropCard, .backdropCard) :is(.cardText, .cardText > .textActionButton) {
+    text-align: start !important;
+}
+
+.card:is(.overflowBackdropCard, .backdropCard) .cardText-first {
+    font-size: 1.1rem;
+    font-weight: 700;
+}
+
+.card:is(.overflowBackdropCard, .backdropCard) .cardText-secondary {
+    font-size: 0.85rem;
+}
+
+.card:is(.overflowBackdropCard, .backdropCard) :is(.cardText, .cardText a[href]) {
+    color: var(--palatina-caption-color);
+}
+
+.card:is(.overflowBackdropCard, .backdropCard) .cardText-first a[data-type="Episode"] {
+    display: block;
+    overflow: hidden;
+    font-size: 0.85rem;
+    font-weight: 400;
+    line-height: 1.25;
+    text-overflow: ellipsis;
+}
+
+.card:is(.overflowBackdropCard, .backdropCard) > .cardBox > .cardText {
+    z-index: 1;
+    grid-column: 1;
+    margin-inline: 0.75rem;
+    line-height: 1.25;
+    text-shadow: 0 1px 2px rgb(var(--palatina-color-background-channel) / 50%);
+    pointer-events: none;
+    transition: opacity 0.2s;
+}
+
+.card:is(.overflowBackdropCard, .backdropCard) > .cardBox > .cardText:nth-child(2) {
+    grid-row: 2;
+}
+
+.card:is(.overflowBackdropCard, .backdropCard) > .cardBox > .cardText:nth-child(3) {
+    grid-row: 3;
+}
+
+.card:is(.overflowBackdropCard, .backdropCard) > .cardBox > .cardText:nth-child(4) {
+    grid-row: 4;
+}
+
+.card:is(.overflowBackdropCard, .backdropCard) > .cardBox > .cardText:nth-child(5) {
+    grid-row: 5;
+}
+
+.card:is(.overflowPortraitCard, .portraitCard):not(.personCard) > .cardBox > .cardText,
+.card:is(.overflowBackdropCard, .backdropCard) > .cardBox > .cardText:not(.cardText-first, .cardText-secondary) {
+    display: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .card:is(.overflowBackdropCard, .backdropCard):hover > .cardBox > .cardText {
+        opacity: 0;
+    }
+}
+
+.layout-mobile .card:is(.overflowBackdropCard, .backdropCard) > .cardBox > .cardText {
+    margin-inline-end: calc(var(--palatina-icon-size) + var(--palatina-gap-row) * 2 + 0.5rem);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .card {
+        pointer-events: none;
+    }
+
+    .card > .cardBox {
+        pointer-events: auto;
+    }
+}
+
+[dir="ltr"] .itemsContainer.vertical-wrap:is(.padded-right, .padded-right-withalphapicker) {
+    padding-right: calc(max(env(safe-area-inset-right), 3.3%) - 1.2em);
+}
+
+[dir="rtl"] .itemsContainer.vertical-wrap:is(.padded-right, .padded-right-withalphapicker) {
+    padding-left: calc(max(env(safe-area-inset-left), 3.3%) - 1.2em);
+}
+
+@media (width < 35em) and (orientation: portrait) {
+    :is(.overflowBackdropCard, .overflowSmallBackdropCard) {
+        width: 45.5vw;
+    }
+}
+
+@media (width < 25em) and (orientation: portrait) {
+    .overflowPortraitCard {
+        width: 36vw;
+    }
+}
+
+@media (25em <= width < 35em) and (orientation: portrait) {
+    .overflowPortraitCard {
+        width: 28.08vw;
     }
 }

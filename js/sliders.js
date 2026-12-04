@@ -80,7 +80,10 @@ function block(event) {
 }
 
 export function start() {
-    document.addEventListener("input", follow, { capture: true, passive: true });
+    document.addEventListener("input", follow, {
+        capture: true,
+        passive: true
+    });
     document.addEventListener("pointerdown", drag, { capture: true });
     document.addEventListener("mousedown", block, { capture: true });
     return;

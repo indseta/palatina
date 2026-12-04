@@ -235,7 +235,7 @@ const css = await stylesheet(requests.request, assets);
 await browser.close();
 await writeFile(out + "/jellyfin.css", "@charset \"UTF-8\";\n" + onlyTheme(css, desktop.screens.home.theme));
 await writeFile(out + "/screens.json", JSON.stringify({ ...desktop, phone: handheld }));
-for (const file of ["index.html", "sample.js", "api.js", "backdrop.js", "images.js", "scroller.js", "slider.js", "dialogs.js", "player.js", "skip.js", "upnext.js", "sample.css", "upnext.css"]) {
+for (const file of ["index.html", "sample.js", "api.js", "backdrop.js", "images.js", "scroller.js", "slider.js", "dialogs.js", "elements.js", "player.js", "skip.js", "upnext.js", "sample.css", "upnext.css"]) {
     await cp("demo/sample/" + file, out + "/" + file);
 }
 await cp("css", out + "/css", { recursive: true });

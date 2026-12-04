@@ -19,6 +19,10 @@ if [ ! -f "$scenes" ]; then
     printf ';FFMETADATA1\n[CHAPTER]\nTIMEBASE=1/1000\nSTART=0\nEND=10000\ntitle=Cold Open\n[CHAPTER]\nTIMEBASE=1/1000\nSTART=10000\nEND=20000\ntitle=The Harbor\n[CHAPTER]\nTIMEBASE=1/1000\nSTART=20000\nEND=30000\ntitle=Last Light\n' > "$media/.scenes.txt"
     ffmpeg -loglevel error -y -i "$clip" -i "$media/.scenes.txt" -map 0 -map_metadata 1 -map_chapters 1 -c copy "$scenes"
 fi
+if [ -f .cache/library.json ]; then
+    node demo/import.js .cache/library.json "$media"
+    exit 0
+fi
 episode() {
     case "$1" in
         1:1) echo "The Night Ferry" ;;

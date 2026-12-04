@@ -8,7 +8,10 @@ const timers = new WeakMap();
 function finish(panel) {
     timers.delete(panel);
     if (panel.isConnected && panel.classList.contains(hidden)) {
-        panel.dispatchEvent(new TransitionEvent("transitionend", { bubbles: true, propertyName: "opacity" }));
+        panel.dispatchEvent(new TransitionEvent("transitionend", {
+            bubbles: true,
+            propertyName: "opacity"
+        }));
     }
     return;
 }
@@ -29,7 +32,11 @@ function watch(view) {
         return;
     }
     watched.add(panel);
-    new MutationObserver((records) => records.forEach(fading)).observe(panel, { attributes: true, attributeFilter: ["class"], attributeOldValue: true });
+    new MutationObserver((records) => records.forEach(fading)).observe(panel, {
+        attributes: true,
+        attributeFilter: ["class"],
+        attributeOldValue: true
+    });
     return;
 }
 

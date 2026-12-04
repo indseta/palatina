@@ -6,6 +6,9 @@ function block(event) {
 }
 
 export function start() {
-    window.addEventListener("wheel", block, { capture: true, passive: true });
+    window.addEventListener("wheel", block, {
+        capture: true,
+        passive: true
+    });
     return;
 }

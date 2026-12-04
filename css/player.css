@@ -83,10 +83,6 @@ body:has(> .videoPlayerContainer-onTop) :is(.MuiAppBar-root, .skinHeader:not(.os
     padding-inline: var(--palatina-player-edge);
 }
 
-.skip-button-container > .skip-button {
-    margin: 0 0 0 auto;
-}
-
 #videoOsdPage .upNextContainer {
     right: var(--palatina-player-edge);
     bottom: max(env(safe-area-inset-bottom), var(--palatina-player-edge));
@@ -129,8 +125,4 @@ body:has(> .videoPlayerContainer-onTop) :is(.MuiAppBar-root, .skinHeader:not(.os
     gap: 8px;
     width: auto;
     margin-top: 16px !important;
-}
-
-.upNextContainer .upNextDialog-button {
-    margin: 0;
 }

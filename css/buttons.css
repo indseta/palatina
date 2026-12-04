@@ -7,17 +7,17 @@
     display: none;
 }
 
-:is(a[href], button, select, [role="button"], [role="link"], [role="menuitem"], [role="option"], [role="tab"], .itemAction, .emby-input, .emby-textarea, .MuiInputBase-input):not(:disabled, .sectionTitleTextButton, .button-submit, .button-delete, .skip-button, .btnStartNow, .MuiButton-contained, .navMenuOption-selected, .cardText *) {
+:is(a[href], button, select, [role="button"], [role="link"], [role="menuitem"], [role="option"], [role="tab"], .itemAction, .emby-input, .emby-textarea, .MuiInputBase-input):not(:disabled, .sectionTitleTextButton, .button-submit, .button-delete, .skip-button, .btnStartNow, .palatina-spotlight-play, .MuiButton-contained, .navMenuOption-selected, .cardText *) {
     color: var(--palatina-color-interactive);
 }
 
 @media (hover: hover) and (pointer: fine) {
-    :is(a[href], button, select, [role="button"], [role="link"], [role="menuitem"], [role="option"], [role="tab"], .itemAction, .emby-input, .emby-textarea, .MuiInputBase-input):not(:disabled, .sectionTitleTextButton, .button-submit, .button-delete, .skip-button, .btnStartNow, .MuiButton-contained, .navMenuOption-selected, .cardText *):hover {
+    :is(a[href], button, select, [role="button"], [role="link"], [role="menuitem"], [role="option"], [role="tab"], .itemAction, .emby-input, .emby-textarea, .MuiInputBase-input):not(:disabled, .sectionTitleTextButton, .button-submit, .button-delete, .skip-button, .btnStartNow, .palatina-spotlight-play, .MuiButton-contained, .navMenuOption-selected, .cardText *):hover {
         color: var(--palatina-color-highlight);
     }
 }
 
-:is(a[href], button, select, [role="button"], [role="link"], [role="menuitem"], [role="option"], [role="tab"], .itemAction, .emby-input, .emby-textarea, .MuiInputBase-input):not(:disabled, .sectionTitleTextButton, .button-submit, .button-delete, .skip-button, .btnStartNow, .MuiButton-contained, .navMenuOption-selected, .cardText *):is(:active, .emby-tab-button-active, .alphaPickerButton-selected, .MuiButton-textPrimary, .Mui-selected, .palatina-menu-item-selected) {
+:is(a[href], button, select, [role="button"], [role="link"], [role="menuitem"], [role="option"], [role="tab"], .itemAction, .emby-input, .emby-textarea, .MuiInputBase-input):not(:disabled, .sectionTitleTextButton, .button-submit, .button-delete, .skip-button, .btnStartNow, .palatina-spotlight-play, .MuiButton-contained, .navMenuOption-selected, .cardText *):is(:active, .emby-tab-button-active, .alphaPickerButton-selected, .MuiButton-textPrimary, .Mui-selected, .palatina-menu-item-selected) {
     color: var(--palatina-color-highlight);
 }
 
@@ -108,7 +108,7 @@ a.button-link[style]:active {
     border: 1px solid transparent;
     border-radius: var(--palatina-radius);
     font-size: 0.875rem;
-    font-weight: 500;
+    font-weight: 400;
     line-height: normal;
 }
 
@@ -133,6 +133,14 @@ a.button-link[style]:active {
     background: transparent;
 }
 
+.skip-button-container > .skip-button {
+    margin: 0 0 0 auto;
+}
+
+.upNextContainer .upNextDialog-button {
+    margin: 0;
+}
+
 .button-link:hover,
 .textActionButton:hover,
 :is(a, .button-link, .textActionButton, .MuiLink-root) {
@@ -143,6 +151,10 @@ a.button-link[style]:active {
 .cardOverlayContainer > .cardOverlayFab-primary:hover {
     background-color: transparent;
     transform: none;
+}
+
+:is(.cardOverlayContainer > .cardOverlayFab-primary, .listItemImageButton, .cardScalable > .cardOverlayButton, .cardScalable > a .cardOverlayButton) {
+    transition: opacity 0.2s, color 0.2s;
 }
 
 :is(.cardOverlayContainer > .cardOverlayFab-primary, .listItemImageButton, .cardScalable > .cardOverlayButton, .cardScalable > a .cardOverlayButton):not(:active) {
@@ -203,8 +215,50 @@ a.button-link[style]:active {
     min-height: 0;
 }
 
-.emby-scrollbuttons-button:last-child {
-    margin-inline-end: calc(-0.556em - var(--palatina-icon-size) * 0.226);
+:is([dir="ltr"], [dir="rtl"]) .emby-scrollbuttons {
+    inset: auto 0 var(--palatina-arrows-bottom, 0);
+    min-width: 0;
+    height: var(--palatina-arrows-height, 100%);
+    min-height: 0;
+    padding: 0;
+    pointer-events: none;
+}
+
+.emby-scrollbuttons > .emby-scrollbuttons-button {
+    position: absolute;
+    top: 50%;
+    left: calc(var(--palatina-arrows-left, 0px) + var(--palatina-scroll-fade) / 2);
+    justify-content: center;
+    width: var(--palatina-control-height);
+    height: var(--palatina-control-height);
+    margin: 0;
+    padding: 0;
+    border: 1px solid var(--palatina-color-divider);
+    border-radius: 50%;
+    background-color: var(--palatina-color-glass);
+    opacity: 0;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    transition: opacity 0.2s, color 0.2s;
+    backdrop-filter: var(--palatina-glass-blur);
+}
+
+.emby-scrollbuttons > .emby-scrollbuttons-button[data-direction="right"] {
+    left: calc(var(--palatina-arrows-right, 100%) - var(--palatina-scroll-fade) / 2);
+}
+
+.emby-scrollbuttons > .emby-scrollbuttons-button:not(:disabled):is(:hover, :active) {
+    background-color: var(--palatina-color-glass);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    [dir="ltr"] :hover > .emby-scrollbuttons.palatina-scroll-start > .emby-scrollbuttons-button.palatina-near[data-direction="left"],
+    [dir="ltr"] :hover > .emby-scrollbuttons.palatina-scroll-end > .emby-scrollbuttons-button.palatina-near[data-direction="right"],
+    [dir="rtl"] :hover > .emby-scrollbuttons.palatina-scroll-start > .emby-scrollbuttons-button.palatina-near[data-direction="right"],
+    [dir="rtl"] :hover > .emby-scrollbuttons.palatina-scroll-end > .emby-scrollbuttons-button.palatina-near[data-direction="left"] {
+        opacity: 1;
+        pointer-events: auto;
+    }
 }
 
 .overview-expand.emby-button,
@@ -213,7 +267,7 @@ a.button-link[style]:active {
     margin: 0;
     padding: 0;
     font-size: inherit;
-    font-weight: 500;
+    font-weight: 400;
 }
 
 .sectionTitleContainer .more.raised,
@@ -235,7 +289,6 @@ a.button-link[style]:active {
 @media (hover: hover) and (pointer: fine) {
     .listItemImageButton {
         opacity: 0;
-        transition: opacity 0.2s;
     }
 
     .listItem:hover .listItemImageButton {
@@ -298,7 +351,7 @@ a.button-link[style]:active {
     margin-inline-start: -4px;
     padding: 6px 8px;
     font-size: 0.875rem;
-    font-weight: 500;
+    font-weight: 400;
 }
 
 .MuiToolbar-root a.MuiButton-root[href="#/"] > .MuiButton-startIcon > img {
@@ -310,8 +363,8 @@ a.button-link[style]:active {
     height: var(--palatina-header-icon);
     background-color: currentcolor;
     content: "";
-    -webkit-mask: url("../icons/fluent/home_24_filled.svg") center / 105.3% no-repeat;
-    mask: url("../icons/fluent/home_24_filled.svg") center / 105.3% no-repeat;
+    -webkit-mask: var(--palatina-svg-home-24-filled) center / 105.3% no-repeat;
+    mask: var(--palatina-svg-home-24-filled) center / 105.3% no-repeat;
 }
 
 body:has(#indexPage:not(.hide) #homeTab.is-active) .MuiToolbar-root a.MuiButton-root[href="#/"] {
@@ -324,6 +377,16 @@ body:has(#indexPage:not(.hide) #homeTab.is-active) .MuiToolbar-root a.MuiButton-
 
 .MuiToolbar-root .MuiButtonGroup-grouped:has(> :is([data-testid="ViewModuleIcon"], [data-testid="ViewListIcon"])) {
     display: none;
+}
+
+.MuiToolbar-dense > .MuiStack-root > .MuiBox-root > .MuiButtonGroup-contained {
+    display: none;
+}
+
+.MuiToolbar-dense > .MuiStack-root {
+    flex-basis: auto;
+    justify-content: flex-end;
+    margin-top: 4px;
 }
 
 .MuiToolbar-root .MuiButtonGroup-grouped:has(+ .MuiButtonGroup-grouped > :is([data-testid="ViewModuleIcon"], [data-testid="ViewListIcon"])) {
@@ -408,8 +471,7 @@ button:is(.raised, .button-submit, .button-delete, .button-cancel),
 }
 
 .MuiToolbar-root .MuiStack-root > .MuiButtonGroup-root:has([data-testid="NavigateBeforeIcon"]) {
-    order: -1;
-    margin: 0 auto 0 4px;
+    display: none;
 }
 
 .MuiPaper-root.MuiPopover-paper .MuiAccordionSummary-root {
@@ -493,4 +555,139 @@ button:is(.raised, .button-submit, .button-delete, .button-cancel),
 
 #sort-popover .MuiMenuItem-root:has(> .MuiListItemIcon-root > .MuiSvgIcon-root) {
     color: var(--palatina-color-highlight);
+}
+
+.palatina-spotlight-actions > .palatina-spotlight-play {
+    display: inline-flex;
+    gap: 0.6rem;
+    align-items: center;
+    justify-content: center;
+    min-width: 10rem;
+    height: 3rem;
+    padding: 0 1.75rem 0 1.5rem;
+    border: 0;
+    border-radius: var(--palatina-radius);
+    font: inherit;
+    font-size: 1.05rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s;
+    background: var(--palatina-color-interactive);
+    color: var(--palatina-color-contrast);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .palatina-spotlight-actions > .palatina-spotlight-play:hover {
+        background: var(--palatina-color-highlight);
+    }
+}
+
+.palatina-spotlight-actions > .palatina-spotlight-play:active {
+    background: var(--palatina-color-highlight);
+}
+
+@media (width <= 50em) {
+    .palatina-spotlight-actions > .palatina-spotlight-play {
+        --palatina-icon-size: 1rem;
+
+        gap: 0.4rem;
+        min-width: 7rem;
+        height: 2.25rem;
+        padding: 0 1.2rem 0 1rem;
+        font-size: 0.875rem;
+    }
+}
+
+.palatina-spotlight-pager > button {
+    display: flex;
+    align-items: center;
+    width: 1.75rem;
+    height: 1rem;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+}
+
+.palatina-spotlight-track {
+    position: relative;
+    width: 100%;
+    height: 4px;
+    overflow: hidden;
+    border-radius: 2px;
+    background: rgb(var(--palatina-color-highlight-channel) / 30%);
+    transition: background-color 0.2s;
+}
+
+.palatina-spotlight-fill {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: 0;
+    width: calc(100% + 1px);
+    background: linear-gradient(to right, var(--palatina-color-highlight) calc(100% - 1px), transparent);
+    transform: translateX(-100%);
+    will-change: transform;
+}
+
+[dir="rtl"] .palatina-spotlight-fill {
+    background: linear-gradient(to left, var(--palatina-color-highlight) calc(100% - 1px), transparent);
+    transform: translateX(100%);
+}
+
+.palatina-spotlight-pager > .is-active .palatina-spotlight-fill {
+    animation: palatina-spotlight-fill 8s linear forwards;
+}
+
+@keyframes palatina-spotlight-fill {
+    to {
+        transform: none;
+    }
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .palatina-spotlight-pager > button:hover > .palatina-spotlight-track {
+        background: rgb(var(--palatina-color-highlight-channel) / 60%);
+    }
+}
+
+.palatina-spotlight.palatina-spotlight-hold .palatina-spotlight-pager > .is-active .palatina-spotlight-fill {
+    animation-play-state: paused;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    :is(.paper-icon-button-light, .MuiIconButton-root):not(.cardOverlayButton, .listItemImageButton, .emby-scrollbuttons-button),
+    .detailButton {
+        pointer-events: none;
+    }
+
+    .detailButton-content > * {
+        pointer-events: auto;
+    }
+
+    :is(.paper-icon-button-light, .MuiIconButton-root):not(.cardOverlayButton, .listItemImageButton, .emby-scrollbuttons-button) > * {
+        pointer-events: auto;
+    }
+
+    .MuiToolbar-root a.MuiButton-text {
+        clip-path: inset(6px 8px 6px 4px);
+    }
+
+    .searchSuggestionsList a.button-link {
+        clip-path: inset(0.5em 1em);
+    }
+
+    a.MuiLink-root {
+        width: fit-content;
+    }
+}
+
+.cardScalable > .cardOverlayButton[data-action="play"],
+.cardScalable > a .cardOverlayButton[data-action="play"] {
+    display: none;
+}
+
+@media not all and (hover: hover) and (pointer: fine) {
+    .listItemImageButton {
+        display: none;
+    }
 }

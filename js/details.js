@@ -7,12 +7,21 @@ function reorder(page) {
     return;
 }
 
+function rename(page) {
+    const title = page.querySelector(".nextUpSection > .sectionTitle");
+    if (title) {
+        title.textContent = "Continue Watching";
+    }
+    return;
+}
+
 export function start() {
     document.addEventListener("viewshow", (event) => {
         const details = event.target.classList.contains("itemDetailPage");
         document.documentElement.classList.toggle("palatina-details", details);
         if (details) {
             reorder(event.target);
+            rename(event.target);
         }
         return;
     });

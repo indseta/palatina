@@ -1,0 +1,34 @@
+#homeTab.palatina-sections-home > .sections,
+.lnkHomePreferences {
+    display: none !important;
+}
+
+.homePage .sectionTitle-cards {
+    font-size: 1.9rem;
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.015em;
+}
+
+.homePage :is(.sectionTitleContainer-cards, div:not(.sectionTitleContainer-cards) > .sectionTitle-cards) {
+    margin-top: 1.25rem;
+}
+
+@media (width <= 50em) {
+    .homePage .sectionTitle-cards {
+        font-size: 1.4rem;
+    }
+
+    .homePage .palatina-sections {
+        padding-top: calc(1.25rem + 1.25em);
+    }
+
+    .homePage .palatina-sections > .verticalSection {
+        margin-bottom: calc(max(env(safe-area-inset-left), 3.3%) * 1.5 - 1.2em);
+    }
+
+    .homePage .palatina-sections > .verticalSection > .sectionTitleContainer-cards {
+        margin-top: 0;
+        padding-top: 0;
+    }
+}

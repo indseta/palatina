@@ -23,7 +23,7 @@ function snapshot({ map, overlay }) {
             }
             return;
         });
-        clone.querySelectorAll("script, link, style, .page.hide, .blurhash-canvas, .docspinner, .MuiModal-hidden").forEach((element) => element.remove());
+        clone.querySelectorAll("script, link, style, .page.hide, .blurhash-canvas, .docspinner, .MuiModal-hidden, .palatina-sections, .palatina-spotlight").forEach((element) => element.remove());
         clone.querySelectorAll("video").forEach((video) => {
             const playing = document.querySelector("video");
             video.removeAttribute("src");
@@ -63,7 +63,7 @@ function snapshot({ map, overlay }) {
         });
         return clone;
     };
-    const removable = (element) => element.matches("script, link, style, .page.hide, .blurhash-canvas, .docspinner, .MuiModal-hidden");
+    const removable = (element) => element.matches("script, link, style, .page.hide, .blurhash-canvas, .docspinner, .MuiModal-hidden, .palatina-sections, .palatina-spotlight");
     const pathOf = (element) => {
         const path = [];
         let node = element;

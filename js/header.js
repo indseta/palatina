@@ -18,10 +18,15 @@ export function start() {
             }
             state.toolbar = toolbar;
         }
-        toolbar?.classList.toggle("mui-fixed", Boolean(toolbar.nextElementSibling?.matches(".MuiToolbar-root")));
+        const split = Boolean(toolbar?.nextElementSibling?.matches(".MuiToolbar-root"));
+        toolbar?.classList.toggle("mui-fixed", split);
+        root.classList.toggle("palatina-header-split", split);
         return;
     };
     sync();
-    new MutationObserver(sync).observe(document.body, { childList: true, subtree: true });
+    new MutationObserver(sync).observe(document.body, {
+        childList: true,
+        subtree: true
+    });
     return;
 }

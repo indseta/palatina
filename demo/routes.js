@@ -13,6 +13,12 @@ function slug(text) {
     return text.replace(/[^a-z0-9]+/gi, "-").replace(/^-|-$/g, "").toLowerCase();
 }
 
+function term(items) {
+    const show = items.find((item) => item.type === "Series");
+    const words = (show?.name ?? "harbor").split(/\s+/);
+    return words.reduce((longest, word) => word.length > longest.length ? word : longest, "").toLowerCase();
+}
+
 export async function routes(page) {
     const content = await library(page);
     const user = await page.evaluate(() => window.ApiClient.getCurrentUserId());
@@ -22,7 +28,7 @@ export async function routes(page) {
         ...content.views.map((view) => ({ name: view.type, kind: "library-" + view.type, hash: sections[view.type] + "?topParentId=" + view.id + "&collectionType=" + view.type })),
         ...content.items.map((item) => ({ name: "item-" + item.id, kind: item.type, hash: "details?id=" + item.id })),
         { name: "search", kind: "search", hash: "search" },
-        { name: "search-results", kind: "search", hash: "search?query=harbor" },
+        { name: "search-results", kind: "search", hash: "search?query=" + encodeURIComponent(term(content.items)) },
         { name: "profile", kind: "preferences", hash: "userprofile?userId=" + user },
         { name: "mypreferencesmenu", kind: "preferences", hash: "mypreferencesmenu" },
         ...preferences.map((path) => ({ name: path, kind: "preferences", hash: path + "?userId=" + user })),
