@@ -5,6 +5,8 @@ const state = {
     frame: 0,
     range: 0,
     travel: 0,
+    rtl: false,
+    pointer: null,
     drag: null
 };
 
@@ -21,6 +23,7 @@ function measure() {
     const off = !fine.matches || range <= 1 || !track || locked();
     state.bar.classList.toggle("is-off", off);
     if (off) {
+        aim();
         return;
     }
     const size = Math.min(Math.max(track * root.clientHeight / root.scrollHeight, 32), track);
@@ -29,6 +32,8 @@ function measure() {
     state.travel = track - size;
     state.thumb.style.height = size + "px";
     state.thumb.style.transform = "translateY(" + state.travel * position / range + "px)";
+    state.rtl = getComputedStyle(state.bar).direction === "rtl";
+    aim();
     return;
 }
 
@@ -39,11 +44,34 @@ function schedule() {
     return;
 }
 
+function aim() {
+    const point = state.pointer;
+    const box = state.thumb.getBoundingClientRect();
+    const across = state.rtl ? point?.x <= box.right : point?.x >= box.left;
+    const hot = Boolean(point) && !state.bar.classList.contains("is-off") && across && point.y >= box.top && point.y <= box.bottom;
+    state.bar.classList.toggle("is-hot", hot);
+    return hot;
+}
+
+function follow(event) {
+    state.pointer = event.type === "mouseleave" ? null : {
+        x: event.clientX,
+        y: event.clientY
+    };
+    aim();
+    return;
+}
+
 function grab(event) {
-    if (event.button !== 0 || !state.travel) {
+    if (event.button !== 0 || event.pointerType === "touch" || !state.travel) {
+        return;
+    }
+    follow(event);
+    if (!state.bar.classList.contains("is-hot")) {
         return;
     }
     event.preventDefault();
+    event.stopPropagation();
     state.thumb.setPointerCapture(event.pointerId);
     state.drag = {
         y: event.clientY,
@@ -75,7 +103,9 @@ export function start() {
     state.thumb.className = "palatina-scrollbar-thumb";
     state.bar.append(state.thumb);
     document.body.append(state.bar);
-    state.thumb.addEventListener("pointerdown", grab);
+    document.addEventListener("pointerdown", grab, { capture: true });
+    document.addEventListener("mousemove", follow, { passive: true });
+    document.documentElement.addEventListener("mouseleave", follow);
     state.thumb.addEventListener("pointermove", pull);
     state.thumb.addEventListener("lostpointercapture", drop);
     window.addEventListener("scroll", schedule, { passive: true });

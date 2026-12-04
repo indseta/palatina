@@ -39,7 +39,7 @@
     transition: background-color 0.2s;
 }
 
-.palatina-scrollbar-thumb:hover::before,
+.palatina-scrollbar.is-hot > .palatina-scrollbar-thumb::before,
 .palatina-scrollbar.is-dragging > .palatina-scrollbar-thumb::before {
     background-color: rgb(var(--palatina-color-highlight-channel) / 50%);
 }
