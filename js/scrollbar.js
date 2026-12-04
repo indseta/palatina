@@ -54,7 +54,7 @@ function aim() {
 }
 
 function follow(event) {
-    state.pointer = event.type === "mouseleave" ? null : {
+    state.pointer = {
         x: event.clientX,
         y: event.clientY
     };
