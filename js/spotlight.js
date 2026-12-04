@@ -46,10 +46,12 @@ function facts(item) {
 }
 
 function art(client, item) {
+    const index = Math.floor(Math.random() * item.BackdropImageTags.length);
     return {
         backdrop: client.getScaledImageUrl(item.Id, {
             type: "Backdrop",
-            tag: item.BackdropImageTags[0],
+            index: index,
+            tag: item.BackdropImageTags[index],
             maxWidth: 1920,
             quality: 90
         }),
@@ -349,7 +351,8 @@ function load(page) {
     released(client, pool, {
         ImageTypes: "Backdrop",
         Fields: "Overview,Genres",
-        EnableImageTypes: "Backdrop,Logo"
+        EnableImageTypes: "Backdrop,Logo",
+        ImageTypeLimit: 20
     }).then((result) => {
         const items = result.filter((item) => item.BackdropImageTags?.length);
         const key = items.map((item) => item.Id).join();
