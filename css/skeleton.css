@@ -1,0 +1,209 @@
+:is(.cardImageContainer, .listItemImage).lazy:is([data-src], .lazy-hidden) {
+    opacity: 1;
+}
+
+:is(.cardImageContainer, .listItemImage).lazy.lazy-hidden {
+    animation: palatina-wait 1ms;
+}
+
+:is(.cardImageContainer, .listItemImage).lazy:is(.lazy-image-fadein, .lazy-image-fadein-fast) {
+    animation: palatina-ready 1ms;
+}
+
+@keyframes palatina-wait {
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes palatina-ready {
+    to {
+        opacity: 1;
+    }
+}
+
+:is(.cardImageContainer, .listItemImage).lazy:is([data-src], .lazy-hidden)::before,
+:is(.cardImageContainer, .listItemImage).lazy:is(.lazy-image-fadein, .lazy-image-fadein-fast):not(.palatina-shown)::before,
+.cardImageContainer > div:has(> img):not(.palatina-shown)::before {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    content: "";
+    background-color: var(--palatina-color-placeholder);
+    border-radius: inherit;
+    pointer-events: none;
+}
+
+.palatina-skeleton,
+:is(.cardImageContainer, .listItemImage).lazy.lazy-hidden::before,
+:is(.cardImageContainer, .listItemImage).lazy:is(.lazy-image-fadein, .lazy-image-fadein-fast):not(.palatina-shown)::before,
+.cardImageContainer > div:has(> img):not(.palatina-shown)::before {
+    background: linear-gradient(105deg, transparent 35%, var(--palatina-skeleton-band) 50%, transparent 65%) no-repeat var(--palatina-color-placeholder);
+    background-size: var(--palatina-skeleton-width, 0) calc(var(--palatina-skeleton-width, 0) * 2);
+    animation: palatina-shine var(--palatina-skeleton-cycle) linear infinite;
+}
+
+@keyframes palatina-shine {
+    0% {
+        background-position: var(--palatina-skeleton-from, -99999px) 50%;
+    }
+
+    75%,
+    100% {
+        background-position: var(--palatina-skeleton-to, -99999px) 50%;
+    }
+}
+
+.palatina-handing {
+    --palatina-skeleton-band: var(--palatina-skeleton-reveal);
+}
+
+.palatina-skeleton.palatina-handing,
+.palatina-skeleton-veil.palatina-handing,
+:is(.cardImageContainer, .listItemImage).palatina-handing::before,
+.cardImageContainer > div.palatina-handing::before {
+    mask: linear-gradient(105deg, transparent calc(50% - 48.3vw - var(--palatina-skeleton-soft, 7rem) / 2), #000 calc(50% - 48.3vw + var(--palatina-skeleton-soft, 7rem) / 2)) -99999px 0 / 300vw 100% no-repeat;
+}
+
+.palatina-incoming {
+    mask: linear-gradient(105deg, #000 calc(50% - 48.3vw - var(--palatina-skeleton-soft, 7rem) / 2), transparent calc(50% - 48.3vw + var(--palatina-skeleton-soft, 7rem) / 2)) -99999px 0 / 300vw 100% no-repeat;
+}
+
+.card:is(.overflowBackdropCard, .backdropCard) > .cardBox:has(> .cardScalable > .cardImageContainer.lazy:is([data-src], .lazy-hidden, :not(.palatina-shown, .palatina-handing))) > .cardText {
+    visibility: hidden;
+}
+
+.cardImageContainer > div:has(> img) {
+    border-radius: var(--palatina-radius);
+}
+
+.blurhash-canvas,
+.cardImageContainer > div > canvas {
+    display: none;
+}
+
+.palatina-skeleton {
+    border-radius: var(--palatina-radius);
+}
+
+.palatina-skeleton-heading {
+    position: relative;
+    display: inline-block;
+    min-width: 9.5rem;
+    vertical-align: top;
+}
+
+.palatina-skeleton-heading::after {
+    content: "\a0";
+}
+
+.palatina-skeleton-title {
+    position: absolute;
+    inset: 0.2em auto 0.2em 0;
+    width: 9.5rem;
+}
+
+.palatina-spotlight-veil {
+    position: absolute;
+    inset: 0;
+    z-index: 200;
+    pointer-events: none;
+}
+
+.palatina-spotlight-surface {
+    position: absolute;
+    inset: 0;
+    border-radius: 0;
+}
+
+.palatina-spotlight-surface::after {
+    position: absolute;
+    inset: 0;
+    content: "";
+    background: linear-gradient(transparent 45%, rgb(var(--palatina-color-background-channel) / 65%) 78%, var(--palatina-color-background));
+}
+
+.palatina-spotlight-lines {
+    position: absolute;
+    bottom: calc(var(--palatina-spotlight-overlap) + 2.25rem);
+    inset-inline-start: 3.3%;
+    width: min(34rem, 80%);
+    padding-top: 1rem;
+}
+
+.palatina-spotlight-bar {
+    display: block;
+    height: 1rem;
+    margin-bottom: 0.55rem;
+}
+
+.palatina-spotlight-bar.is-logo {
+    width: min(20rem, 80%);
+    height: 4.5rem;
+    margin-bottom: 1.4rem;
+}
+
+.palatina-spotlight-bar.is-meta {
+    width: 11rem;
+    height: 0.95rem;
+    margin-bottom: 1rem;
+}
+
+.palatina-spotlight-bar.is-short {
+    width: 62%;
+    margin-bottom: 1.6rem;
+}
+
+.palatina-spotlight-bar.is-play {
+    width: 10rem;
+    height: 3rem;
+    margin: 0;
+}
+
+@media (width > 50em) {
+    .palatina-spotlight-surface::after {
+        background: linear-gradient(transparent 45%, rgb(var(--palatina-color-background-channel) / 65%) 78%, var(--palatina-color-background)), linear-gradient(to var(--palatina-spotlight-side, right), rgb(var(--palatina-color-background-channel) / 85%), rgb(var(--palatina-color-background-channel) / 55%) 32%, transparent 62%);
+    }
+
+    [dir="rtl"] .palatina-spotlight-surface::after {
+        --palatina-spotlight-side: left;
+    }
+}
+
+@media (width <= 50em) {
+    .palatina-spotlight-lines {
+        bottom: calc(var(--palatina-spotlight-overlap) + 1rem);
+        width: calc(50% - 3.3%);
+        padding-top: 0.5rem;
+    }
+
+    .palatina-spotlight-bar {
+        height: 0.7rem;
+        margin-bottom: 0.35rem;
+    }
+
+    .palatina-spotlight-bar.is-logo {
+        height: 2.5rem;
+        margin-bottom: 0.6rem;
+    }
+
+    .palatina-spotlight-bar.is-meta {
+        width: 60%;
+        margin-bottom: 0.5rem;
+    }
+
+    .palatina-spotlight-bar.is-play {
+        width: 7rem;
+        height: 2.25rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .palatina-skeleton,
+    :is(.cardImageContainer, .listItemImage).lazy.lazy-hidden::before,
+    :is(.cardImageContainer, .listItemImage).lazy:is(.lazy-image-fadein, .lazy-image-fadein-fast):not(.palatina-shown)::before,
+    .cardImageContainer > div:has(> img):not(.palatina-shown)::before {
+        background-image: none;
+        animation: none;
+    }
+}

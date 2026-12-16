@@ -3,6 +3,7 @@ import { released } from "./queries.js";
 import { shuffle } from "./shuffle.js";
 import { trimmed } from "./trim.js";
 import { paint, track } from "./overscroll.js";
+import { reveal as unveil } from "./skeleton.js";
 
 const pool = 20;
 const count = 6;
@@ -182,8 +183,23 @@ function leave(node) {
     return;
 }
 
+function lift(hero, node) {
+    const veil = hero.querySelector(":scope > .palatina-spotlight-veil:not([data-leaving])");
+    if (!veil) {
+        return;
+    }
+    veil.dataset.leaving = "true";
+    node.classList.add("is-instant");
+    getComputedStyle(state.layer).opacity;
+    hero.classList.remove("palatina-spotlight-cold");
+    unveil(veil, null, [], () => veil.remove());
+    return;
+}
+
 function swap(hero, index, node) {
     state.index = index;
+    const cold = Boolean(hero.querySelector(":scope > .palatina-spotlight-veil:not([data-leaving])"));
+    hero.classList.toggle("palatina-spotlight-cold", cold);
     reveal(hero, index);
     paint(hero, backdrops.get(state.items[index].art.backdrop));
     const dots = hero.querySelectorAll(".palatina-spotlight-pager > button");
@@ -192,6 +208,9 @@ function swap(hero, index, node) {
     dots[index]?.classList.add("is-active");
     hero.querySelectorAll(".palatina-spotlight-body:not(.is-leaving)").forEach(leave);
     hero.append(node);
+    if (cold) {
+        lift(hero, node);
+    }
     ahead(state.items[(index + 1) % state.items.length]);
     return;
 }
@@ -276,11 +295,39 @@ function click(event) {
     return;
 }
 
-function build(entries) {
-    const hero = element("section", "palatina-spotlight");
+function veil() {
+    const cover = element("div", "palatina-skeleton-veil palatina-spotlight-veil");
+    const lines = element("div", "palatina-spotlight-lines");
+    cover.setAttribute("data-palatina-frame", "");
+    cover.setAttribute("data-palatina-clock", "");
+    ["is-logo", "is-meta", "", "", "is-short", "is-play"].forEach((kind) => lines.append(element("span", "palatina-skeleton palatina-spotlight-bar " + kind)));
+    cover.append(element("div", "palatina-skeleton palatina-spotlight-surface"), lines);
+    return cover;
+}
+
+function waiting(tab) {
+    return Boolean(state.hero?.isConnected && tab.contains(state.hero) && state.hero.classList.contains("is-waiting"));
+}
+
+function placeholder(page) {
+    const tab = page.querySelector("#homeTab");
+    if (!tab || (state.hero?.isConnected && tab.contains(state.hero))) {
+        return;
+    }
+    const hero = element("section", "palatina-spotlight is-waiting");
+    hero.append(veil());
+    tab.prepend(hero);
+    tab.classList.add("palatina-spotlight-home");
+    state.hero = hero;
+    return;
+}
+
+function build(entries, host) {
+    const hero = host ?? element("section", "palatina-spotlight");
     const arts = element("div", "palatina-spotlight-arts");
     const pager = element("div", "palatina-spotlight-pager");
-    hero.append(arts);
+    hero.classList.remove("is-waiting");
+    hero.prepend(arts);
     entries.forEach((entry, index) => {
         arts.append(element("div", "palatina-spotlight-art"));
         const dot = element("button", "");
@@ -327,16 +374,21 @@ function render(page, entries) {
         track(null);
         return;
     }
-    if (state.hero?.isConnected && tab.contains(state.hero) && same(entries)) {
+    const host = waiting(tab) ? state.hero : null;
+    if (!host && state.hero?.isConnected && tab.contains(state.hero) && same(entries)) {
         show(state.index);
         return;
     }
-    state.hero?.remove();
+    if (!host) {
+        state.hero?.remove();
+    }
     state.items = entries;
     state.layer = null;
     state.depth = 1;
-    state.hero = build(entries);
-    tab.prepend(state.hero);
+    state.hero = build(entries, host);
+    if (!host) {
+        tab.prepend(state.hero);
+    }
     tab.classList.add("palatina-spotlight-home");
     track(state.hero);
     show(0);
@@ -348,6 +400,7 @@ function load(page) {
     if (!client) {
         return;
     }
+    placeholder(page);
     released(client, pool, {
         ImageTypes: "Backdrop",
         Fields: "Overview,Genres",
@@ -366,7 +419,7 @@ function load(page) {
         }
         render(page, state.items);
         return;
-    }).catch(() => null);
+    }).catch(() => render(page, []));
     return;
 }
 

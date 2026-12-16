@@ -309,13 +309,17 @@ export function viewParams(screen) {
     return params(screen.hash);
 }
 
+function later(answer) {
+    return new Promise((resolve) => setTimeout(() => resolve(answer()), 80 + Math.random() * 220));
+}
+
 export function serveItems(screens) {
     window.ApiClient = {
         getCurrentUserId: () => "sample",
         getItem: (user, id) => Promise.resolve(item(screens, id)),
-        getItems: (user, options) => Promise.resolve(answer("Items", options ?? {}, screens)),
+        getItems: (user, options) => later(() => answer("Items", options ?? {}, screens)),
         getUrl: (path, query) => path + "?" + new URLSearchParams(Object.entries(query ?? {}).map(([key, value]) => [key, String(value)])).toString(),
-        getJSON: (url) => Promise.resolve(answer(url.split("?")[0], params(url), screens)),
+        getJSON: (url) => later(() => answer(url.split("?")[0], params(url), screens)),
         getImageUrl: (id, options) => (options.type === "Primary" ? posters.get(id) : thumbs.get(id) ?? art.get(id)?.Backdrop) ?? "",
         getScaledImageUrl: (id, options) => art.get(id)?.[options.type] ?? ""
     };

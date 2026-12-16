@@ -1,4 +1,5 @@
 import { bindScrollers } from "./scroller.js";
+import { lazyChildren } from "./images.js";
 
 const upgraded = new WeakSet();
 const arrow = (side, label) => "<button type=\"button\" is=\"paper-icon-button-light\" data-ripple=\"false\" data-direction=\"" + side + "\" class=\"emby-scrollbuttons-button paper-icon-button-light\" aria-label=\"" + label + "\"><span class=\"material-icons chevron_" + side + "\" aria-hidden=\"true\"></span></button>";
@@ -6,19 +7,6 @@ const buttons = "<div is=\"emby-scrollbuttons\" class=\"emby-scrollbuttons padde
 
 function desktop() {
     return document.documentElement.classList.contains("layout-desktop") && matchMedia("(pointer: fine)").matches;
-}
-
-function settle(element) {
-    element.parentNode?.querySelector(".cardPadder")?.classList.add("lazy-hidden-children");
-    return;
-}
-
-function reveal(element) {
-    element.style.backgroundImage = "url(\"" + element.getAttribute("data-src") + "\")";
-    element.removeAttribute("data-src");
-    element.classList.add("lazy-image-fadein-fast");
-    element.addEventListener("animationend", () => settle(element), { once: true });
-    return;
 }
 
 function scroller(frame) {
@@ -43,7 +31,7 @@ function container(element) {
             const items = result.Items ?? result;
             element.parentContainer?.classList.toggle("hide", !items.length);
             element.innerHTML = element.getItemsHtml(items);
-            element.querySelectorAll(".lazy[data-src]").forEach((image) => setTimeout(() => reveal(image), 300 + Math.random() * 600));
+            lazyChildren(element);
             element.closest(".emby-scroller")?.scroller?.reload();
             return;
         });

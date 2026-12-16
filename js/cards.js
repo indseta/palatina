@@ -248,6 +248,11 @@ function card(client, item, index, options) {
     return "<div" + attributes(item, String(index)) + " class=\"" + classes + "\"><div class=\"cardBox cardBox-bottompadded\"><div class=\"cardScalable\"><div class=\"cardPadder cardPadder-" + options.shape + "\">" + (art ? icon : "") + "</div>" + open + inner + "</a>" + overlay + "</div>" + lines(item, options, Boolean(art?.titled)) + "</div></div>";
 }
 
+export function placeholders(options, count) {
+    const shell = "<div class=\"card " + options.shape + "Card palatina-placeholder\" aria-hidden=\"true\"><div class=\"cardBox cardBox-bottompadded\"><div class=\"cardScalable\"><div class=\"cardPadder cardPadder-" + options.shape + "\"></div><div class=\"cardImageContainer coveredImage cardContent lazy lazy-hidden\"></div></div><div class=\"cardText cardTextCentered\">&nbsp;</div><div class=\"cardText cardTextCentered\">&nbsp;</div></div></div>";
+    return shell.repeat(count);
+}
+
 export function cards(client, items, options) {
     return items.map((item, index) => card(client, item, index, options)).join("");
 }
