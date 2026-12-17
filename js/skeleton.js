@@ -102,33 +102,10 @@ function slide(element, pseudo, shape, duration) {
     return element.animate([{ maskPosition: (shape.from + shape.band / 2 - innerWidth).toFixed(1) + "px 0" }, { maskPosition: (shape.to + shape.band / 2 - innerWidth).toFixed(1) + "px 0" }], options);
 }
 
-function light(element, pseudo, shape, duration, gap) {
-    const ahead = Math.min(1, gap / duration);
-    const span = shape.to - shape.from;
-    const at = (lead) => {
-        const x = shape.from + span * lead;
-        const other = Math.min(shape.to, x + span * ahead);
-        return x.toFixed(1) + "px 50%, " + other.toFixed(1) + "px 50%, " + (x + shape.band / 2 - innerWidth).toFixed(1) + "px 0";
-    };
-    const keys = [0, 1 - ahead, 1].map((offset) => ({
-        offset: offset,
-        backgroundPosition: at(offset)
-    }));
-    const options = {
-        duration: duration,
-        fill: "both"
-    };
-    if (pseudo) {
-        options.pseudoElement = pseudo;
-    }
-    return element.animate(keys, options);
-}
-
 export function cancel(element) {
     bump(element);
     moving(element).forEach((animation) => animation.cancel());
     element.classList.remove("palatina-shown", "palatina-handing", "palatina-incoming");
-    element.querySelectorAll(".palatina-outgoing").forEach((piece) => piece.classList.remove("palatina-outgoing"));
     return;
 }
 
@@ -170,26 +147,20 @@ export function reveal(cover, part, contents, done) {
     const into = ((now - own[0].startTime) % gap + gap) % gap;
     const arrive = (-shape.height / 2 * slope - shape.soft / 2 - shape.from - shape.band / 2) / (shape.to - shape.from) * (1 - rest);
     const start = into / period > arrive - 0.02 ? now - into + gap : now - into;
-    const ground = own[0].effect.target;
-    const pieces = own.slice(1).map((animation) => animation.effect.target);
     const go = () => {
         if (tickets.get(cover) !== ticket || !cover.isConnected) {
             return;
         }
         cover.classList.add("palatina-handing");
-        pieces.forEach((element) => element.classList.add("palatina-outgoing"));
-        const base = paint(ground, frame);
-        const shade = ground.classList.contains("palatina-skeleton-shaded") ? [slide(ground, "::after", base, travel)] : [];
-        const masks = [...pieces, ...contents].map((element) => slide(element, null, paint(element, frame), travel));
-        const moves = [light(ground, own[0].effect.pseudoElement, base, travel, gap), ...shade, ...masks];
-        moves.forEach((move) => {
+        const targets = [[cover, part, shape], ...contents.map((element) => [element, null, paint(element, frame)])];
+        const moves = targets.map(([element, pseudo, found]) => {
+            const move = slide(element, pseudo, found, travel);
             move.startTime = start;
-            return;
+            return move;
         });
         moves[0].finished.then(() => {
             if (tickets.get(cover) === ticket) {
                 contents.forEach((element) => element.classList.remove("palatina-incoming"));
-                pieces.forEach((element) => element.classList.remove("palatina-outgoing"));
                 cover.classList.remove("palatina-handing");
                 done();
             }
