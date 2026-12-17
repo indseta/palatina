@@ -38,7 +38,7 @@
     inset: 0;
     z-index: 2;
     content: "";
-    background-color: var(--palatina-skeleton-fill, var(--palatina-color-skeleton));
+    background-color: var(--palatina-color-skeleton);
     border-radius: inherit;
     pointer-events: none;
 }
@@ -50,10 +50,10 @@
 .itemDetailPage:not(.palatina-bare) .itemBackdrop:not(.palatina-shown)::before {
     --palatina-skeleton-shine: linear-gradient(105deg, transparent 20%, color-mix(in srgb, var(--palatina-skeleton-band) 16%, transparent) 27.5%, color-mix(in srgb, var(--palatina-skeleton-band) 50%, transparent) 35%, color-mix(in srgb, var(--palatina-skeleton-band) 84%, transparent) 42.5%, var(--palatina-skeleton-band) 50%, color-mix(in srgb, var(--palatina-skeleton-band) 84%, transparent) 57.5%, color-mix(in srgb, var(--palatina-skeleton-band) 50%, transparent) 65%, color-mix(in srgb, var(--palatina-skeleton-band) 16%, transparent) 72.5%, transparent 80%);
 
-    background-color: var(--palatina-skeleton-fill, var(--palatina-color-skeleton));
-    background-image: var(--palatina-skeleton-shine), var(--palatina-skeleton-shine), var(--palatina-skeleton-curtain, none);
+    background-color: var(--palatina-color-skeleton);
+    background-image: var(--palatina-skeleton-shine), var(--palatina-skeleton-shine);
     background-repeat: no-repeat;
-    background-size: var(--palatina-skeleton-width, 0) calc(var(--palatina-skeleton-width, 0) * 2), var(--palatina-skeleton-width, 0) calc(var(--palatina-skeleton-width, 0) * 2), 300vw 100%;
+    background-size: var(--palatina-skeleton-width, 0) calc(var(--palatina-skeleton-width, 0) * 2);
     animation: palatina-shine var(--palatina-skeleton-cycle) linear infinite;
 }
 
@@ -77,17 +77,12 @@
 
 .palatina-handing {
     --palatina-skeleton-band: var(--palatina-skeleton-reveal);
-    --palatina-skeleton-fill: transparent;
-    --palatina-skeleton-curtain: linear-gradient(105deg, transparent calc(50% - 48.3vw - var(--palatina-skeleton-soft, 7rem) / 2), var(--palatina-color-skeleton) calc(50% - 48.3vw + var(--palatina-skeleton-soft, 7rem) / 2));
 }
 
-.palatina-outgoing {
-    --palatina-skeleton-fill: initial;
-    --palatina-skeleton-curtain: initial;
-}
-
-.palatina-outgoing,
-.palatina-handing .palatina-skeleton-shaded::after {
+.palatina-skeleton.palatina-handing,
+.palatina-skeleton-veil.palatina-handing,
+:is(.cardImageContainer, .listItemImage, .itemBackdrop).palatina-handing::before,
+.cardImageContainer > div.palatina-handing::before {
     mask: linear-gradient(105deg, transparent calc(50% - 48.3vw - var(--palatina-skeleton-soft, 7rem) / 2), #000 calc(50% - 48.3vw + var(--palatina-skeleton-soft, 7rem) / 2)) -99999px 0 / 300vw 100% no-repeat;
 }
 
