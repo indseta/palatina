@@ -49,6 +49,18 @@
     z-index: 1;
 }
 
+.palatina-side-open .MuiAppBar-root.MuiAppBar-positionFixed {
+    z-index: 1301;
+}
+
+.palatina-side-open.palatina-header-split .MuiAppBar-root.MuiAppBar-positionFixed {
+    z-index: auto;
+}
+
+.palatina-side-open.palatina-header-split .MuiAppBar-root.MuiAppBar-positionFixed > .MuiToolbar-root:first-child {
+    z-index: 1301;
+}
+
 .MuiToolbar-root.palatina-header-nav {
     display: grid;
     grid-template-columns: 1fr auto 1fr;

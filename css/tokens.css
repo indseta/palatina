@@ -27,7 +27,8 @@
     --palatina-header-bar: 4rem;
     --palatina-pill-radius: 999px;
     --palatina-pill-padding: 3px;
-    --palatina-side-width: 16rem;
+    --palatina-side-gutter: max(env(safe-area-inset-left), 3.3vw);
+    --palatina-side-width: 13rem;
     --palatina-menu-padding: 6px 16px;
     --palatina-icon-size: 1.25rem;
     --palatina-play-size: calc(var(--palatina-icon-size) * 2);
