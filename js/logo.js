@@ -1,3 +1,5 @@
+import { onShow } from "./router.js";
+
 const state = {
     logo: null
 };
@@ -7,14 +9,14 @@ function update() {
     return;
 }
 
-function show(event) {
-    state.logo = event.target.classList.contains("itemDetailPage") ? event.target.querySelector(".detailLogo") : null;
+function show(page) {
+    state.logo = page.classList.contains("itemDetailPage") ? page.querySelector(".detailLogo") : null;
     update();
     return;
 }
 
 export function start() {
-    document.addEventListener("viewshow", show);
+    onShow(show);
     window.addEventListener("scroll", update, { passive: true });
     return;
 }

@@ -1,4 +1,5 @@
 import { lookup } from "./lookup.js";
+import { onShow } from "./router.js";
 
 const shown = new WeakMap();
 
@@ -10,11 +11,20 @@ function facts(item) {
     };
 }
 
-function expected(item) {
-    if (document.documentElement.classList.contains("layout-mobile")) {
-        return item.type !== "Person" && item.type !== "Book" && (item.backdrop || item.primary);
+function setting(name) {
+    try {
+        return localStorage.getItem(window.ApiClient?.getCurrentUserId() + "-" + name);
+    } catch {
+        return null;
     }
-    return window.innerWidth >= 1000 && item.backdrop;
+}
+
+function expected(item) {
+    const banner = setting("detailsBanner") !== "false";
+    if (document.documentElement.classList.contains("layout-mobile")) {
+        return banner && item.type !== "Person" && item.type !== "Book" && (item.backdrop || item.primary);
+    }
+    return (banner || setting("enableBackdrops") === "true") && window.innerWidth >= 1000 && item.backdrop;
 }
 
 function apply(page, item) {
@@ -22,12 +32,11 @@ function apply(page, item) {
     return;
 }
 
-function show(event) {
-    const page = event.target;
+function show(page, params) {
     if (!page.classList.contains("itemDetailPage")) {
         return;
     }
-    const id = event.detail?.params?.id;
+    const id = params.id;
     const client = window.ApiClient;
     shown.set(page, id);
     page.classList.remove("palatina-bare");
@@ -44,6 +53,6 @@ function show(event) {
 }
 
 export function start() {
-    document.addEventListener("viewshow", show);
+    onShow(show);
     return;
 }

@@ -1,3 +1,5 @@
+import { backdropTag } from "./backdrop.js";
+
 const art = new Map();
 const posters = new Map();
 const thumbs = new Map();
@@ -23,13 +25,13 @@ function ticks(value) {
 
 function item(screens, id) {
     const screen = Object.values(screens).find((entry) => params(entry.hash).id === id);
-    const backdrop = screen?.html.includes("class=\"backgroundContainer withBackdrop\"") ?? false;
+    const backdrop = match(screen?.html ?? "", /class="backdropImage displayingBackdropImage" style="background-image: url\(&quot;([^&]+)&quot;\)/);
     const primary = /<div[^>]*itemBackdrop[^>]*url\(/.test(screen?.html ?? "");
     return {
         Id: id,
         Type: screen?.kind,
         SeriesId: match(screen?.html ?? "", /class="parentName[^"]*"><bdi><a [^>]*data-id="([^"]+)"/) || undefined,
-        BackdropImageTags: backdrop ? ["sample"] : [],
+        BackdropImageTags: backdrop ? [backdropTag(backdrop)] : [],
         ImageTags: primary ? { Primary: "sample" } : {}
     };
 }
@@ -54,7 +56,7 @@ function details(screen, id, serverId) {
         OfficialRating: match(html, /mediaInfoOfficialRating">([^<]+)</),
         Overview: text(match(html, /<p class="overview[^"]*"><bdi>([\s\S]*?)<\/bdi><\/p>/)),
         Genres: [...html.matchAll(/href="#\/list\?genreId=[^"]*"[^>]*>([^<]+)<\/a>/g)].map((entry) => text(entry[1])),
-        BackdropImageTags: backdrop ? ["sample"] : [],
+        BackdropImageTags: backdrop ? [backdropTag(backdrop)] : [],
         ImageTags: logo ? { Logo: "sample" } : {},
         UserData: {
             Played: false,
@@ -309,13 +311,17 @@ export function viewParams(screen) {
     return params(screen.hash);
 }
 
+function later(answer) {
+    return new Promise((resolve) => setTimeout(() => resolve(answer()), 80 + Math.random() * 220));
+}
+
 export function serveItems(screens) {
     window.ApiClient = {
         getCurrentUserId: () => "sample",
         getItem: (user, id) => Promise.resolve(item(screens, id)),
-        getItems: (user, options) => Promise.resolve(answer("Items", options ?? {}, screens)),
+        getItems: (user, options) => later(() => answer("Items", options ?? {}, screens)),
         getUrl: (path, query) => path + "?" + new URLSearchParams(Object.entries(query ?? {}).map(([key, value]) => [key, String(value)])).toString(),
-        getJSON: (url) => Promise.resolve(answer(url.split("?")[0], params(url), screens)),
+        getJSON: (url) => later(() => answer(url.split("?")[0], params(url), screens)),
         getImageUrl: (id, options) => (options.type === "Primary" ? posters.get(id) : thumbs.get(id) ?? art.get(id)?.Backdrop) ?? "",
         getScaledImageUrl: (id, options) => art.get(id)?.[options.type] ?? ""
     };

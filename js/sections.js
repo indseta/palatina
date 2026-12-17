@@ -1,6 +1,7 @@
 import { onView } from "./router.js";
-import { cards, escape } from "./cards.js";
+import { cards, escape, placeholders } from "./cards.js";
 import { fill } from "./shelf.js";
+import { reveal } from "./skeleton.js";
 import { added, genres, movies, newest, shows, watching } from "./queries.js";
 
 const wide = {
@@ -19,10 +20,34 @@ const season = {
     parent: true
 };
 const picks = 3;
+const memory = "palatina-empty-rows";
 const mounted = new WeakMap();
 
-function fixed(title, fetch) {
-    return (client) => Promise.resolve({
+function remembered() {
+    try {
+        return new Set(JSON.parse(localStorage.getItem(memory) ?? "[]"));
+    } catch {
+        return new Set();
+    }
+}
+
+function remember(index, empty) {
+    const found = remembered();
+    if (empty) {
+        found.add(index);
+    } else {
+        found.delete(index);
+    }
+    try {
+        localStorage.setItem(memory, JSON.stringify([...found]));
+    } catch {
+        return;
+    }
+    return;
+}
+
+function fixed(fetch) {
+    return (client, context, title) => Promise.resolve({
         title: title,
         fetch: () => fetch(client)
     });
@@ -79,15 +104,18 @@ function random(slot) {
 const rows = [
     {
         card: wide,
-        open: fixed("Continue Watching", watching)
+        title: "Continue Watching",
+        open: fixed(watching)
     },
     {
         card: tall,
-        open: fixed("Latest Movies", newest)
+        title: "Latest Movies",
+        open: fixed(newest)
     },
     {
         card: season,
-        open: fixed("Latest Seasons", shows)
+        title: "Latest Seasons",
+        open: fixed(shows)
     },
     {
         card: tall,
@@ -103,33 +131,62 @@ const rows = [
     },
     {
         card: tall,
-        open: fixed("Recently Added Movies", (client) => added(client, "Movie"))
+        title: "Recently Added Movies",
+        open: fixed((client) => added(client, "Movie"))
     },
     {
         card: tall,
-        open: fixed("Recently Added Shows", (client) => added(client, "Series"))
+        title: "Recently Added Shows",
+        open: fixed((client) => added(client, "Series"))
     }
 ];
 
-function frame(title) {
-    return "<div class=\"sectionTitleContainer sectionTitleContainer-cards padded-left\"><h2 class=\"sectionTitle sectionTitle-cards\">" + escape(title) + "</h2></div><div is=\"emby-scroller\" class=\"padded-top-focusscale padded-bottom-focusscale\" data-centerfocus=\"true\"><div is=\"emby-itemscontainer\" class=\"itemsContainer scrollSlider focuscontainer-x\" data-monitor=\"videoplayback,markplayed\"></div></div>";
+function heading(title) {
+    if (title) {
+        return escape(title);
+    }
+    return "<span class=\"palatina-skeleton-heading\" data-palatina-frame><span class=\"palatina-skeleton palatina-skeleton-title\"></span></span>";
+}
+
+function frame(title, card) {
+    return "<div class=\"sectionTitleContainer sectionTitleContainer-cards padded-left\"><h2 class=\"sectionTitle sectionTitle-cards\">" + heading(title) + "</h2></div><div is=\"emby-scroller\" class=\"padded-top-focusscale padded-bottom-focusscale\" data-centerfocus=\"true\"><div is=\"emby-itemscontainer\" class=\"itemsContainer scrollSlider focuscontainer-x\" data-monitor=\"videoplayback,markplayed\">" + placeholders(card, card.thumb ? 8 : 12) + "</div></div>";
+}
+
+function name(section, title) {
+    const holder = section.querySelector(".palatina-skeleton-heading");
+    if (!holder) {
+        return;
+    }
+    const text = document.createElement("span");
+    text.textContent = title;
+    holder.prepend(text);
+    reveal(holder.querySelector(".palatina-skeleton-title"), null, [text], () => holder.replaceWith(title));
+    return;
 }
 
 function wake(entry, client) {
     if (!entry.opened) {
         return;
     }
-    fill(entry.section, entry.opened.fetch, (items) => cards(client, items, entry.row.card));
+    const fetch = () => entry.opened.fetch().then((items) => {
+        remember(entry.index, !items.length);
+        return items;
+    });
+    fill(entry.section, fetch, (items) => cards(client, items, entry.row.card));
     return;
 }
 
 function open(entry, client, context) {
-    entry.row.open(client, context).then((opened) => {
+    entry.row.open(client, context, entry.row.title).then((opened) => {
         if (!opened) {
+            entry.section.classList.add("hide");
+            remember(entry.index, true);
             return;
         }
         entry.opened = opened;
-        entry.section.innerHTML = frame(opened.title);
+        if (!entry.row.title) {
+            name(entry.section, opened.title);
+        }
         wake(entry, client);
         return;
     }).catch(() => null);
@@ -139,12 +196,15 @@ function open(entry, client, context) {
 function build(tab, client) {
     const host = document.createElement("div");
     host.className = "palatina-sections";
+    const empty = remembered();
     const entries = rows.map((row, index) => {
         const section = document.createElement("div");
-        section.className = "verticalSection section" + index + " hide";
+        section.className = "verticalSection section" + index + (empty.has(index) ? " hide" : "");
+        section.innerHTML = frame(row.title, row.card);
         host.append(section);
         return {
             row: row,
+            index: index,
             section: section,
             opened: null
         };
@@ -155,7 +215,6 @@ function build(tab, client) {
     } else {
         tab.append(host);
     }
-    tab.classList.add("palatina-sections-home");
     mounted.set(tab, entries);
     let pending = null;
     const settle = [];

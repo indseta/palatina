@@ -1,8 +1,26 @@
 const latency = 700;
-let timer = null;
+const state = {
+    timer: null,
+    last: "",
+    turn: 0
+};
+
+function source(image) {
+    return image.style.backgroundImage.slice(4, -1).replace(/["']/g, "");
+}
+
+export function backdropTag(url) {
+    return url.split("/").pop();
+}
+
+function mark(image, url) {
+    image.setAttribute("data-url", url + "?tag=" + backdropTag(url));
+    return;
+}
 
 function reveal(background, image, url) {
-    image.style.backgroundImage = url;
+    image.style.backgroundImage = "url(\"" + url + "\")";
+    mark(image, url);
     image.classList.add("displayingBackdropImage", "backdropImageFadeIn");
     image.addEventListener("animationend", () => {
         image.classList.remove("backdropImageFadeIn");
@@ -17,13 +35,21 @@ export function hasBackdrop() {
 }
 
 export function loadBackdrop(kept) {
-    clearTimeout(timer);
+    clearTimeout(state.timer);
+    state.turn += 1;
+    const turn = state.turn;
     const background = document.querySelector(".backgroundContainer.withBackdrop");
     const image = document.querySelector(".backdropImage.displayingBackdropImage");
-    if (kept || !background || !image) {
+    const url = image ? source(image) : "";
+    const last = state.last;
+    state.last = url;
+    if (!background || !image) {
         return;
     }
-    const url = image.style.backgroundImage;
+    if (kept && url === last) {
+        mark(image, url);
+        return;
+    }
     document.querySelectorAll(".backdropImage:not(.displayingBackdropImage)").forEach((layer) => {
         layer.style.backgroundImage = "none";
         return;
@@ -31,6 +57,16 @@ export function loadBackdrop(kept) {
     background.classList.remove("withBackdrop");
     image.classList.remove("displayingBackdropImage");
     image.style.backgroundImage = "none";
-    timer = setTimeout(() => reveal(background, image, url), latency);
+    state.timer = setTimeout(() => {
+        const preload = new Image();
+        preload.addEventListener("load", () => {
+            if (turn === state.turn) {
+                reveal(background, image, url);
+            }
+            return;
+        }, { once: true });
+        preload.src = url;
+        return;
+    }, latency);
     return;
 }

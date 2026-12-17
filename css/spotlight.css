@@ -5,6 +5,7 @@
 
 .palatina-spotlight {
     position: relative;
+    isolation: isolate;
     height: var(--palatina-spotlight-height);
     margin-top: calc(-1 * var(--palatina-header-height, 48px));
     overflow: hidden;
@@ -60,6 +61,10 @@ html.palatina-spotlight-top {
     transition: opacity 0.8s ease;
 }
 
+.palatina-spotlight-cold .palatina-spotlight-art.is-shown {
+    transition: none;
+}
+
 .palatina-spotlight-body {
     position: absolute;
     bottom: calc(var(--palatina-spotlight-overlap) + 2.25rem);
@@ -69,6 +74,10 @@ html.palatina-spotlight-top {
     padding-top: 1rem;
     cursor: pointer;
     animation: palatina-spotlight-in 0.5s ease-out 0.3s both;
+}
+
+.palatina-spotlight-body.is-instant {
+    animation: none;
 }
 
 .palatina-spotlight-body.is-leaving {

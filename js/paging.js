@@ -1,3 +1,5 @@
+import { onShow } from "./router.js";
+
 function unpaged() {
     const user = window.ApiClient?.getCurrentUserId();
     const key = user + "-libraryPageSize";
@@ -13,6 +15,6 @@ function unpaged() {
 
 export function start() {
     unpaged();
-    document.addEventListener("viewshow", unpaged);
+    onShow(unpaged);
     return;
 }
