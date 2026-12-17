@@ -7,3 +7,23 @@ body {
     color: inherit;
     font: inherit;
 }
+
+.sample-wave {
+    position: fixed;
+    bottom: 1rem;
+    left: 1rem;
+    z-index: 999999;
+    padding: 0.5rem 0.9rem;
+    border: 1px solid rgb(255 255 255 / 15%);
+    border-radius: 4px;
+    color: #b3b3b3;
+    font: inherit;
+    font-size: 0.85rem;
+    background: rgb(0 0 0 / 60%);
+    backdrop-filter: blur(8px);
+    cursor: pointer;
+}
+
+.sample-wave:hover {
+    color: #fff;
+}

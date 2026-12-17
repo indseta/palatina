@@ -6,6 +6,7 @@ import { bindSliders } from "./slider.js";
 import { startPlayer } from "./player.js";
 import { bindDialogs, closesDialog, isFormDialog } from "./dialogs.js";
 import { watchElements } from "./elements.js";
+import { startWave } from "./wave.js";
 
 document.head.append(...document.body.querySelectorAll("meta"));
 const handheld = matchMedia("(max-width: 600px), (max-height: 500px)");
@@ -476,5 +477,6 @@ window.addEventListener("scroll", scrolled, { passive: true });
 window.addEventListener("resize", resized);
 window.addEventListener("hashchange", changed);
 handheld.addEventListener("change", () => location.reload());
+startWave();
 trail.push(location.hash.slice(1) || data.start);
 show(trail[0]);
