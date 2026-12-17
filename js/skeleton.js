@@ -1,11 +1,6 @@
 const slope = 0.268;
-const rest = 0.5;
-const bands = 2;
-const reach = 0.44;
 const fading = 400;
-const focusing = 600;
 const easing = "cubic-bezier(0.33, 0, 0.2, 1)";
-const sharpened = ":is(.cardImageContainer, .listItemImage), .cardImageContainer > div";
 const images = ":is(.cardImageContainer, .listItemImage).lazy";
 const pictures = ".cardImageContainer > div:has(> img)";
 const waiting = new Set();
@@ -34,9 +29,7 @@ function measure(element, frame) {
     return {
         from: -offset - band,
         to: area.width + area.height * slope - offset,
-        band: band,
-        soft: band * reach,
-        height: box.height
+        band: band
     };
 }
 
@@ -45,7 +38,6 @@ function paint(element, frame) {
     element.style.setProperty("--palatina-skeleton-from", shape.from.toFixed(1) + "px");
     element.style.setProperty("--palatina-skeleton-to", shape.to.toFixed(1) + "px");
     element.style.setProperty("--palatina-skeleton-width", shape.band.toFixed(1) + "px");
-    element.style.setProperty("--palatina-skeleton-soft", shape.soft.toFixed(1) + "px");
     return shape;
 }
 
@@ -93,21 +85,6 @@ function bump(element) {
     return ticket;
 }
 
-function slide(element, pseudo, shape, duration) {
-    const options = {
-        duration: duration,
-        fill: "both"
-    };
-    if (pseudo) {
-        options.pseudoElement = pseudo;
-    }
-    return element.animate([{ maskPosition: (shape.from + shape.band / 2 - innerWidth).toFixed(1) + "px 0" }, { maskPosition: (shape.to + shape.band / 2 - innerWidth).toFixed(1) + "px 0" }], options);
-}
-
-function mode() {
-    return document.documentElement.dataset.palatinaReveal ?? "";
-}
-
 function appear(element) {
     return element.animate([{ opacity: 0 }, { opacity: 1 }], {
         duration: fading,
@@ -117,36 +94,15 @@ function appear(element) {
 }
 
 function vanish(cover, part) {
-    const sharpen = mode() === "focus" && part === "::before" && cover.matches(sharpened);
     const options = {
-        duration: sharpen ? focusing : fading,
+        duration: fading,
         easing: easing,
         fill: "both"
     };
     if (part) {
         options.pseudoElement = part;
     }
-    if (!sharpen) {
-        return [cover.animate([{ opacity: 1 }, { opacity: 0 }], options)];
-    }
-    const blur = cover.animate([{ opacity: 1 }, { offset: 0.3, opacity: 1 }, { opacity: 0 }], { ...options, pseudoElement: "::after" });
-    const grey = cover.animate([{ opacity: 1 }, { offset: 0.45, opacity: 0 }, { opacity: 0 }], options);
-    return [blur, grey];
-}
-
-function fade(cover, part, contents, ticket, done) {
-    cover.classList.add("palatina-handing");
-    const moves = [...vanish(cover, part), ...contents.map(appear)];
-    moves[0].finished.then(() => {
-        if (tickets.get(cover) === ticket) {
-            contents.forEach((element) => element.classList.remove("palatina-incoming"));
-            cover.classList.remove("palatina-handing");
-            done();
-        }
-        moves.forEach((move) => move.cancel());
-        return;
-    }).catch(() => null);
-    return;
+    return cover.animate([{ opacity: 1 }, { opacity: 0 }], options);
 }
 
 export function cancel(element) {
@@ -162,9 +118,8 @@ export function sweep(element, done) {
         done();
         return;
     }
-    const cycle = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--palatina-skeleton-cycle")) * 1000 || 1600;
     element.classList.add("palatina-incoming");
-    const move = mode() ? appear(element) : slide(element, null, paint(element, element), cycle * (1 - rest));
+    const move = appear(element);
     move.finished.then(() => {
         if (tickets.get(element) === ticket) {
             element.classList.remove("palatina-incoming");
@@ -185,42 +140,17 @@ export function reveal(cover, part, contents, done) {
         done();
         return;
     }
-    if (mode()) {
-        fade(cover, part, contents, ticket, done);
-        return;
-    }
-    const frame = frameOf(cover);
-    const shape = paint(cover, frame);
-    const period = Number(own[0].effect.getTiming().duration) || 1600;
-    const gap = period / bands;
-    const travel = period * (1 - rest);
-    const now = document.timeline.currentTime;
-    const into = ((now - own[0].startTime) % gap + gap) % gap;
-    const arrive = (-shape.height / 2 * slope - shape.soft / 2 - shape.from - shape.band / 2) / (shape.to - shape.from) * (1 - rest);
-    const start = into / period > arrive - 0.02 ? now - into + gap : now - into;
-    const go = () => {
-        if (tickets.get(cover) !== ticket || !cover.isConnected) {
-            return;
+    cover.classList.add("palatina-handing");
+    const moves = [vanish(cover, part), ...contents.map(appear)];
+    moves[0].finished.then(() => {
+        if (tickets.get(cover) === ticket) {
+            contents.forEach((element) => element.classList.remove("palatina-incoming"));
+            cover.classList.remove("palatina-handing");
+            done();
         }
-        cover.classList.add("palatina-handing");
-        const targets = [[cover, part, shape], ...contents.map((element) => [element, null, paint(element, frame)])];
-        const moves = targets.map(([element, pseudo, found]) => {
-            const move = slide(element, pseudo, found, travel);
-            move.startTime = start;
-            return move;
-        });
-        moves[0].finished.then(() => {
-            if (tickets.get(cover) === ticket) {
-                contents.forEach((element) => element.classList.remove("palatina-incoming"));
-                cover.classList.remove("palatina-handing");
-                done();
-            }
-            moves.forEach((move) => move.cancel());
-            return;
-        }).catch(() => null);
+        moves.forEach((move) => move.cancel());
         return;
-    };
-    setTimeout(go, Math.max(0, start - now));
+    }).catch(() => null);
     return;
 }
 

@@ -291,7 +291,7 @@ function click(event) {
 }
 
 function veil() {
-    const cover = element("div", "palatina-skeleton-veil palatina-spotlight-veil");
+    const cover = element("div", "palatina-spotlight-veil");
     const lines = element("div", "palatina-spotlight-lines");
     cover.setAttribute("data-palatina-frame", "");
     cover.setAttribute("data-palatina-clock", "");

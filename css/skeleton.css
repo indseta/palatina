@@ -75,48 +75,6 @@
     }
 }
 
-.palatina-handing {
-    --palatina-skeleton-band: var(--palatina-skeleton-reveal);
-}
-
-.palatina-skeleton.palatina-handing,
-.palatina-skeleton-veil.palatina-handing,
-:is(.cardImageContainer, .listItemImage, .itemBackdrop).palatina-handing::before,
-.cardImageContainer > div.palatina-handing::before {
-    mask: linear-gradient(105deg, transparent calc(50% - 48.3vw - var(--palatina-skeleton-soft, 7rem) / 2), #000 calc(50% - 48.3vw + var(--palatina-skeleton-soft, 7rem) / 2)) -99999px 0 / 300vw 100% no-repeat;
-}
-
-.palatina-incoming {
-    mask: linear-gradient(105deg, #000 calc(50% - 48.3vw - var(--palatina-skeleton-soft, 7rem) / 2), transparent calc(50% - 48.3vw + var(--palatina-skeleton-soft, 7rem) / 2)) -99999px 0 / 300vw 100% no-repeat;
-}
-
-[data-palatina-reveal] .palatina-handing {
-    --palatina-skeleton-band: inherit;
-}
-
-[data-palatina-reveal="focus"] .palatina-handing {
-    --palatina-skeleton-band: transparent;
-}
-
-[data-palatina-reveal="focus"] :is(.cardImageContainer, .listItemImage, .cardImageContainer > div).palatina-handing::after {
-    position: absolute;
-    inset: 0;
-    z-index: 3;
-    content: "";
-    background: none;
-    border-radius: inherit;
-    opacity: 1;
-    transition: none;
-    backdrop-filter: blur(14px);
-    pointer-events: none;
-}
-
-[data-palatina-reveal] :is(.palatina-skeleton.palatina-handing, .palatina-skeleton-veil.palatina-handing, .palatina-incoming),
-[data-palatina-reveal] :is(.cardImageContainer, .listItemImage, .itemBackdrop).palatina-handing::before,
-[data-palatina-reveal] .cardImageContainer > div.palatina-handing::before {
-    mask: none;
-}
-
 .card:is(.overflowBackdropCard, .backdropCard) > .cardBox:has(> .cardScalable > .cardImageContainer.lazy:is([data-src], .lazy-hidden, :not(.palatina-shown, .palatina-handing))) > .cardText {
     visibility: hidden;
 }
