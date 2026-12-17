@@ -507,6 +507,25 @@ body:has(#indexPage:not(.hide) #homeTab.is-active) .MuiToolbar-root.palatina-hea
     margin-inline: -12px 0;
 }
 
+.MuiToolbar-root.palatina-header-nav > .MuiBox-root .MuiIconButton-root > .MuiAvatar-root {
+    border-radius: 0;
+    background: none;
+    color: inherit;
+}
+
+.MuiToolbar-root.palatina-header-nav > .MuiBox-root .MuiIconButton-root > .MuiAvatar-root > * {
+    display: none;
+}
+
+.MuiToolbar-root.palatina-header-nav > .MuiBox-root .MuiIconButton-root > .MuiAvatar-root::before {
+    width: 100%;
+    height: 100%;
+    background-color: currentcolor;
+    content: "";
+    -webkit-mask: var(--palatina-svg-navigation-24-filled) center / 99.4% no-repeat;
+    mask: var(--palatina-svg-navigation-24-filled) center / 99.4% no-repeat;
+}
+
 .MuiToolbar-root.palatina-header-nav > .MuiBox-root:not(:last-child) > .MuiIconButton-root:last-child {
     margin-inline-end: -12px;
 }

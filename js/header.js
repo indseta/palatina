@@ -22,6 +22,7 @@ export function start() {
         const nav = Boolean(toolbar?.querySelector(":scope > .MuiStack-root"));
         toolbar?.classList.toggle("mui-fixed", split);
         toolbar?.classList.toggle("palatina-header-nav", nav);
+        root.classList.toggle("palatina-header-pill", nav);
         root.classList.toggle("palatina-header-split", split);
         return;
     };

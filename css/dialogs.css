@@ -127,3 +127,34 @@
 .palatina-menu-item:active {
     background-color: var(--jf-palette-action-hover);
 }
+
+.palatina-header-pill #app-user-menu .MuiPaper-root.MuiPopover-paper {
+    --palatina-menu-padding: 12px 16px;
+
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    width: var(--palatina-side-width);
+    height: var(--palatina-menu-height);
+    transform: none !important;
+}
+
+.palatina-header-pill #app-user-menu:not(.MuiModal-hidden) .MuiPaper-root.MuiPopover-paper {
+    animation: palatina-side-in 0.3s cubic-bezier(0.2, 0, 0, 1);
+}
+
+.palatina-header-pill #app-user-menu .MuiMenu-list {
+    display: flex;
+    flex: 1 0 auto;
+    flex-direction: column;
+}
+
+.palatina-header-pill #app-user-menu .MuiMenu-list > hr.MuiDivider-root:last-of-type {
+    margin-top: auto;
+}
+
+@keyframes palatina-side-in {
+    from {
+        translate: calc(-100% - var(--palatina-menu-left)) 0;
+    }
+}
