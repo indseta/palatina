@@ -80,6 +80,8 @@
 }
 
 .cardImageContainer > div:has(> img) {
+    position: absolute;
+    inset: 0;
     border-radius: var(--palatina-radius);
 }
 
