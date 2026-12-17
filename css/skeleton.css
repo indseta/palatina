@@ -83,11 +83,11 @@
 .palatina-skeleton-veil.palatina-handing,
 :is(.cardImageContainer, .listItemImage, .itemBackdrop).palatina-handing::before,
 .cardImageContainer > div.palatina-handing::before {
-    mask: linear-gradient(105deg, transparent calc(50% - 48.3vw - var(--palatina-skeleton-soft, 7rem) / 2), #000 calc(50% - 48.3vw + var(--palatina-skeleton-soft, 7rem) / 2)) -99999px 0 / 300vw 100% no-repeat;
+    mask: linear-gradient(105deg, transparent calc(50% - 48.3vw - var(--palatina-skeleton-soft, 7rem)), #000 calc(50% - 48.3vw)) -99999px 0 / 300vw 100% no-repeat;
 }
 
 .palatina-incoming {
-    mask: linear-gradient(105deg, #000 calc(50% - 48.3vw - var(--palatina-skeleton-soft, 7rem) / 2), transparent calc(50% - 48.3vw + var(--palatina-skeleton-soft, 7rem) / 2)) -99999px 0 / 300vw 100% no-repeat;
+    mask: linear-gradient(105deg, #000 calc(50% - 48.3vw - var(--palatina-skeleton-soft, 7rem)), transparent calc(50% - 48.3vw)) -99999px 0 / 300vw 100% no-repeat;
 }
 
 .card:is(.overflowBackdropCard, .backdropCard) > .cardBox:has(> .cardScalable > .cardImageContainer.lazy:is([data-src], .lazy-hidden, :not(.palatina-shown, .palatina-handing))) > .cardText {

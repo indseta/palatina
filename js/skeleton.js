@@ -143,7 +143,7 @@ export function reveal(cover, part, contents, done) {
     const travel = period * (1 - rest);
     const now = document.timeline.currentTime;
     const into = ((now - own[0].startTime) % gap + gap) % gap;
-    const arrive = (-shape.height / 2 * slope - shape.soft / 2 - shape.from - shape.band / 2) / (shape.to - shape.from) * (1 - rest);
+    const arrive = (-shape.height / 2 * slope - shape.from - shape.band / 2) / (shape.to - shape.from) * (1 - rest);
     const start = into / period > arrive - 0.02 ? now - into + gap : now - into;
     const go = () => {
         if (tickets.get(cover) !== ticket || !cover.isConnected) {
