@@ -139,7 +139,7 @@
     width: calc(var(--palatina-side-gutter) + var(--palatina-side-width));
     height: 100%;
     max-height: none !important;
-    padding-top: var(--palatina-header-height, 48px);
+    padding-top: calc(var(--palatina-header-height, 48px) + 2 * var(--palatina-side-row));
     border: 0;
     border-inline-end: 1px solid var(--palatina-color-divider);
     border-radius: 0;
@@ -162,8 +162,12 @@
     flex-direction: column;
 }
 
-.palatina-header-pill #app-user-menu .MuiMenu-list > hr.MuiDivider-root:last-of-type {
+.palatina-header-pill #app-user-menu .MuiMenu-list > :first-child {
     margin-top: auto;
+}
+
+:is(.palatina-header-pill #app-user-menu .MuiListItemIcon-root, .MuiToolbar-root.palatina-header-nav > .MuiBox-root > :is([aria-controls="app-sync-play-menu"], [aria-controls="app-remote-play-menu"])) .MuiSvgIcon-root {
+    mask-position: calc(var(--palatina-glyph-left, 0) / -24 * var(--palatina-icon-scale, 1) * 1em) center;
 }
 
 @keyframes palatina-side-in {

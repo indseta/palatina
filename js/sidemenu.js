@@ -1,4 +1,5 @@
 const selector = "#app-user-menu";
+const moved = "[aria-controls='app-sync-play-menu'], [aria-controls='app-remote-play-menu']";
 const state = { root: null };
 
 function close() {
@@ -13,19 +14,24 @@ function sync() {
         if (root) {
             watch.observe(root, {
                 attributes: true,
-                attributeFilter: ["class"]
+                attributeFilter: ["class", "style"],
+                subtree: true
             });
         }
         state.root = root;
     }
-    document.documentElement.classList.toggle("palatina-side-open", Boolean(root && !root.classList.contains("MuiModal-hidden")));
+    const mounted = Boolean(root && !root.classList.contains("MuiModal-hidden"));
+    const paper = root?.querySelector(".MuiPopover-paper");
+    const html = document.documentElement;
+    html.classList.toggle("palatina-side-mounted", mounted);
+    html.classList.toggle("palatina-side-open", mounted && !/opacity: 0(;|$)/.test(paper?.getAttribute("style") ?? ""));
     return;
 }
 
 const watch = new MutationObserver(sync);
 
 function click(event) {
-    if (!document.documentElement.classList.contains("palatina-side-open") || !event.target.closest?.(".MuiAppBar-root")) {
+    if (!document.documentElement.classList.contains("palatina-side-mounted") || !event.target.closest?.(".MuiAppBar-root") || event.target.closest(moved)) {
         return;
     }
     if (event.target.closest("[aria-controls='app-user-menu']")) {

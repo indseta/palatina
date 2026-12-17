@@ -18,6 +18,7 @@ const trail = [];
 let classes = [];
 let current = null;
 let layer = null;
+let under = null;
 let stopPlayer = () => null;
 let stopScrollers = () => null;
 let autoplay = false;
@@ -76,10 +77,22 @@ function closeLayer() {
     if (layer) {
         layer.nodes.forEach((node) => node.remove());
         layer.undo.forEach(([element, name, value]) => (value === null ? element.removeAttribute(name) : element.setAttribute(name, value)));
-        document.body.setAttribute("style", current.bodyStyle);
-        layer = null;
+        layer = under;
+        under = null;
+        document.body.setAttribute("style", layer ? layer.overlay.bodyStyle : current.bodyStyle);
     }
     return;
+}
+
+function closeLayers() {
+    while (layer) {
+        closeLayer();
+    }
+    return;
+}
+
+function stacks(element) {
+    return Boolean(layer && !under && document.documentElement.classList.contains("palatina-side-open") && element.closest(".MuiAppBar-root [aria-controls='app-sync-play-menu'], .MuiAppBar-root [aria-controls='app-remote-play-menu']"));
 }
 
 function snap(offset, size) {
@@ -146,7 +159,12 @@ function resized() {
 }
 
 function openLayer(overlay, trigger) {
+    const base = under;
     closeLayer();
+    if (base) {
+        under = base;
+        layer = null;
+    }
     const nodes = overlay.nodes.map(parse);
     const papers = overlay.anchor ? nodes.flatMap((node) => [...node.querySelectorAll(".MuiPopover-paper, .MuiMenu-paper")]).map((paper) => anchoring(paper, overlay.anchor)) : [];
     nodes.forEach((node) => {
@@ -209,7 +227,7 @@ function begin(screen) {
 
 function show(name) {
     clearTimeout(loading);
-    closeLayer();
+    closeLayers();
     stopPlayer();
     stopPlayer = () => null;
     const screen = data.screens[name] ?? data.screens[data.start];
@@ -272,7 +290,7 @@ function load() {
     player.className = "videoPlayerContainer videoPlayerContainer-onTop";
     player.style.animation = "htmlvideoplayer-zoomin 240ms ease-in normal";
     player.innerHTML = "<video class=\"htmlvideoplayer\" preload=\"metadata\" playsinline=\"\" poster=\"" + poster + "\"></video>";
-    closeLayer();
+    closeLayers();
     document.body.classList.add("hide-scroll");
     document.body.insertBefore(player, document.body.firstChild);
     document.body.appendChild(spinner());
@@ -407,6 +425,15 @@ function click(event) {
         if (href && href !== "#") {
             navigate(href);
         }
+        return;
+    }
+    const stacked = stacks(element) ? overlayFor(element) : null;
+    if (stacked) {
+        event.preventDefault();
+        event.stopPropagation();
+        under = layer;
+        layer = null;
+        openLayer(stacked.overlay, stacked.trigger);
         return;
     }
     if (layer) {

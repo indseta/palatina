@@ -49,16 +49,20 @@
     z-index: 1;
 }
 
-.palatina-side-open .MuiAppBar-root.MuiAppBar-positionFixed {
+.palatina-side-mounted .MuiAppBar-root.MuiAppBar-positionFixed {
     z-index: 1301;
 }
 
-.palatina-side-open.palatina-header-split .MuiAppBar-root.MuiAppBar-positionFixed {
+.palatina-side-mounted.palatina-header-split .MuiAppBar-root.MuiAppBar-positionFixed {
     z-index: auto;
 }
 
-.palatina-side-open.palatina-header-split .MuiAppBar-root.MuiAppBar-positionFixed > .MuiToolbar-root:first-child {
+.palatina-side-mounted.palatina-header-split .MuiAppBar-root.MuiAppBar-positionFixed > .MuiToolbar-root:first-child {
     z-index: 1301;
+}
+
+.palatina-side-mounted .MuiPopover-root:not(#app-user-menu) {
+    z-index: 1302;
 }
 
 .MuiToolbar-root.palatina-header-nav {

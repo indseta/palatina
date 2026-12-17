@@ -508,6 +508,8 @@ body:has(#indexPage:not(.hide) #homeTab.is-active) .MuiToolbar-root.palatina-hea
 }
 
 .MuiToolbar-root.palatina-header-nav > .MuiBox-root .MuiIconButton-root > .MuiAvatar-root {
+    --palatina-bar: calc(var(--palatina-header-icon) * 0.994 / 24);
+
     border-radius: 0;
     background: none;
     color: inherit;
@@ -517,13 +519,80 @@ body:has(#indexPage:not(.hide) #homeTab.is-active) .MuiToolbar-root.palatina-hea
     display: none;
 }
 
-.MuiToolbar-root.palatina-header-nav > .MuiBox-root .MuiIconButton-root > .MuiAvatar-root::before {
-    width: 100%;
-    height: 100%;
+.MuiToolbar-root.palatina-header-nav > .MuiBox-root .MuiIconButton-root > .MuiAvatar-root::before,
+.MuiToolbar-root.palatina-header-nav > .MuiBox-root .MuiIconButton-root > .MuiAvatar-root::after {
+    position: absolute;
+    top: calc(50% - var(--palatina-bar));
+    left: 0;
+    width: calc(20 * var(--palatina-bar));
+    height: calc(2 * var(--palatina-bar));
+    border-radius: var(--palatina-bar);
     background-color: currentcolor;
     content: "";
-    -webkit-mask: var(--palatina-svg-navigation-24-filled) center / 99.4% no-repeat;
-    mask: var(--palatina-svg-navigation-24-filled) center / 99.4% no-repeat;
+    transition: rotate 0.15s, translate 0.15s 0.15s, box-shadow 0.15s 0.15s;
+}
+
+.MuiToolbar-root.palatina-header-nav > .MuiBox-root .MuiIconButton-root > .MuiAvatar-root::before {
+    box-shadow: 0 calc(6 * var(--palatina-bar)) currentcolor;
+    translate: 0 calc(-6 * var(--palatina-bar));
+}
+
+.MuiToolbar-root.palatina-header-nav > .MuiBox-root .MuiIconButton-root > .MuiAvatar-root::after {
+    translate: 0 calc(6 * var(--palatina-bar));
+}
+
+.palatina-side-open .MuiToolbar-root.palatina-header-nav > .MuiBox-root .MuiIconButton-root > .MuiAvatar-root::before,
+.palatina-side-open .MuiToolbar-root.palatina-header-nav > .MuiBox-root .MuiIconButton-root > .MuiAvatar-root::after {
+    translate: 0 0;
+    transition: translate 0.15s, box-shadow 0.15s, rotate 0.15s 0.15s;
+}
+
+.palatina-side-open .MuiToolbar-root.palatina-header-nav > .MuiBox-root .MuiIconButton-root > .MuiAvatar-root::before {
+    box-shadow: 0 0 transparent;
+    rotate: 45deg;
+}
+
+.palatina-side-open .MuiToolbar-root.palatina-header-nav > .MuiBox-root .MuiIconButton-root > .MuiAvatar-root::after {
+    rotate: -45deg;
+}
+
+.MuiToolbar-root.palatina-header-nav > .MuiBox-root > :is([aria-controls="app-sync-play-menu"], [aria-controls="app-remote-play-menu"]) {
+    position: fixed;
+    top: calc(var(--palatina-header-height, 48px) + 8px);
+    left: 0;
+    justify-content: flex-start;
+    gap: var(--palatina-menu-icon-gap);
+    box-sizing: border-box;
+    width: calc(var(--palatina-side-gutter) + var(--palatina-side-width));
+    height: var(--palatina-side-row);
+    margin: 0;
+    padding: 0 16px 0 var(--palatina-side-gutter);
+    border-radius: 0;
+    font: inherit;
+    font-size: 0.875rem;
+    line-height: 1.5;
+    visibility: hidden;
+    pointer-events: auto;
+    translate: -100% 0;
+    transition: translate 0.3s cubic-bezier(0.4, 0, 1, 1), visibility 0s 0.3s;
+}
+
+.MuiToolbar-root.palatina-header-nav > .MuiBox-root > [aria-controls="app-sync-play-menu"] + [aria-controls="app-remote-play-menu"] {
+    top: calc(var(--palatina-header-height, 48px) + 8px + var(--palatina-side-row));
+}
+
+.MuiToolbar-root.palatina-header-nav > .MuiBox-root > :is([aria-controls="app-sync-play-menu"], [aria-controls="app-remote-play-menu"])::after {
+    content: attr(aria-label);
+}
+
+.MuiToolbar-root.palatina-header-nav > .MuiBox-root > :is([aria-controls="app-sync-play-menu"], [aria-controls="app-remote-play-menu"]) .MuiSvgIcon-root {
+    font-size: var(--palatina-icon-size) !important;
+}
+
+.palatina-side-open .MuiToolbar-root.palatina-header-nav > .MuiBox-root > :is([aria-controls="app-sync-play-menu"], [aria-controls="app-remote-play-menu"]) {
+    visibility: visible;
+    translate: 0 0;
+    transition: translate 0.3s cubic-bezier(0.2, 0, 0, 1);
 }
 
 .MuiToolbar-root.palatina-header-nav > .MuiBox-root:not(:last-child) > .MuiIconButton-root:last-child {
