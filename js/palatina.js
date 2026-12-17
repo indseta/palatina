@@ -1,4 +1,4 @@
-import { start } from "./router.js";
+import { replay, start } from "./router.js";
 import { start as startAutoscroll } from "./autoscroll.js";
 import { start as startBackdrop } from "./backdrop.js";
 import { start as startChildren } from "./children.js";
@@ -49,3 +49,4 @@ startTooltips();
 startTouch();
 startUpNext();
 startWheel();
+replay();

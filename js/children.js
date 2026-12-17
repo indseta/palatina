@@ -1,6 +1,7 @@
 import { cards } from "./cards.js";
 import { lookup } from "./lookup.js";
 import { episodes, seasons } from "./queries.js";
+import { onShow } from "./router.js";
 import { fill } from "./shelf.js";
 
 const kinds = {
@@ -62,12 +63,11 @@ function mount(page, item) {
     return;
 }
 
-function show(event) {
-    const page = event.target;
+function show(page, params) {
     if (!page.classList.contains("itemDetailPage")) {
         return;
     }
-    const id = event.detail?.params?.id;
+    const id = params.id;
     const client = window.ApiClient;
     shown.set(page, id);
     if (!id || !client) {
@@ -83,6 +83,6 @@ function show(event) {
 }
 
 export function start() {
-    document.addEventListener("viewshow", show);
+    onShow(show);
     return;
 }

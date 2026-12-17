@@ -1,4 +1,5 @@
 import { lookup } from "./lookup.js";
+import { onShow } from "./router.js";
 
 const shown = new WeakMap();
 
@@ -22,12 +23,11 @@ function apply(page, item) {
     return;
 }
 
-function show(event) {
-    const page = event.target;
+function show(page, params) {
     if (!page.classList.contains("itemDetailPage")) {
         return;
     }
-    const id = event.detail?.params?.id;
+    const id = params.id;
     const client = window.ApiClient;
     shown.set(page, id);
     page.classList.remove("palatina-bare");
@@ -44,6 +44,6 @@ function show(event) {
 }
 
 export function start() {
-    document.addEventListener("viewshow", show);
+    onShow(show);
     return;
 }

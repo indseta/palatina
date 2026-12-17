@@ -215,7 +215,6 @@ function build(tab, client) {
     } else {
         tab.append(host);
     }
-    tab.classList.add("palatina-sections-home");
     mounted.set(tab, entries);
     let pending = null;
     const settle = [];

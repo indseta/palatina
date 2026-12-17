@@ -1,3 +1,5 @@
+import { onShow } from "./router.js";
+
 function reorder(page) {
     const content = page.querySelector(".detailSectionContent");
     const tracks = page.querySelector(".trackSelections");
@@ -16,12 +18,12 @@ function rename(page) {
 }
 
 export function start() {
-    document.addEventListener("viewshow", (event) => {
-        const details = event.target.classList.contains("itemDetailPage");
+    onShow((page) => {
+        const details = page.classList.contains("itemDetailPage");
         document.documentElement.classList.toggle("palatina-details", details);
         if (details) {
-            reorder(event.target);
-            rename(event.target);
+            reorder(page);
+            rename(page);
         }
         return;
     });

@@ -1,4 +1,5 @@
 import { place } from "./place.js";
+import { onShow } from "./router.js";
 
 const selector = "select.emby-select:not([multiple])";
 const state = {
@@ -99,7 +100,7 @@ export function start() {
     document.addEventListener("mousedown", press, true);
     document.addEventListener("scroll", scroll, true);
     document.addEventListener("keydown", key, true);
-    document.addEventListener("viewshow", close);
+    onShow(close);
     window.addEventListener("resize", close);
     return;
 }

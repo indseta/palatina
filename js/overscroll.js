@@ -1,3 +1,5 @@
+import { onShow } from "./router.js";
+
 const wide = window.matchMedia("(width > 50em)");
 const samples = 256;
 const rows = 4;
@@ -100,7 +102,7 @@ export function track(hero) {
 }
 
 export function start() {
-    document.addEventListener("viewshow", top);
+    onShow(top);
     ["scroll", "wheel", "touchstart"].forEach((type) => window.addEventListener(type, top, {
         passive: true
     }));
