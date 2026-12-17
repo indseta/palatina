@@ -1,5 +1,5 @@
 const slope = 0.268;
-const rest = 0.25;
+const rest = 0.4375;
 const bands = 2;
 const reach = 0.44;
 const images = ":is(.cardImageContainer, .listItemImage).lazy";
@@ -40,8 +40,8 @@ function paint(element, frame) {
     const shape = measure(element, frame);
     element.style.setProperty("--palatina-skeleton-from", shape.from.toFixed(1) + "px");
     element.style.setProperty("--palatina-skeleton-to", shape.to.toFixed(1) + "px");
-    element.style.setProperty("--palatina-skeleton-early", (shape.from + (shape.to - shape.from) / 3).toFixed(1) + "px");
-    element.style.setProperty("--palatina-skeleton-later", (shape.from + (shape.to - shape.from) * 2 / 3).toFixed(1) + "px");
+    element.style.setProperty("--palatina-skeleton-early", (shape.from + (shape.to - shape.from) * (1 - rest - 1 / bands) / (1 - rest)).toFixed(1) + "px");
+    element.style.setProperty("--palatina-skeleton-later", (shape.from + (shape.to - shape.from) / bands / (1 - rest)).toFixed(1) + "px");
     element.style.setProperty("--palatina-skeleton-width", shape.band.toFixed(1) + "px");
     element.style.setProperty("--palatina-skeleton-soft", shape.soft.toFixed(1) + "px");
     return shape;
@@ -115,7 +115,7 @@ export function sweep(element, done) {
         done();
         return;
     }
-    const cycle = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--palatina-skeleton-cycle")) * 1000 || 1200;
+    const cycle = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--palatina-skeleton-cycle")) * 1000 || 1600;
     element.classList.add("palatina-incoming");
     const move = slide(element, null, paint(element, element), cycle * (1 - rest));
     move.finished.then(() => {
@@ -140,7 +140,7 @@ export function reveal(cover, part, contents, done) {
     }
     const frame = frameOf(cover);
     const shape = paint(cover, frame);
-    const period = Number(own[0].effect.getTiming().duration) || 1200;
+    const period = Number(own[0].effect.getTiming().duration) || 1600;
     const gap = period / bands;
     const travel = period * (1 - rest);
     const now = document.timeline.currentTime;
