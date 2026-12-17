@@ -29,7 +29,7 @@
     inset: 0;
     z-index: 2;
     content: "";
-    background-color: var(--palatina-color-placeholder);
+    background-color: var(--palatina-color-skeleton);
     border-radius: inherit;
     pointer-events: none;
 }
@@ -38,7 +38,7 @@
 :is(.cardImageContainer, .listItemImage).lazy.lazy-hidden::before,
 :is(.cardImageContainer, .listItemImage).lazy:is(.lazy-image-fadein, .lazy-image-fadein-fast):not(.palatina-shown)::before,
 .cardImageContainer > div:has(> img):not(.palatina-shown)::before {
-    background: linear-gradient(105deg, transparent 35%, var(--palatina-skeleton-band) 50%, transparent 65%) no-repeat var(--palatina-color-placeholder);
+    background: linear-gradient(105deg, transparent 35%, var(--palatina-skeleton-band) 50%, transparent 65%) no-repeat var(--palatina-color-skeleton);
     background-size: var(--palatina-skeleton-width, 0) calc(var(--palatina-skeleton-width, 0) * 2);
     animation: palatina-shine var(--palatina-skeleton-cycle) linear infinite;
 }

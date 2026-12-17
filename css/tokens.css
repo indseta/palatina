@@ -8,6 +8,7 @@
     --palatina-color-translucent: rgb(var(--palatina-color-highlight-channel) / 70.2%);
     --palatina-color-track: #333;
     --palatina-color-placeholder: #242424;
+    --palatina-color-skeleton: #1a1a1a;
     --palatina-skeleton-band: rgb(var(--palatina-color-highlight-channel) / 5%);
     --palatina-skeleton-reveal: rgb(var(--palatina-color-highlight-channel) / 14%);
     --palatina-skeleton-cycle: 1.2s;
