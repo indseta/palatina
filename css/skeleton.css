@@ -98,6 +98,19 @@
     --palatina-skeleton-band: transparent;
 }
 
+[data-palatina-reveal="focus"] :is(.cardImageContainer, .listItemImage, .cardImageContainer > div).palatina-handing::after {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    content: "";
+    background: none;
+    border-radius: inherit;
+    opacity: 1;
+    transition: none;
+    backdrop-filter: blur(14px);
+    pointer-events: none;
+}
+
 [data-palatina-reveal] :is(.palatina-skeleton.palatina-handing, .palatina-skeleton-veil.palatina-handing, .palatina-incoming),
 [data-palatina-reveal] :is(.cardImageContainer, .listItemImage, .itemBackdrop).palatina-handing::before,
 [data-palatina-reveal] .cardImageContainer > div.palatina-handing::before {
