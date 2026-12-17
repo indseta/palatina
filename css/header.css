@@ -7,22 +7,6 @@
     box-shadow: none;
 }
 
-.MuiAppBar-root.MuiAppBar-positionFixed > .MuiToolbar-root:first-child::before {
-    position: absolute;
-    inset: 0 0 auto;
-    z-index: -1;
-    height: calc(100% + var(--palatina-header-fade));
-    background: linear-gradient(var(--palatina-color-background) 40%, transparent);
-    opacity: 0.6;
-    pointer-events: none;
-    content: "";
-    transition: opacity 0.2s;
-}
-
-.MuiAppBar-root.MuiAppBar-colorDefault > .MuiToolbar-root:first-child::before {
-    opacity: 1;
-}
-
 .palatina-header-split .MuiAppBar-root.MuiAppBar-positionFixed {
     position: absolute;
 }
