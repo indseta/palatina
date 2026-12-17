@@ -2,6 +2,9 @@ const slope = 0.268;
 const rest = 0.5;
 const bands = 2;
 const reach = 0.44;
+const fading = 400;
+const focusing = 600;
+const easing = "cubic-bezier(0.33, 0, 0.2, 1)";
 const images = ":is(.cardImageContainer, .listItemImage).lazy";
 const pictures = ".cardImageContainer > div:has(> img)";
 const waiting = new Set();
@@ -100,6 +103,64 @@ function slide(element, pseudo, shape, duration) {
     return element.animate([{ maskPosition: (shape.from + shape.band / 2 - innerWidth).toFixed(1) + "px 0" }, { maskPosition: (shape.to + shape.band / 2 - innerWidth).toFixed(1) + "px 0" }], options);
 }
 
+function mode() {
+    return document.documentElement.dataset.palatinaReveal ?? "";
+}
+
+function appear(element) {
+    return element.animate([{ opacity: 0 }, { opacity: 1 }], {
+        duration: fading,
+        easing: easing,
+        fill: "both"
+    });
+}
+
+function vanish(cover, part, own) {
+    const options = {
+        duration: mode() === "focus" ? focusing : fading,
+        easing: easing,
+        fill: "both"
+    };
+    if (part) {
+        options.pseudoElement = part;
+    }
+    if (mode() !== "focus" || own.effect.target !== cover) {
+        return cover.animate([{ opacity: 1 }, { opacity: 0 }], options);
+    }
+    const fill = getComputedStyle(cover, part).backgroundColor;
+    const keys = [
+        {
+            backgroundColor: fill,
+            backdropFilter: "blur(16px)"
+        },
+        {
+            offset: 0.45,
+            backgroundColor: "transparent",
+            backdropFilter: "blur(9px)"
+        },
+        {
+            backgroundColor: "transparent",
+            backdropFilter: "blur(0px)"
+        }
+    ];
+    return cover.animate(keys, options);
+}
+
+function fade(cover, part, contents, own, ticket, done) {
+    cover.classList.add("palatina-handing");
+    const moves = [vanish(cover, part, own), ...contents.map(appear)];
+    moves[0].finished.then(() => {
+        if (tickets.get(cover) === ticket) {
+            contents.forEach((element) => element.classList.remove("palatina-incoming"));
+            cover.classList.remove("palatina-handing");
+            done();
+        }
+        moves.forEach((move) => move.cancel());
+        return;
+    }).catch(() => null);
+    return;
+}
+
 export function cancel(element) {
     bump(element);
     moving(element).forEach((animation) => animation.cancel());
@@ -115,7 +176,7 @@ export function sweep(element, done) {
     }
     const cycle = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--palatina-skeleton-cycle")) * 1000 || 1600;
     element.classList.add("palatina-incoming");
-    const move = slide(element, null, paint(element, element), cycle * (1 - rest));
+    const move = mode() ? appear(element) : slide(element, null, paint(element, element), cycle * (1 - rest));
     move.finished.then(() => {
         if (tickets.get(element) === ticket) {
             element.classList.remove("palatina-incoming");
@@ -134,6 +195,10 @@ export function reveal(cover, part, contents, done) {
     if (!own.length) {
         contents.forEach((element) => element.classList.remove("palatina-incoming"));
         done();
+        return;
+    }
+    if (mode()) {
+        fade(cover, part, contents, own[0], ticket, done);
         return;
     }
     const frame = frameOf(cover);
