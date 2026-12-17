@@ -130,8 +130,17 @@ function hold(element) {
     return;
 }
 
+function banner(element) {
+    const url = element.style.backgroundImage.slice(4, -1).replace(/["']/g, "");
+    element.style.backgroundImage = "";
+    element.classList.remove("lazy-image-fadein", "lazy-image-fadein-fast", "palatina-shown");
+    fill(element, url);
+    return;
+}
+
 export function loadImages(root) {
-    root.querySelectorAll(":is(.cardImageContainer, .listItemImage).lazy[style*='url(']").forEach(hold);
+    root.querySelectorAll(":is(.cardImageContainer, .listItemImage, .detailLogo).lazy[style*='url(']").forEach(hold);
+    root.querySelectorAll(".itemBackdrop[style*='url(']").forEach(banner);
     root.querySelectorAll(".palatina-shown").forEach((element) => element.classList.remove("palatina-shown"));
     lazyChildren(root);
     pictures(root);
