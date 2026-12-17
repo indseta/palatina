@@ -91,6 +91,11 @@
     top: calc(-1 * var(--palatina-header-height, 48px));
 }
 
+.cardImageContainer > div.palatina-cached > img {
+    opacity: 1 !important;
+    transition: none !important;
+}
+
 .detailLogo:not(.palatina-shown, .palatina-incoming) {
     visibility: hidden;
 }

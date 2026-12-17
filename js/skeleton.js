@@ -112,7 +112,7 @@ export function sweep(element, done) {
         done();
         return;
     }
-    const cycle = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--palatina-skeleton-cycle")) * 1000 || 1200;
+    const cycle = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--palatina-skeleton-cycle")) * 1000 || 800;
     element.classList.add("palatina-incoming");
     const move = slide(element, null, paint(element, element), cycle * (1 - rest));
     move.finished.then(() => {
@@ -137,7 +137,7 @@ export function reveal(cover, part, contents, done) {
     }
     const frame = frameOf(cover);
     const shape = paint(cover, frame);
-    const period = Number(own[0].effect.getTiming().duration) || 1200;
+    const period = Number(own[0].effect.getTiming().duration) || 800;
     const travel = period * (1 - rest);
     const now = document.timeline.currentTime;
     const into = ((now - own[0].startTime) % period + period) % period;
