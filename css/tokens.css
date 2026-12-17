@@ -11,7 +11,7 @@
     --palatina-color-skeleton: #1a1a1a;
     --palatina-skeleton-band: rgb(var(--palatina-color-highlight-channel) / 3.5%);
     --palatina-skeleton-reveal: rgb(var(--palatina-color-highlight-channel) / 9%);
-    --palatina-skeleton-cycle: 0.8s;
+    --palatina-skeleton-cycle: 1.2s;
     --palatina-color-favorite: #ff453a;
     --palatina-color-played: #30d158;
     --palatina-color-divider: rgb(var(--palatina-color-highlight-channel) / 12%);

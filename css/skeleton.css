@@ -48,19 +48,34 @@
 :is(.cardImageContainer, .listItemImage).lazy:is(.lazy-image-fadein, .lazy-image-fadein-fast):not(.palatina-shown)::before,
 .cardImageContainer > div:has(> img):not(.palatina-shown)::before,
 .itemDetailPage:not(.palatina-bare) .itemBackdrop:not(.palatina-shown)::before {
-    background: linear-gradient(105deg, transparent 35%, var(--palatina-skeleton-band) 50%, transparent 65%) no-repeat var(--palatina-color-skeleton);
+    background: linear-gradient(105deg, transparent 35%, var(--palatina-skeleton-band) 50%, transparent 65%) no-repeat, linear-gradient(105deg, transparent 35%, var(--palatina-skeleton-band) 50%, transparent 65%) no-repeat var(--palatina-color-skeleton);
     background-size: var(--palatina-skeleton-width, 0) calc(var(--palatina-skeleton-width, 0) * 2);
     animation: palatina-shine var(--palatina-skeleton-cycle) linear infinite;
 }
 
 @keyframes palatina-shine {
     0% {
-        background-position: var(--palatina-skeleton-from, -99999px) 50%;
+        background-position: var(--palatina-skeleton-from, -99999px) 50%, var(--palatina-skeleton-later, -99999px) 50%;
     }
 
-    75%,
+    25% {
+        background-position: var(--palatina-skeleton-early, -99999px) 50%, var(--palatina-skeleton-to, -99999px) 50%;
+    }
+
+    50% {
+        background-position: var(--palatina-skeleton-later, -99999px) 50%, var(--palatina-skeleton-to, -99999px) 50%;
+    }
+
+    50.01% {
+        background-position: var(--palatina-skeleton-later, -99999px) 50%, var(--palatina-skeleton-from, -99999px) 50%;
+    }
+
+    75% {
+        background-position: var(--palatina-skeleton-to, -99999px) 50%, var(--palatina-skeleton-early, -99999px) 50%;
+    }
+
     100% {
-        background-position: var(--palatina-skeleton-to, -99999px) 50%;
+        background-position: var(--palatina-skeleton-to, -99999px) 50%, var(--palatina-skeleton-later, -99999px) 50%;
     }
 }
 
