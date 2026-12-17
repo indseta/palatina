@@ -1,7 +1,7 @@
 const slope = 0.268;
 const rest = 0.5;
 const bands = 2;
-const reach = 0.44;
+const reach = 0.12;
 const images = ":is(.cardImageContainer, .listItemImage).lazy";
 const pictures = ".cardImageContainer > div:has(> img)";
 const waiting = new Set();
