@@ -474,6 +474,43 @@ button:is(.raised, .button-submit, .button-delete, .button-cancel),
     display: none;
 }
 
+.MuiToolbar-root.palatina-header-nav > .MuiStack-root > .MuiButton-root {
+    flex-shrink: 0;
+    min-width: 0;
+    height: calc(var(--palatina-control-height) - 2 * var(--palatina-pill-padding) - 2px);
+    margin: 0;
+    padding: 0 1rem;
+    border-radius: var(--palatina-pill-radius);
+    font-size: 0.875rem;
+    font-weight: 400;
+    line-height: normal;
+    white-space: nowrap;
+    clip-path: none;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.MuiToolbar-root.palatina-header-nav > .MuiStack-root > .MuiButton-root > .MuiButton-startIcon {
+    display: none;
+}
+
+.MuiToolbar-root.palatina-header-nav > .MuiStack-root > .MuiButton-root > .MuiButton-endIcon {
+    margin-inline: 0.25rem -0.25rem;
+}
+
+.MuiToolbar-root.palatina-header-nav > .MuiStack-root > .MuiButton-textPrimary,
+body:has(#indexPage:not(.hide) #homeTab.is-active) .MuiToolbar-root.palatina-header-nav > .MuiStack-root > a.MuiButton-root[href="#/"] {
+    background-color: var(--palatina-color-highlight);
+    color: var(--palatina-color-contrast);
+}
+
+.MuiToolbar-root.palatina-header-nav .MuiIconButton-root:has(> .MuiAvatar-root) {
+    margin-inline: -12px 0;
+}
+
+.MuiToolbar-root.palatina-header-nav > .MuiBox-root:not(:last-child) > .MuiIconButton-root:last-child {
+    margin-inline-end: -12px;
+}
+
 .MuiPaper-root.MuiPopover-paper .MuiAccordionSummary-root {
     min-height: 0;
     padding: var(--palatina-menu-padding);
