@@ -7,7 +7,6 @@ import { reveal as unveil } from "./skeleton.js";
 
 const pool = 20;
 const count = 6;
-const limit = 1500;
 const backdrops = new Map();
 const state = {
     hero: null,
@@ -18,10 +17,6 @@ const state = {
     depth: 1,
     layer: null
 };
-
-function wait(time) {
-    return new Promise((resolve) => setTimeout(resolve, time));
-}
 
 function decode(url) {
     if (!backdrops.has(url)) {
@@ -221,7 +216,7 @@ function show(index) {
     const next = body(entry);
     state.turn += 1;
     const turn = state.turn;
-    Promise.race([Promise.all([decode(entry.art.backdrop), next.ready]), wait(limit)]).then(() => {
+    Promise.all([decode(entry.art.backdrop), next.ready]).then(() => {
         if (turn === state.turn && hero.isConnected) {
             swap(hero, index, next.node);
         }

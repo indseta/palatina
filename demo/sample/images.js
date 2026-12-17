@@ -90,11 +90,19 @@ function watch(image, observer) {
     image.dataset.loading = "true";
     observer.unobserve(image);
     const range = seen.has(image.src) ? cached : latency;
-    setTimeout(() => {
+    const loaded = new Promise((resolve) => {
+        if (image.complete) {
+            resolve();
+            return;
+        }
+        image.addEventListener("load", resolve, { once: true });
+        return;
+    });
+    setTimeout(() => loaded.then(() => {
         seen.add(image.src);
         show(image);
         return;
-    }, range.min + Math.random() * range.spread);
+    }), range.min + Math.random() * range.spread);
     return;
 }
 
