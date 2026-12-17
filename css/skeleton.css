@@ -59,27 +59,19 @@
 
 @keyframes palatina-shine {
     0% {
-        background-position: var(--palatina-skeleton-from, -99999px) 50%, var(--palatina-skeleton-later, -99999px) 50%;
-    }
-
-    6.25% {
-        background-position: var(--palatina-skeleton-early, -99999px) 50%, var(--palatina-skeleton-to, -99999px) 50%;
+        background-position: var(--palatina-skeleton-from, -99999px) 50%, var(--palatina-skeleton-to, -99999px) 50%;
     }
 
     50% {
-        background-position: var(--palatina-skeleton-later, -99999px) 50%, var(--palatina-skeleton-to, -99999px) 50%;
+        background-position: var(--palatina-skeleton-to, -99999px) 50%, var(--palatina-skeleton-to, -99999px) 50%;
     }
 
     50.01% {
-        background-position: var(--palatina-skeleton-later, -99999px) 50%, var(--palatina-skeleton-from, -99999px) 50%;
-    }
-
-    56.25% {
-        background-position: var(--palatina-skeleton-to, -99999px) 50%, var(--palatina-skeleton-early, -99999px) 50%;
+        background-position: var(--palatina-skeleton-to, -99999px) 50%, var(--palatina-skeleton-from, -99999px) 50%;
     }
 
     100% {
-        background-position: var(--palatina-skeleton-to, -99999px) 50%, var(--palatina-skeleton-later, -99999px) 50%;
+        background-position: var(--palatina-skeleton-to, -99999px) 50%, var(--palatina-skeleton-to, -99999px) 50%;
     }
 }
 

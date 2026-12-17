@@ -1,5 +1,5 @@
 const slope = 0.268;
-const rest = 0.4375;
+const rest = 0.5;
 const bands = 2;
 const reach = 0.12;
 const images = ":is(.cardImageContainer, .listItemImage).lazy";
@@ -40,8 +40,6 @@ function paint(element, frame) {
     const shape = measure(element, frame);
     element.style.setProperty("--palatina-skeleton-from", shape.from.toFixed(1) + "px");
     element.style.setProperty("--palatina-skeleton-to", shape.to.toFixed(1) + "px");
-    element.style.setProperty("--palatina-skeleton-early", (shape.from + (shape.to - shape.from) * (1 - rest - 1 / bands) / (1 - rest)).toFixed(1) + "px");
-    element.style.setProperty("--palatina-skeleton-later", (shape.from + (shape.to - shape.from) / bands / (1 - rest)).toFixed(1) + "px");
     element.style.setProperty("--palatina-skeleton-width", shape.band.toFixed(1) + "px");
     element.style.setProperty("--palatina-skeleton-soft", shape.soft.toFixed(1) + "px");
     return shape;
