@@ -291,12 +291,12 @@ function click(event) {
 }
 
 function veil() {
-    const cover = element("div", "palatina-skeleton-veil palatina-spotlight-veil");
+    const cover = element("div", "palatina-spotlight-veil");
     const lines = element("div", "palatina-spotlight-lines");
     cover.setAttribute("data-palatina-frame", "");
     cover.setAttribute("data-palatina-clock", "");
     ["is-logo", "is-meta", "", "", "is-short", "is-play"].forEach((kind) => lines.append(element("span", "palatina-skeleton palatina-spotlight-bar " + kind)));
-    cover.append(element("div", "palatina-skeleton palatina-spotlight-surface"), lines);
+    cover.append(element("div", "palatina-skeleton palatina-skeleton-shaded palatina-spotlight-surface"), lines);
     return cover;
 }
 
