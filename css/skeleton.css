@@ -1,12 +1,20 @@
-:is(.cardImageContainer, .listItemImage).lazy:is([data-src], .lazy-hidden) {
+:is(.cardImageContainer, .listItemImage).lazy:is([data-src], .lazy-hidden),
+.itemBackdrop.lazy-hidden,
+.palatina-shown.lazy-hidden {
     opacity: 1;
 }
 
-:is(.cardImageContainer, .listItemImage).lazy.lazy-hidden {
+.itemBackdrop {
+    animation: none;
+}
+
+:is(.cardImageContainer, .listItemImage, .detailLogo).lazy.lazy-hidden,
+.itemBackdrop.lazy-hidden {
     animation: palatina-wait 1ms;
 }
 
-:is(.cardImageContainer, .listItemImage).lazy:is(.lazy-image-fadein, .lazy-image-fadein-fast) {
+:is(.cardImageContainer, .listItemImage, .detailLogo).lazy:is(.lazy-image-fadein, .lazy-image-fadein-fast),
+.itemBackdrop:is(.lazy-image-fadein, .lazy-image-fadein-fast) {
     animation: palatina-ready 1ms;
 }
 
@@ -24,7 +32,8 @@
 
 :is(.cardImageContainer, .listItemImage).lazy:is([data-src], .lazy-hidden)::before,
 :is(.cardImageContainer, .listItemImage).lazy:is(.lazy-image-fadein, .lazy-image-fadein-fast):not(.palatina-shown)::before,
-.cardImageContainer > div:has(> img):not(.palatina-shown)::before {
+.cardImageContainer > div:has(> img):not(.palatina-shown)::before,
+.itemDetailPage:not(.palatina-bare) .itemBackdrop:not(.palatina-shown)::before {
     position: absolute;
     inset: 0;
     z-index: 2;
@@ -37,7 +46,8 @@
 .palatina-skeleton,
 :is(.cardImageContainer, .listItemImage).lazy.lazy-hidden::before,
 :is(.cardImageContainer, .listItemImage).lazy:is(.lazy-image-fadein, .lazy-image-fadein-fast):not(.palatina-shown)::before,
-.cardImageContainer > div:has(> img):not(.palatina-shown)::before {
+.cardImageContainer > div:has(> img):not(.palatina-shown)::before,
+.itemDetailPage:not(.palatina-bare) .itemBackdrop:not(.palatina-shown)::before {
     background: linear-gradient(105deg, transparent 35%, var(--palatina-skeleton-band) 50%, transparent 65%) no-repeat var(--palatina-color-skeleton);
     background-size: var(--palatina-skeleton-width, 0) calc(var(--palatina-skeleton-width, 0) * 2);
     animation: palatina-shine var(--palatina-skeleton-cycle) linear infinite;
@@ -60,7 +70,7 @@
 
 .palatina-skeleton.palatina-handing,
 .palatina-skeleton-veil.palatina-handing,
-:is(.cardImageContainer, .listItemImage).palatina-handing::before,
+:is(.cardImageContainer, .listItemImage, .itemBackdrop).palatina-handing::before,
 .cardImageContainer > div.palatina-handing::before {
     mask: linear-gradient(105deg, transparent calc(50% - 48.3vw - var(--palatina-skeleton-soft, 7rem) / 2), #000 calc(50% - 48.3vw + var(--palatina-skeleton-soft, 7rem) / 2)) -99999px 0 / 300vw 100% no-repeat;
 }
@@ -75,6 +85,14 @@
 
 .cardImageContainer > div:has(> img) {
     border-radius: var(--palatina-radius);
+}
+
+.layout-desktop .itemDetailPage:not(.palatina-bare) .itemBackdrop:not(.palatina-shown)::before {
+    top: calc(-1 * var(--palatina-header-height, 48px));
+}
+
+.detailLogo:not(.palatina-shown, .palatina-incoming) {
+    visibility: hidden;
 }
 
 .blurhash-canvas,
@@ -202,7 +220,8 @@
     .palatina-skeleton,
     :is(.cardImageContainer, .listItemImage).lazy.lazy-hidden::before,
     :is(.cardImageContainer, .listItemImage).lazy:is(.lazy-image-fadein, .lazy-image-fadein-fast):not(.palatina-shown)::before,
-    .cardImageContainer > div:has(> img):not(.palatina-shown)::before {
+    .cardImageContainer > div:has(> img):not(.palatina-shown)::before,
+    .itemDetailPage:not(.palatina-bare) .itemBackdrop:not(.palatina-shown)::before {
         background-image: none;
         animation: none;
     }

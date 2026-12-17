@@ -11,11 +11,20 @@ function facts(item) {
     };
 }
 
-function expected(item) {
-    if (document.documentElement.classList.contains("layout-mobile")) {
-        return item.type !== "Person" && item.type !== "Book" && (item.backdrop || item.primary);
+function setting(name) {
+    try {
+        return localStorage.getItem(window.ApiClient?.getCurrentUserId() + "-" + name);
+    } catch {
+        return null;
     }
-    return window.innerWidth >= 1000 && item.backdrop;
+}
+
+function expected(item) {
+    const banner = setting("detailsBanner") !== "false";
+    if (document.documentElement.classList.contains("layout-mobile")) {
+        return banner && item.type !== "Person" && item.type !== "Book" && (item.backdrop || item.primary);
+    }
+    return (banner || setting("enableBackdrops") === "true") && window.innerWidth >= 1000 && item.backdrop;
 }
 
 function apply(page, item) {

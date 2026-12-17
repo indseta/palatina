@@ -78,9 +78,56 @@ function moving(element) {
     return element.getAnimations({ subtree: true }).filter((animation) => animation.constructor === Animation);
 }
 
+function still() {
+    return matchMedia("(prefers-reduced-motion: reduce)").matches;
+}
+
+function bump(element) {
+    const ticket = (tickets.get(element) ?? 0) + 1;
+    tickets.set(element, ticket);
+    return ticket;
+}
+
+function slide(element, pseudo, shape, duration) {
+    const options = {
+        duration: duration,
+        fill: "both"
+    };
+    if (pseudo) {
+        options.pseudoElement = pseudo;
+    }
+    return element.animate([{ maskPosition: (shape.from + shape.band / 2 - innerWidth).toFixed(1) + "px 0" }, { maskPosition: (shape.to + shape.band / 2 - innerWidth).toFixed(1) + "px 0" }], options);
+}
+
+export function cancel(element) {
+    bump(element);
+    moving(element).forEach((animation) => animation.cancel());
+    element.classList.remove("palatina-shown", "palatina-handing", "palatina-incoming");
+    return;
+}
+
+export function sweep(element, done) {
+    const ticket = bump(element);
+    if (still()) {
+        done();
+        return;
+    }
+    const cycle = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--palatina-skeleton-cycle")) * 1000 || 1200;
+    element.classList.add("palatina-incoming");
+    const move = slide(element, null, paint(element, element), cycle * (1 - rest));
+    move.finished.then(() => {
+        if (tickets.get(element) === ticket) {
+            element.classList.remove("palatina-incoming");
+            done();
+        }
+        move.cancel();
+        return;
+    }).catch(() => null);
+    return;
+}
+
 export function reveal(cover, part, contents, done) {
-    const ticket = (tickets.get(cover) ?? 0) + 1;
-    tickets.set(cover, ticket);
+    const ticket = bump(cover);
     contents.forEach((element) => element.classList.add("palatina-incoming"));
     const own = shines(cover, !part).filter((animation) => animation.startTime !== null);
     if (!own.length) {
@@ -103,14 +150,7 @@ export function reveal(cover, part, contents, done) {
         cover.classList.add("palatina-handing");
         const targets = [[cover, part, shape], ...contents.map((element) => [element, null, paint(element, frame)])];
         const moves = targets.map(([element, pseudo, found]) => {
-            const options = {
-                duration: travel,
-                fill: "both"
-            };
-            if (pseudo) {
-                options.pseudoElement = pseudo;
-            }
-            const move = element.animate([{ maskPosition: (found.from + found.band / 2 - innerWidth).toFixed(1) + "px 0" }, { maskPosition: (found.to + found.band / 2 - innerWidth).toFixed(1) + "px 0" }], options);
+            const move = slide(element, pseudo, found, travel);
             move.startTime = start;
             return move;
         });
@@ -142,15 +182,16 @@ function ready(image) {
     return;
 }
 
+export function kept(image) {
+    return image.classList.contains("palatina-shown") && image.style.backgroundImage.includes("url(");
+}
+
 function reset(image) {
-    tickets.set(image, (tickets.get(image) ?? 0) + 1);
-    moving(image).forEach((animation) => animation.cancel());
-    captions(image).forEach((caption) => {
-        caption.classList.remove("palatina-incoming");
-        moving(caption).forEach((animation) => animation.cancel());
+    if (kept(image)) {
         return;
-    });
-    image.classList.remove("palatina-shown", "palatina-handing");
+    }
+    cancel(image);
+    captions(image).forEach(cancel);
     return;
 }
 
