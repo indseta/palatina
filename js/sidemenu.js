@@ -4,6 +4,18 @@ const kept = `#app-user-menu .MuiMenu-list, .MuiBackdrop-root, .MuiPopover-root:
 const short = { "Cast to Device": "Cast" };
 const state = { root: null };
 
+function order(root) {
+    const rows = [...root.querySelectorAll(".MuiMenu-list > *"), ...document.querySelectorAll(`.palatina-header-nav > .MuiBox-root > :is(${moved})`)].filter((element) => element.getClientRects().length > 0);
+    rows.sort((first, second) => first.getBoundingClientRect().top - second.getBoundingClientRect().top);
+    rows.forEach((element, index) => {
+        if (element.style.getPropertyValue("--palatina-side-index") !== String(index)) {
+            element.style.setProperty("--palatina-side-index", String(index));
+        }
+        return;
+    });
+    return;
+}
+
 function label(button) {
     const text = button.getAttribute("aria-label") ?? "";
     const value = short[text] ?? text;
@@ -32,6 +44,9 @@ function sync() {
         state.root = root;
     }
     const mounted = Boolean(root && !root.classList.contains("MuiModal-hidden"));
+    if (root && document.documentElement.classList.contains("palatina-header-pill")) {
+        order(root);
+    }
     const paper = root?.querySelector(".MuiPopover-paper");
     const html = document.documentElement;
     html.classList.toggle("palatina-side-mounted", mounted);

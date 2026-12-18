@@ -575,7 +575,7 @@ body:has(#indexPage:not(.hide) #homeTab.is-active) .MuiToolbar-root.palatina-hea
     opacity: 0;
     pointer-events: auto;
     translate: calc(-1 * var(--palatina-side-nudge)) 0;
-    transition: opacity 0.3s cubic-bezier(0.4, 0, 1, 1), translate 0.3s cubic-bezier(0.4, 0, 1, 1), visibility 0s 0.3s;
+    transition: opacity 0.2s cubic-bezier(0.4, 0, 1, 1), translate 0.2s cubic-bezier(0.4, 0, 1, 1), visibility 0s 0.2s;
 }
 
 .MuiToolbar-root.palatina-header-nav > .MuiBox-root > [aria-controls="app-sync-play-menu"] + [aria-controls="app-remote-play-menu"] {
@@ -594,7 +594,7 @@ body:has(#indexPage:not(.hide) #homeTab.is-active) .MuiToolbar-root.palatina-hea
     visibility: visible;
     opacity: 1;
     translate: 0 0;
-    transition: opacity 0.3s cubic-bezier(0.2, 0, 0, 1), translate 0.3s cubic-bezier(0.2, 0, 0, 1);
+    transition: opacity 0.25s cubic-bezier(0.2, 0, 0, 1) calc(var(--palatina-side-index, 0) * var(--palatina-side-step)), translate 0.25s cubic-bezier(0.2, 0, 0, 1) calc(var(--palatina-side-index, 0) * var(--palatina-side-step));
 }
 
 .MuiToolbar-root.palatina-header-nav > .MuiBox-root:not(:last-child) > .MuiIconButton-root:last-child {

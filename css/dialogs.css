@@ -187,14 +187,18 @@
     display: flex;
     width: var(--palatina-side-panel);
     pointer-events: auto;
-    transition: translate 0.3s cubic-bezier(0.2, 0, 0, 1);
     flex: 1 0 auto;
     flex-direction: column;
 }
 
-.palatina-header-pill #app-user-menu .MuiPaper-root.MuiPopover-paper[style*="opacity: 0"] .MuiMenu-list {
+.palatina-header-pill #app-user-menu .MuiMenu-list > * {
+    transition: opacity 0.25s cubic-bezier(0.2, 0, 0, 1) calc(var(--palatina-side-index, 0) * var(--palatina-side-step)), translate 0.25s cubic-bezier(0.2, 0, 0, 1) calc(var(--palatina-side-index, 0) * var(--palatina-side-step));
+}
+
+.palatina-header-pill #app-user-menu .MuiPaper-root.MuiPopover-paper[style*="opacity: 0"] .MuiMenu-list > * {
+    opacity: 0;
     translate: calc(-1 * var(--palatina-side-nudge)) 0;
-    transition: translate 0.3s cubic-bezier(0.4, 0, 1, 1);
+    transition: opacity 0.2s cubic-bezier(0.4, 0, 1, 1), translate 0.2s cubic-bezier(0.4, 0, 1, 1);
 }
 
 .palatina-header-pill #app-user-menu .MuiMenu-list::before {
