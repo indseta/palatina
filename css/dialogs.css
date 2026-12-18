@@ -37,7 +37,7 @@
 }
 
 .MuiPaper-root.MuiPopover-paper.palatina-under {
-    --palatina-menu-padding: 12px 16px 12px calc(var(--palatina-side-gutter) + var(--palatina-icon-size) + var(--palatina-menu-icon-gap));
+    --palatina-menu-padding: 12px 16px 12px var(--palatina-side-gutter);
 
     width: var(--palatina-side-panel);
     min-width: 0;
