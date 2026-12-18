@@ -1,6 +1,7 @@
 import { onView } from "./router.js";
 import { frame } from "./sections.js";
 import { reveal } from "./skeleton.js";
+import { english } from "./language.js";
 
 const kinds = ["Movie", "Series", "Season", "Episode", "Video", "MusicVideo", "BoxSet", "Playlist", "MusicAlbum", "Audio", "Book", "LiveTVChannel", "PhotoAlbum", "Photo"];
 const lists = [
@@ -64,11 +65,6 @@ function skeleton() {
     box.setAttribute("aria-hidden", "true");
     box.innerHTML = ("<div class=\"verticalSection\">" + frame(null, shelf) + "</div>").repeat(rows);
     return box;
-}
-
-function english() {
-    const lang = document.documentElement.lang.toLowerCase();
-    return !lang || lang.startsWith("en");
 }
 
 function shown(tab) {

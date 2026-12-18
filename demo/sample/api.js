@@ -318,9 +318,38 @@ function later(answer) {
     return new Promise((resolve) => setTimeout(() => resolve(answer()), 80 + Math.random() * 220));
 }
 
+function accounts(screens) {
+    const html = screens.quickconnect?.html ?? "";
+    const found = [...html.matchAll(/<option value="([^"]+)"[^>]*>\s*([^<]+?)\s*<\/option>/g)].map(([, id, name]) => ({
+        Id: id,
+        Name: name,
+        Policy: {
+            IsAdministrator: true,
+            IsDisabled: false
+        }
+    }));
+    return found.length ? found : [{
+        Id: "sample",
+        Name: "demo",
+        Policy: {
+            IsAdministrator: true,
+            IsDisabled: false
+        }
+    }];
+}
+
+function authorize(url) {
+    const code = new URLSearchParams(url.split("?")[1] ?? "").get("code") ?? "";
+    return later(() => /^[0-9]{6,}$/.test(code)).then((valid) => (valid ? true : Promise.reject(new Error("Unknown Quick Connect code"))));
+}
+
 export function serveItems(screens) {
+    const users = accounts(screens);
     window.ApiClient = {
         getCurrentUserId: () => "sample",
+        getCurrentUser: () => Promise.resolve(structuredClone(users[0])),
+        getUsers: () => later(() => structuredClone(users)),
+        ajax: (request) => (request.url.startsWith("QuickConnect/Authorize") ? authorize(request.url) : later(() => ({}))),
         getItem: (user, id) => Promise.resolve(item(screens, id)),
         getItems: (user, options) => later(() => answer("Items", options ?? {}, screens)),
         getUrl: (path, query) => path + "?" + new URLSearchParams(Object.entries(query ?? {}).map(([key, value]) => [key, String(value)])).toString(),

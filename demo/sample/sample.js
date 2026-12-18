@@ -487,6 +487,7 @@ function overlayFor(element) {
 
 function click(event) {
     const element = event.target;
+    const prevented = event.defaultPrevented;
     if (element.closest(".palatina-menu")) {
         return;
     }
@@ -509,7 +510,7 @@ function click(event) {
         event.preventDefault();
         event.stopPropagation();
         closeLayer();
-        if (href && href !== "#") {
+        if (href && href !== "#" && !prevented) {
             navigate(href);
         }
         return;
