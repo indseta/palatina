@@ -1,7 +1,31 @@
 const leaving = 200;
-const state = { nodes: null };
+const focusable = "a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex='-1'])";
+const state = {
+    nodes: null,
+    opener: null
+};
+
+function cycle(event) {
+    const dialog = state.nodes.container.querySelector(".dialog");
+    const stops = [...dialog.querySelectorAll(focusable)].filter((element) => element.getClientRects().length > 0);
+    if (!stops.length) {
+        return;
+    }
+    const first = stops[0];
+    const last = stops[stops.length - 1];
+    const inside = dialog.contains(document.activeElement);
+    if (!inside || (event.shiftKey && document.activeElement === first) || (!event.shiftKey && document.activeElement === last)) {
+        event.preventDefault();
+        (event.shiftKey ? last : first).focus();
+    }
+    return;
+}
 
 function key(event) {
+    if (event.key === "Tab") {
+        cycle(event);
+        return;
+    }
     if (event.key === "Escape" && !document.querySelector(".palatina-menu")) {
         event.preventDefault();
         event.stopPropagation();
@@ -31,8 +55,14 @@ export function close() {
     if (!nodes) {
         return;
     }
+    const opener = state.opener;
     state.nodes = null;
+    state.opener = null;
     document.removeEventListener("keydown", key, true);
+    window.removeEventListener("hashchange", close);
+    if (opener?.isConnected && nodes.container.contains(document.activeElement)) {
+        opener.focus({ preventScroll: true });
+    }
     nodes.backdrop.classList.remove("dialogBackdropOpened");
     nodes.container.classList.add("palatina-popup-leaving");
     setTimeout(() => {
@@ -49,6 +79,7 @@ export function opened() {
 
 export function popup(name, label, html) {
     close();
+    const opener = document.activeElement;
     const backdrop = document.createElement("div");
     const container = document.createElement("div");
     const dialog = document.createElement("div");
@@ -65,9 +96,11 @@ export function popup(name, label, html) {
         backdrop: backdrop,
         container: container
     };
+    state.opener = opener === document.body ? null : opener;
     container.addEventListener("click", pressed);
     container.addEventListener("wheel", wheel, { passive: false });
     document.addEventListener("keydown", key, true);
+    window.addEventListener("hashchange", close);
     requestAnimationFrame(() => {
         backdrop.classList.add("dialogBackdropOpened");
         return;
