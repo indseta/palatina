@@ -36,8 +36,12 @@
     max-height: var(--palatina-menu-height) !important;
 }
 
-.palatina-beside {
-    transform-origin: 0 var(--palatina-menu-origin) !important;
+.palatina-under {
+    transform-origin: 0 0 !important;
+}
+
+.palatina-under .MuiListItemIcon-root .MuiSvgIcon-root {
+    mask-position: calc(var(--palatina-glyph-left, 2) / -24 * var(--palatina-icon-scale, 1) * 1em) center;
 }
 
 .dialog:not(.dialog-fullscreen, .actionsheet-fullscreen) :is(.formDialogHeader, .formDialogFooter) {

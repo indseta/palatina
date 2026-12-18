@@ -3,38 +3,39 @@ const edge = 16;
 const gutter = 0.033;
 const rows = ".palatina-side-open .palatina-header-nav > .MuiBox-root > :is([aria-controls='app-sync-play-menu'], [aria-controls='app-remote-play-menu'])";
 
-function reach(rect) {
-    const range = document.createRange();
-    const walker = document.createTreeWalker(document.querySelector("#app-user-menu .MuiMenu-list") ?? document.createElement("div"), NodeFilter.SHOW_TEXT);
-    let most = rect.left;
-    while (walker.nextNode()) {
-        range.selectNodeContents(walker.currentNode);
-        most = Math.max(most, range.getBoundingClientRect().right);
+function inset(menu) {
+    const item = menu.querySelector(".MuiMenuItem-root");
+    const icon = item?.querySelector(".MuiListItemIcon-root");
+    const column = document.querySelector("#app-user-menu .MuiListItemIcon-root")?.offsetWidth ?? 0;
+    if (!item) {
+        return 0;
     }
-    return most;
+    if (icon) {
+        return menu.clientLeft + item.offsetLeft + icon.offsetLeft;
+    }
+    const text = item.querySelector(".MuiListItemText-root")?.offsetLeft ?? parseFloat(getComputedStyle(item).paddingLeft);
+    return menu.clientLeft + item.offsetLeft + text - column;
 }
 
-function beside(menu, anchor) {
+function under(menu, anchor) {
     const rect = anchor.getBoundingClientRect();
-    const first = menu.querySelector("[role='menuitem'], .MuiMenuItem-root");
+    const glyph = anchor.querySelector(".MuiSvgIcon-root")?.getBoundingClientRect().left ?? rect.left;
+    const first = menu.querySelector(".MuiMenuItem-root");
     const middle = menu.clientTop + (first ? first.offsetTop + first.offsetHeight / 2 : 0);
-    const height = menu.scrollHeight + menu.offsetHeight - menu.clientHeight;
-    const top = Math.max(edge, Math.min(rect.top + rect.height / 2 - middle, window.innerHeight - edge - height));
-    const left = Math.min(reach(rect) + 1.5 * parseFloat(getComputedStyle(document.documentElement).fontSize), window.innerWidth - Math.max(edge, window.innerWidth * gutter) - menu.offsetWidth);
-    menu.style.setProperty("--palatina-menu-left", left + "px");
+    const top = Math.max(edge, rect.top + rect.height * 1.5 - middle);
+    menu.style.setProperty("--palatina-menu-left", Math.max(0, glyph - inset(menu)) + "px");
     menu.style.setProperty("--palatina-menu-top", top + "px");
     menu.style.setProperty("--palatina-menu-height", window.innerHeight - edge - top + "px");
-    menu.style.setProperty("--palatina-menu-origin", rect.top + rect.height / 2 - top + "px");
-    menu.classList.add("palatina-placed", "palatina-beside");
+    menu.classList.add("palatina-placed", "palatina-under");
     return;
 }
 
 export function place(menu, anchor) {
     if (anchor.matches(rows)) {
-        beside(menu, anchor);
+        under(menu, anchor);
         return;
     }
-    menu.classList.remove("palatina-beside");
+    menu.classList.remove("palatina-under");
     const rect = anchor.getBoundingClientRect();
     const side = Math.max(edge, window.innerWidth * gutter);
     const below = window.innerHeight - rect.bottom - gap - edge;
