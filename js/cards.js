@@ -100,7 +100,7 @@ function number(item) {
         return "";
     }
     const end = item.IndexNumberEnd ? "-" + item.IndexNumberEnd : "";
-    return "S" + item.ParentIndexNumber + ":E" + item.IndexNumber + end;
+    return "S" + item.ParentIndexNumber + " E" + item.IndexNumber + end;
 }
 
 function extra(item) {
