@@ -18,7 +18,7 @@ const rows = 2;
 const patience = 4000;
 const copy = {
     title: "No favorites yet",
-    text: "Press the heart on any movie or show to keep it here."
+    text: "Movies and shows you mark with the heart button will show up here."
 };
 const active = new WeakMap();
 const checks = new WeakMap();
