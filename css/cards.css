@@ -86,6 +86,23 @@
     text-align: start !important;
 }
 
+.card > .cardBox > .cardText.palatina-caption-split {
+    display: flex;
+    gap: 0.75em;
+    align-items: baseline;
+}
+
+.card > .cardBox > .cardText.palatina-caption-split > bdi {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.card > .cardBox > .cardText.palatina-caption-split > .palatina-caption-extra {
+    flex: none;
+    margin-inline-start: auto;
+}
+
 .card:is([data-type="Movie"], [data-type="Series"], [data-type="Season"], [data-type="Episode"]):not(.palatina-captioned) > .cardBox > .cardText {
     visibility: hidden;
 }

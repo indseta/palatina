@@ -103,18 +103,17 @@ function number(item) {
     return "S" + item.ParentIndexNumber + ":E" + item.IndexNumber + end;
 }
 
-function label(item) {
+function extra(item) {
     if (!item.SeriesName) {
-        return item.Name ?? "";
+        return "";
     }
     if (item.Type === "Episode") {
-        const code = number(item);
-        return code ? item.SeriesName + " - " + code : item.SeriesName;
+        return number(item);
     }
     if (item.Type === "Season") {
-        return item.SeriesName + " - " + (item.IndexNumber ? "S" + item.IndexNumber : item.Name ?? "");
+        return item.IndexNumber ? "Season " + item.IndexNumber : item.Name ?? "";
     }
-    return item.Name ?? "";
+    return "";
 }
 
 function link(target, text) {
@@ -122,13 +121,33 @@ function link(target, text) {
     return "<a href=\"" + route(target.Id, target.ServerId) + "\" data-id=\"" + target.Id + "\" data-serverid=\"" + target.ServerId + "\" data-type=\"" + target.Type + "\" data-mediatype=\"undefined\" data-channelid=\"undefined\" data-isfolder=\"" + target.IsFolder + "\" class=\"itemAction textActionButton\" data-action=\"link\">" + label + "</a>";
 }
 
-export function caption(item) {
-    return "<div class=\"cardText cardTextCentered cardText-first\"><bdi>" + link({
+function own(item, text) {
+    return link({
         Id: item.Id,
         ServerId: item.ServerId,
         Type: item.Type,
         IsFolder: item.IsFolder
-    }, label(item)) + "</bdi></div>";
+    }, text);
+}
+
+function series(item) {
+    if (!item.SeriesId) {
+        return escape(item.SeriesName);
+    }
+    return link({
+        Id: item.SeriesId,
+        ServerId: item.ServerId,
+        Type: "Series",
+        IsFolder: true
+    }, item.SeriesName);
+}
+
+export function caption(item) {
+    const side = extra(item);
+    if (!side) {
+        return "<div class=\"cardText cardTextCentered cardText-first\"><bdi>" + own(item, item.SeriesName && (item.Type === "Episode" || item.Type === "Season") ? item.SeriesName : item.Name ?? "") + "</bdi></div>";
+    }
+    return "<div class=\"cardText cardTextCentered cardText-first palatina-caption-split\"><bdi>" + series(item) + "</bdi><bdi class=\"palatina-caption-extra\">" + own(item, side) + "</bdi></div>";
 }
 
 function markable(item) {
