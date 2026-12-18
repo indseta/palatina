@@ -37,7 +37,7 @@
 }
 
 .MuiPaper-root.MuiPopover-paper.palatina-under {
-    --palatina-menu-padding: 12px 16px 12px calc(var(--palatina-side-gutter) + var(--palatina-icon-size) / 12);
+    --palatina-menu-padding: 12px 16px 12px calc(var(--palatina-side-edge) + var(--palatina-icon-size) / 12);
 
     width: var(--palatina-side-panel);
     min-width: 0;
@@ -180,7 +180,7 @@
 }
 
 .palatina-header-pill #app-user-menu .MuiPaper-root.MuiPopover-paper {
-    --palatina-menu-padding: 12px 16px 12px var(--palatina-side-gutter);
+    --palatina-menu-padding: 12px 16px 12px var(--palatina-side-edge);
 
     top: 0 !important;
     left: 0 !important;

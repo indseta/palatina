@@ -570,7 +570,7 @@ body:has(#indexPage:not(.hide) #homeTab.is-active) .MuiToolbar-root.palatina-hea
     width: var(--palatina-side-panel);
     height: var(--palatina-side-row);
     margin: 0;
-    padding: 0 16px 0 var(--palatina-side-gutter);
+    padding: 0 16px 0 var(--palatina-side-edge);
     border-radius: 0;
     font: inherit;
     font-size: 0.875rem;
