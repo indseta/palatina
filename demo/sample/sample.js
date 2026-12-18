@@ -20,6 +20,7 @@ let current = null;
 let layer = null;
 let under = null;
 let leaving = null;
+let motionBar = null;
 let stopPlayer = () => null;
 let stopScrollers = () => null;
 let autoplay = false;
@@ -282,6 +283,10 @@ function show(name) {
     document.body.setAttribute("style", screen.bodyStyle);
     theme.disabled = !screen.custom;
     document.body.replaceChildren(...parse(screen.html).childNodes);
+    if (motionBar) {
+        motionBar.hidden = screen.kind === "player";
+        document.body.append(motionBar);
+    }
     loadBackdrop(kept);
     loadImages(document.body);
     bindSliders(document.body);
@@ -535,6 +540,31 @@ function keydown(event) {
     return;
 }
 
+function motionSwitch() {
+    if (handheld.matches) {
+        return;
+    }
+    motionBar = document.createElement("div");
+    motionBar.className = "sample-motion palatina-menu";
+    motionBar.append(...["Slide", "Fade", "Nudge", "Cascade"].map((name) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.textContent = name;
+        button.dataset.motion = name.toLowerCase();
+        return button;
+    }));
+    motionBar.addEventListener("click", (event) => {
+        const button = event.target.closest("button");
+        if (button) {
+            document.documentElement.dataset.sampleMotion = button.dataset.motion;
+        }
+        return;
+    });
+    document.documentElement.dataset.sampleMotion = "nudge";
+    return;
+}
+
+motionSwitch();
 new MutationObserver(guard).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
 document.addEventListener("click", click, true);
 bindDialogs();

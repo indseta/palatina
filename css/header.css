@@ -1,3 +1,9 @@
+@property --palatina-side-mix {
+    syntax: "<number>";
+    inherits: false;
+    initial-value: 0;
+}
+
 .MuiToolbar-root .MuiChip-root {
     display: none;
 }
@@ -34,33 +40,33 @@
 .palatina-header-pill .MuiAppBar-root.MuiAppBar-positionFixed > .MuiToolbar-root:first-child::before {
     mask-image: linear-gradient(
         to right,
-        transparent 0,
-        rgb(0 0 0 / 0.7%) calc(var(--palatina-side-shade) * 0.0625),
-        rgb(0 0 0 / 2.6%) calc(var(--palatina-side-shade) * 0.125),
-        rgb(0 0 0 / 5.6%) calc(var(--palatina-side-shade) * 0.1875),
-        rgb(0 0 0 / 9.7%) calc(var(--palatina-side-shade) * 0.25),
-        rgb(0 0 0 / 14.6%) calc(var(--palatina-side-shade) * 0.3125),
-        rgb(0 0 0 / 20.4%) calc(var(--palatina-side-shade) * 0.375),
-        rgb(0 0 0 / 26.9%) calc(var(--palatina-side-shade) * 0.4375),
-        rgb(0 0 0 / 34%) calc(var(--palatina-side-shade) * 0.5),
-        rgb(0 0 0 / 41.7%) calc(var(--palatina-side-shade) * 0.5625),
-        rgb(0 0 0 / 49.9%) calc(var(--palatina-side-shade) * 0.625),
-        rgb(0 0 0 / 58.4%) calc(var(--palatina-side-shade) * 0.6875),
-        rgb(0 0 0 / 67.2%) calc(var(--palatina-side-shade) * 0.75),
-        rgb(0 0 0 / 76.1%) calc(var(--palatina-side-shade) * 0.8125),
-        rgb(0 0 0 / 84.9%) calc(var(--palatina-side-shade) * 0.875),
-        rgb(0 0 0 / 93.2%) calc(var(--palatina-side-shade) * 0.9375),
+        rgb(0 0 0 / calc(1 - var(--palatina-side-mix))) 0,
+        rgb(0 0 0 / calc(1 - var(--palatina-side-mix) * 0.993)) calc(var(--palatina-side-shade) * 0.0625),
+        rgb(0 0 0 / calc(1 - var(--palatina-side-mix) * 0.974)) calc(var(--palatina-side-shade) * 0.125),
+        rgb(0 0 0 / calc(1 - var(--palatina-side-mix) * 0.944)) calc(var(--palatina-side-shade) * 0.1875),
+        rgb(0 0 0 / calc(1 - var(--palatina-side-mix) * 0.903)) calc(var(--palatina-side-shade) * 0.25),
+        rgb(0 0 0 / calc(1 - var(--palatina-side-mix) * 0.854)) calc(var(--palatina-side-shade) * 0.3125),
+        rgb(0 0 0 / calc(1 - var(--palatina-side-mix) * 0.796)) calc(var(--palatina-side-shade) * 0.375),
+        rgb(0 0 0 / calc(1 - var(--palatina-side-mix) * 0.731)) calc(var(--palatina-side-shade) * 0.4375),
+        rgb(0 0 0 / calc(1 - var(--palatina-side-mix) * 0.66)) calc(var(--palatina-side-shade) * 0.5),
+        rgb(0 0 0 / calc(1 - var(--palatina-side-mix) * 0.583)) calc(var(--palatina-side-shade) * 0.5625),
+        rgb(0 0 0 / calc(1 - var(--palatina-side-mix) * 0.501)) calc(var(--palatina-side-shade) * 0.625),
+        rgb(0 0 0 / calc(1 - var(--palatina-side-mix) * 0.416)) calc(var(--palatina-side-shade) * 0.6875),
+        rgb(0 0 0 / calc(1 - var(--palatina-side-mix) * 0.328)) calc(var(--palatina-side-shade) * 0.75),
+        rgb(0 0 0 / calc(1 - var(--palatina-side-mix) * 0.239)) calc(var(--palatina-side-shade) * 0.8125),
+        rgb(0 0 0 / calc(1 - var(--palatina-side-mix) * 0.151)) calc(var(--palatina-side-shade) * 0.875),
+        rgb(0 0 0 / calc(1 - var(--palatina-side-mix) * 0.068)) calc(var(--palatina-side-shade) * 0.9375),
         black var(--palatina-side-shade)
     );
-    mask-position: calc(-1 * var(--palatina-side-shade)) 0;
-    mask-size: calc(100% + var(--palatina-side-shade)) 100%;
+    mask-size: 100% 100%;
     mask-repeat: no-repeat;
-    transition: mask-position 0.3s cubic-bezier(0.4, 0, 1, 1);
+    transition: --palatina-side-mix 0.3s cubic-bezier(0.4, 0, 1, 1);
 }
 
 .palatina-header-pill.palatina-side-open .MuiAppBar-root.MuiAppBar-positionFixed > .MuiToolbar-root:first-child::before {
-    mask-position: 0 0;
-    transition: mask-position 0.3s cubic-bezier(0.2, 0, 0, 1);
+    --palatina-side-mix: 1;
+
+    transition: --palatina-side-mix 0.3s cubic-bezier(0.2, 0, 0, 1);
 }
 
 .palatina-header-split .MuiAppBar-root.MuiAppBar-positionFixed {
