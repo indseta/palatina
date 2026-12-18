@@ -91,7 +91,7 @@
 }
 
 .card.palatina-recaptioned > .cardBox > .cardText:not(.palatina-caption),
-.card.palatina-captioned:not(.palatina-recaptioned) > .cardBox > .cardText ~ .cardText ~ .cardText {
+.card:is([data-type="Movie"], [data-type="Series"], [data-type="Season"], [data-type="Episode"]):not(.palatina-recaptioned) > .cardBox > .cardText ~ .cardText {
     display: none;
 }
 

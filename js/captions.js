@@ -7,28 +7,12 @@ const waiting = new Map();
 const asked = new Set();
 let timer = 0;
 
-function lines(card) {
-    return [...card.querySelectorAll(":scope > .cardBox > .cardText:not(.palatina-caption)")];
-}
-
-function filled(line) {
-    return line.textContent.replace(/\u00a0/g, " ").trim() !== "";
-}
-
 function complete(card) {
-    const shown = lines(card).filter(filled);
-    if (shown.length < 2) {
+    if (card.dataset.type === "Episode" || card.dataset.type === "Season") {
         return false;
     }
-    if (card.dataset.type === "Episode" || card.dataset.type === "Season") {
-        return shown[0].querySelector("a[data-type='Series']") !== null;
-    }
-    return true;
-}
-
-function brief(card) {
-    const text = card.querySelector(":scope > .cardBox > .cardText:not(.palatina-caption) a[data-type='Episode']")?.textContent ?? "";
-    return /^\d+(-\d+)?\. /.test(text);
+    const first = card.querySelector(":scope > .cardBox > .cardText");
+    return first !== null && first.textContent.replace(/\u00a0/g, " ").trim() !== "";
 }
 
 function write(card, item) {
@@ -37,7 +21,7 @@ function write(card, item) {
         return;
     }
     const holder = document.createElement("div");
-    holder.innerHTML = caption(item, brief(card));
+    holder.innerHTML = caption(item);
     const fresh = [...holder.children];
     fresh.forEach((line) => line.classList.add("palatina-caption"));
     box.querySelectorAll(":scope > .palatina-caption").forEach((line) => line.remove());
