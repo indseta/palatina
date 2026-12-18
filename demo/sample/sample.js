@@ -456,6 +456,9 @@ function click(event) {
         if (isFormDialog(layer.nodes) && !closesDialog(element)) {
             return;
         }
+        if (side(layer.nodes)?.contains(element) && !element.closest(".MuiMenuItem-root")) {
+            return;
+        }
         event.preventDefault();
         event.stopPropagation();
         closeLayer();
