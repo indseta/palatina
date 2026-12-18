@@ -31,7 +31,7 @@
     --palatina-side-width: 13rem;
     --palatina-side-row: calc(0.875rem * 1.5 + 24px);
     --palatina-side-panel: calc(var(--palatina-side-gutter) + var(--palatina-side-width));
-    --palatina-side-shade: calc(2.25 * var(--palatina-side-panel));
+    --palatina-side-shade: min(3.5 * var(--palatina-side-panel), 60vw);
     --palatina-menu-padding: 6px 16px;
     --palatina-icon-size: 1.25rem;
     --palatina-play-size: calc(var(--palatina-icon-size) * 2);
