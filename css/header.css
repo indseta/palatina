@@ -27,15 +27,33 @@
         rgb(var(--palatina-color-background-channel) / 0.1%) 98.2%,
         transparent
     );
-    clip-path: inset(0 0 0 0);
     pointer-events: none;
-    transition: clip-path 0.3s cubic-bezier(0.4, 0, 1, 1);
     content: "";
 }
 
+.palatina-header-pill .MuiAppBar-root.MuiAppBar-positionFixed > .MuiToolbar-root:first-child::before {
+    mask-image: linear-gradient(
+        to right,
+        transparent 0,
+        transparent calc(var(--palatina-side-shade) * 0.3333),
+        rgb(0 0 0 / 4.3%) calc(var(--palatina-side-shade) * 0.4167),
+        rgb(0 0 0 / 15.6%) calc(var(--palatina-side-shade) * 0.5),
+        rgb(0 0 0 / 31.6%) calc(var(--palatina-side-shade) * 0.5833),
+        rgb(0 0 0 / 50%) calc(var(--palatina-side-shade) * 0.6667),
+        rgb(0 0 0 / 68.4%) calc(var(--palatina-side-shade) * 0.75),
+        rgb(0 0 0 / 84.4%) calc(var(--palatina-side-shade) * 0.8333),
+        rgb(0 0 0 / 95.7%) calc(var(--palatina-side-shade) * 0.9167),
+        black var(--palatina-side-shade)
+    );
+    mask-position: calc(-1 * var(--palatina-side-shade)) 0;
+    mask-size: calc(100% + var(--palatina-side-shade)) 100%;
+    mask-repeat: no-repeat;
+    transition: mask-position 0.3s cubic-bezier(0.4, 0, 1, 1);
+}
+
 .palatina-header-pill.palatina-side-open .MuiAppBar-root.MuiAppBar-positionFixed > .MuiToolbar-root:first-child::before {
-    clip-path: inset(0 0 0 calc(var(--palatina-side-gutter) + var(--palatina-side-width)));
-    transition: clip-path 0.3s cubic-bezier(0.2, 0, 0, 1);
+    mask-position: 0 0;
+    transition: mask-position 0.3s cubic-bezier(0.2, 0, 0, 1);
 }
 
 .palatina-header-split .MuiAppBar-root.MuiAppBar-positionFixed {

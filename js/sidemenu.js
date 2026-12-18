@@ -1,6 +1,17 @@
 const selector = "#app-user-menu";
 const moved = "[aria-controls='app-sync-play-menu'], [aria-controls='app-remote-play-menu']";
+const kept = `#app-user-menu .MuiMenu-list, .MuiBackdrop-root, .MuiPopover-root:not(#app-user-menu), .MuiDialog-root, ${moved}`;
+const short = { "Cast to Device": "Cast" };
 const state = { root: null };
+
+function label(button) {
+    const text = button.getAttribute("aria-label") ?? "";
+    const value = short[text] ?? text;
+    if (button.dataset.palatinaLabel !== value) {
+        button.dataset.palatinaLabel = value;
+    }
+    return;
+}
 
 function close() {
     state.root?.querySelector(".MuiBackdrop-root")?.click();
@@ -25,14 +36,16 @@ function sync() {
     const html = document.documentElement;
     html.classList.toggle("palatina-side-mounted", mounted);
     html.classList.toggle("palatina-side-open", mounted && !/opacity: 0(;|$)/.test(paper?.getAttribute("style") ?? ""));
-    html.style.setProperty("--palatina-side-moved", String(document.querySelectorAll(`.palatina-header-nav > .MuiBox-root > :is(${moved})`).length));
+    const buttons = [...document.querySelectorAll(`.palatina-header-nav > .MuiBox-root > :is(${moved})`)];
+    buttons.forEach(label);
+    html.style.setProperty("--palatina-side-moved", String(buttons.length));
     return;
 }
 
 const watch = new MutationObserver(sync);
 
 function click(event) {
-    if (!document.documentElement.classList.contains("palatina-side-mounted") || !event.target.closest?.(".MuiAppBar-root") || event.target.closest(moved)) {
+    if (!document.documentElement.classList.contains("palatina-side-mounted") || event.target.closest?.(kept) !== null) {
         return;
     }
     if (event.target.closest("[aria-controls='app-user-menu']")) {

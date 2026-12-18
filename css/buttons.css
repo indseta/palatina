@@ -563,7 +563,7 @@ body:has(#indexPage:not(.hide) #homeTab.is-active) .MuiToolbar-root.palatina-hea
     justify-content: flex-start;
     gap: var(--palatina-menu-icon-gap);
     box-sizing: border-box;
-    width: calc(var(--palatina-side-gutter) + var(--palatina-side-width) - 1px);
+    width: var(--palatina-side-panel);
     height: var(--palatina-side-row);
     margin: 0;
     padding: 0 16px 0 var(--palatina-side-gutter);
@@ -573,7 +573,7 @@ body:has(#indexPage:not(.hide) #homeTab.is-active) .MuiToolbar-root.palatina-hea
     line-height: 1.5;
     visibility: hidden;
     pointer-events: auto;
-    translate: -100% 0;
+    translate: calc(-1 * var(--palatina-side-shade)) 0;
     transition: translate 0.3s cubic-bezier(0.4, 0, 1, 1), visibility 0s 0.3s;
 }
 
@@ -582,7 +582,7 @@ body:has(#indexPage:not(.hide) #homeTab.is-active) .MuiToolbar-root.palatina-hea
 }
 
 .MuiToolbar-root.palatina-header-nav > .MuiBox-root > :is([aria-controls="app-sync-play-menu"], [aria-controls="app-remote-play-menu"])::after {
-    content: attr(aria-label);
+    content: attr(data-palatina-label);
 }
 
 .MuiToolbar-root.palatina-header-nav > .MuiBox-root > :is([aria-controls="app-sync-play-menu"], [aria-controls="app-remote-play-menu"]) .MuiSvgIcon-root {

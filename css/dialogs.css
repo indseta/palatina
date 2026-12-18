@@ -136,13 +136,27 @@
     display: flex;
     flex-direction: column;
     box-sizing: border-box;
-    width: calc(var(--palatina-side-gutter) + var(--palatina-side-width));
+    width: var(--palatina-side-shade);
     height: 100%;
     max-height: none !important;
     padding: calc((var(--palatina-header-height, 48px) + var(--palatina-side-row)) / 2) 0 calc((var(--palatina-header-height, 48px) - var(--palatina-side-row)) / 2);
     border: 0;
-    border-inline-end: 1px solid var(--palatina-color-divider);
     border-radius: 0;
+    background: linear-gradient(
+        to right,
+        rgb(var(--palatina-color-background-channel) / 100%) 0%,
+        rgb(var(--palatina-color-background-channel) / 100%) 33.3%,
+        rgb(var(--palatina-color-background-channel) / 95.7%) 41.7%,
+        rgb(var(--palatina-color-background-channel) / 84.4%) 50%,
+        rgb(var(--palatina-color-background-channel) / 68.3%) 58.3%,
+        rgb(var(--palatina-color-background-channel) / 50%) 66.7%,
+        rgb(var(--palatina-color-background-channel) / 31.7%) 75%,
+        rgb(var(--palatina-color-background-channel) / 15.6%) 83.3%,
+        rgb(var(--palatina-color-background-channel) / 4.3%) 91.7%,
+        transparent
+    );
+    pointer-events: none;
+    backdrop-filter: none;
     opacity: 1 !important;
     transform: none !important;
     transition: translate 0.3s cubic-bezier(0.2, 0, 0, 1) !important;
@@ -153,8 +167,19 @@
     transition: translate 0.3s cubic-bezier(0.4, 0, 1, 1) !important;
 }
 
+.palatina-header-pill #app-user-menu,
+.palatina-header-pill #app-user-menu .MuiBackdrop-root {
+    pointer-events: none;
+}
+
+.palatina-header-pill.palatina-side-mounted body {
+    overflow-y: visible !important;
+}
+
 .palatina-header-pill #app-user-menu .MuiMenu-list {
     display: flex;
+    width: var(--palatina-side-panel);
+    pointer-events: auto;
     flex: 1 0 auto;
     flex-direction: column;
 }
