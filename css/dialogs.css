@@ -139,7 +139,7 @@
     width: calc(var(--palatina-side-gutter) + var(--palatina-side-width));
     height: 100%;
     max-height: none !important;
-    padding-top: calc(var(--palatina-header-height, 48px) + 8px);
+    padding: calc(var(--palatina-header-height, 48px) + 8px) 0 8px;
     border: 0;
     border-inline-end: 1px solid var(--palatina-color-divider);
     border-radius: 0;
@@ -172,7 +172,7 @@
     margin-top: calc(var(--palatina-side-moved, 2) * var(--palatina-side-row));
 }
 
-.palatina-header-pill #app-user-menu .MuiMenu-list > [href="#/mypreferencesmenu"] + .MuiDivider-root {
+.palatina-header-pill #app-user-menu .MuiDivider-root {
     display: none;
 }
 
