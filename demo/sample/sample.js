@@ -595,10 +595,7 @@ document.addEventListener("keydown", keydown);
 window.addEventListener("scroll", scrolled, { passive: true });
 window.addEventListener("resize", resized);
 window.addEventListener("hashchange", changed);
-function oldShade(u) {
-    const eased = u * u * (3 - 2 * u);
-    return (1 - eased) ** 0.6;
-}
+const shadeEdges = [100, 95, 90, 85, 80];
 
 function newShade(u) {
     const v = u ** 1.7;
@@ -606,12 +603,12 @@ function newShade(u) {
 }
 
 function shadeRules(step) {
-    const t = step / 4;
+    const edge = shadeEdges[step] / 100;
     const stops = Array.from({ length: 17 }, (_, index) => {
         const u = index / 16;
         return {
             u: u,
-            a: oldShade(u) * (1 - t) + newShade(u) * t
+            a: newShade(u) * edge
         };
     });
     const paper = stops.map(({ u, a }) => "rgb(var(--palatina-color-background-channel) / " + (a * 100).toFixed(1) + "%) " + (u * 100).toFixed(2) + "%").join(", ");
@@ -628,11 +625,11 @@ function shadeSwitch() {
     document.head.append(style);
     shadeBar = document.createElement("div");
     shadeBar.className = "sample-shade";
-    shadeBar.append(...[1, 2, 3, 4, 5].map((number) => {
+    shadeBar.append(...shadeEdges.map((edge, index) => {
         const button = document.createElement("button");
         button.type = "button";
-        button.textContent = String(number);
-        button.dataset.shade = String(number - 1);
+        button.textContent = edge + "%";
+        button.dataset.shade = String(index);
         return button;
     }));
     const pick = (event) => {
