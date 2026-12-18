@@ -18,8 +18,11 @@ const trail = [];
 let classes = [];
 let current = null;
 let layer = null;
+let under = null;
+let leaving = null;
 let stopPlayer = () => null;
 let stopScrollers = () => null;
+let stopSpacer = () => null;
 let autoplay = false;
 let pending = null;
 let loading = null;
@@ -72,14 +75,77 @@ function target(hash) {
     return near[0] ?? (path === "" ? "home" : null);
 }
 
-function closeLayer() {
-    if (layer) {
-        layer.nodes.forEach((node) => node.remove());
-        layer.undo.forEach(([element, name, value]) => (value === null ? element.removeAttribute(name) : element.setAttribute(name, value)));
-        document.body.setAttribute("style", current.bodyStyle);
-        layer = null;
+function side(nodes) {
+    if (!document.documentElement.classList.contains("palatina-header-pill")) {
+        return null;
+    }
+    return nodes.map((node) => node.matches("#app-user-menu") ? node.querySelector(".MuiPopover-paper") : null).find(Boolean) ?? null;
+}
+
+function flush() {
+    if (leaving) {
+        clearTimeout(leaving.timer);
+        leaving.nodes.forEach((node) => node.remove());
+        leaving = null;
     }
     return;
+}
+
+function linger() {
+    if (!leaving) {
+        return;
+    }
+    const gone = leaving;
+    const paper = side(gone.nodes);
+    document.body.append(...gone.nodes);
+    clearTimeout(gone.timer);
+    if (!paper) {
+        gone.timer = setTimeout(flush, 300);
+        return;
+    }
+    paper.style.opacity = "1";
+    requestAnimationFrame(() => {
+        if (leaving === gone) {
+            paper.getBoundingClientRect();
+            paper.style.opacity = "0";
+            gone.timer = setTimeout(flush, 300);
+        }
+        return;
+    });
+    return;
+}
+
+function closeLayer() {
+    if (layer) {
+        const paper = side(layer.nodes);
+        if (paper) {
+            flush();
+            paper.style.opacity = "0";
+            layer.nodes.forEach((node) => node.style.setProperty("pointer-events", "none"));
+            leaving = {
+                nodes: layer.nodes,
+                timer: setTimeout(flush, 300)
+            };
+        } else {
+            layer.nodes.forEach((node) => node.remove());
+        }
+        layer.undo.forEach(([element, name, value]) => (value === null ? element.removeAttribute(name) : element.setAttribute(name, value)));
+        layer = under;
+        under = null;
+        document.body.setAttribute("style", layer ? layer.overlay.bodyStyle : current.bodyStyle);
+    }
+    return;
+}
+
+function closeLayers() {
+    while (layer) {
+        closeLayer();
+    }
+    return;
+}
+
+function stacks(element) {
+    return Boolean(layer && !under && document.documentElement.classList.contains("palatina-side-open") && element.closest(".MuiAppBar-root [aria-controls='app-sync-play-menu'], .MuiAppBar-root [aria-controls='app-remote-play-menu']"));
 }
 
 function snap(offset, size) {
@@ -146,14 +212,33 @@ function resized() {
 }
 
 function openLayer(overlay, trigger) {
+    const base = under;
     closeLayer();
+    if (base) {
+        under = base;
+        layer = null;
+    }
     const nodes = overlay.nodes.map(parse);
+    const panel = side(nodes);
+    if (panel) {
+        flush();
+        panel.style.opacity = "0";
+    }
     const papers = overlay.anchor ? nodes.flatMap((node) => [...node.querySelectorAll(".MuiPopover-paper, .MuiMenu-paper")]).map((paper) => anchoring(paper, overlay.anchor)) : [];
     nodes.forEach((node) => {
         document.body.append(node);
         return;
     });
     papers.forEach((entry) => place(entry, trigger));
+    if (panel) {
+        requestAnimationFrame(() => {
+            if (side(layer?.nodes ?? []) === panel) {
+                panel.getBoundingClientRect();
+                panel.style.opacity = "1";
+            }
+            return;
+        });
+    }
     nodes.forEach((node) => node.querySelectorAll(".actionSheet[style*='position: fixed']").forEach((sheet) => placeSheet(sheet, trigger)));
     if (overlay.follow) {
         const label = trigger.textContent.trim();
@@ -193,6 +278,20 @@ function openLayer(overlay, trigger) {
     return;
 }
 
+function spacer(root) {
+    const bar = root.querySelector(".MuiAppBar-root");
+    const gap = bar?.nextElementSibling;
+    if (!gap || gap.getAttribute("aria-hidden") !== "true") {
+        return () => null;
+    }
+    const observer = new ResizeObserver(() => {
+        gap.style.height = Math.ceil(bar.getBoundingClientRect().height) + "px";
+        return;
+    });
+    observer.observe(bar);
+    return () => observer.disconnect();
+}
+
 function begin(screen) {
     if (current !== screen) {
         return;
@@ -209,7 +308,7 @@ function begin(screen) {
 
 function show(name) {
     clearTimeout(loading);
-    closeLayer();
+    closeLayers();
     stopPlayer();
     stopPlayer = () => null;
     const screen = data.screens[name] ?? data.screens[data.start];
@@ -227,11 +326,14 @@ function show(name) {
     document.body.setAttribute("style", screen.bodyStyle);
     theme.disabled = !screen.custom;
     document.body.replaceChildren(...parse(screen.html).childNodes);
+    linger();
     loadBackdrop(kept);
     loadImages(document.body);
     bindSliders(document.body);
     stopScrollers();
     stopScrollers = bindScrollers(document.body);
+    stopSpacer();
+    stopSpacer = spacer(document.body);
     window.scrollTo(0, 0);
     window.palatinaReady = true;
     const video = document.querySelector("video");
@@ -272,7 +374,7 @@ function load() {
     player.className = "videoPlayerContainer videoPlayerContainer-onTop";
     player.style.animation = "htmlvideoplayer-zoomin 240ms ease-in normal";
     player.innerHTML = "<video class=\"htmlvideoplayer\" preload=\"metadata\" playsinline=\"\" poster=\"" + poster + "\"></video>";
-    closeLayer();
+    closeLayers();
     document.body.classList.add("hide-scroll");
     document.body.insertBefore(player, document.body.firstChild);
     document.body.appendChild(spinner());
@@ -385,6 +487,7 @@ function overlayFor(element) {
 
 function click(event) {
     const element = event.target;
+    const prevented = event.defaultPrevented;
     if (element.closest(".palatina-menu")) {
         return;
     }
@@ -401,12 +504,24 @@ function click(event) {
         if (isFormDialog(layer.nodes) && !closesDialog(element)) {
             return;
         }
+        if (side(layer.nodes)?.contains(element) && !element.closest(".MuiMenuItem-root")) {
+            return;
+        }
         event.preventDefault();
         event.stopPropagation();
         closeLayer();
-        if (href && href !== "#") {
+        if (href && href !== "#" && !prevented) {
             navigate(href);
         }
+        return;
+    }
+    const stacked = stacks(element) ? overlayFor(element) : null;
+    if (stacked) {
+        event.preventDefault();
+        event.stopPropagation();
+        under = layer;
+        layer = null;
+        openLayer(stacked.overlay, stacked.trigger);
         return;
     }
     if (layer) {

@@ -42,6 +42,7 @@ function details(screen, id, serverId) {
     const logo = match(html, /class="detailLogo[^"]*" style="[^"]*background-image: url\(&quot;([^&]+)&quot;\)/);
     const info = [...html.matchAll(/<div class="mediaInfoItem">([^<]+)<\/div>/g)].map((entry) => entry[1]);
     const length = info.find((entry) => /^\d+[hm]/.test(entry));
+    const ended = match(info[0] ?? "", /^\d{4} - (\d{4})$/);
     art.set(id, { Backdrop: backdrop, Logo: logo });
     return {
         Id: id,
@@ -52,6 +53,7 @@ function details(screen, id, serverId) {
         IsFolder: screen.kind === "Series",
         ProductionYear: Number(match(info[0] ?? "", /^(\d{4})/)) || null,
         Status: /Present/.test(info[0] ?? "") ? "Continuing" : "Ended",
+        EndDate: ended ? new Date(Date.UTC(Number(ended), 6, 1)).toISOString() : null,
         RunTimeTicks: length ? ticks(length) : null,
         OfficialRating: match(html, /mediaInfoOfficialRating">([^<]+)</),
         Overview: text(match(html, /<p class="overview[^"]*"><bdi>([\s\S]*?)<\/bdi><\/p>/)),
@@ -229,6 +231,21 @@ function build(screens) {
     const movies = titles.filter((entry) => entry.Type === "Movie").map((entry) => found.get(entry.Id));
     const series = titles.filter((entry) => entry.Type === "Series");
     const parts = seasons(screens, found, serverId);
+    const shows = new Map(series.map((entry) => [entry.Id, entry]));
+    const listed = parts.flatMap((part) => episodes(screens, part.Id)).map((entry) => ({
+        ...entry,
+        ProductionYear: shows.get(entry.SeriesId)?.ProductionYear,
+        SeriesPrimaryImageTag: posters.has(entry.SeriesId) ? "sample" : undefined
+    }));
+    const persons = Object.values(screens).filter((screen) => screen.kind === "Person").map((screen) => {
+        const entry = details(screen, params(screen.hash).id, serverId);
+        const url = match(screen.html, /class="cardImageContainer coveredImage[^"]*" style="[^"]*background-image: url\(&quot;([^&]+)&quot;\)/);
+        if (url) {
+            posters.set(entry.Id, url);
+            entry.ImageTags.Primary = "sample";
+        }
+        return entry;
+    });
     const order = (cards, list) => {
         const ids = cards.map((card) => card.dataset.id);
         return [...list].sort((a, b) => (ids.includes(a.Id) ? ids.indexOf(a.Id) : ids.length) - (ids.includes(b.Id) ? ids.indexOf(b.Id) : ids.length));
@@ -240,7 +257,9 @@ function build(screens) {
         seasons: parts,
         added: order(section(home, "Recently Added in Movies"), movies),
         shows: order(section(home, "Recently Added in Shows"), series),
-        all: new Map([...movies, ...series, ...parts].map((entry) => [entry.Id, entry]))
+        episodes: listed,
+        persons: persons,
+        all: new Map([...listed, ...resume, ...movies, ...series, ...parts].map((entry) => [entry.Id, entry]))
     };
 }
 
@@ -252,9 +271,23 @@ function newest(list) {
     return [...list].sort((a, b) => (b.ProductionYear ?? 0) - (a.ProductionYear ?? 0));
 }
 
+function searched(list, query) {
+    const term = String(query.SearchTerm ?? "").toLowerCase();
+    return list.filter((entry) => (entry.Name ?? "").toLowerCase().includes(term));
+}
+
 function items(query) {
     const types = (query.IncludeItemTypes ?? "Movie,Series").split(",");
     const sort = query.SortBy ?? "";
+    if (query.Filters === "IsFavorite") {
+        return [];
+    }
+    if (query.SearchTerm) {
+        return searched([...catalog.movies, ...catalog.series, ...catalog.episodes], query).filter((entry) => types.includes(entry.Type));
+    }
+    if (sort.endsWith("Random") && types.includes("Series") && types.includes("Movie")) {
+        return shuffle([...catalog.movies, ...catalog.series]);
+    }
     if (query.Ids) {
         return query.Ids.split(",").map((id) => catalog.all.get(id)).filter(Boolean);
     }
@@ -288,6 +321,7 @@ function answer(path, query, screens) {
         "UserItems/Resume": () => catalog.resume,
         "Shows/NextUp": () => [],
         "Items": () => items(query),
+        "Persons": () => (query.Filters === "IsFavorite" ? [] : searched(catalog.persons, query)),
         "Genres": genres
     };
     const found = children(path, query, screens) ?? (routes[path] ?? (() => []))();
@@ -315,9 +349,38 @@ function later(answer) {
     return new Promise((resolve) => setTimeout(() => resolve(answer()), 80 + Math.random() * 220));
 }
 
+function accounts(screens) {
+    const html = screens.quickconnect?.html ?? "";
+    const found = [...html.matchAll(/<option value="([^"]+)"[^>]*>\s*([^<]+?)\s*<\/option>/g)].map(([, id, name]) => ({
+        Id: id,
+        Name: name,
+        Policy: {
+            IsAdministrator: true,
+            IsDisabled: false
+        }
+    }));
+    return found.length ? found : [{
+        Id: "sample",
+        Name: "demo",
+        Policy: {
+            IsAdministrator: true,
+            IsDisabled: false
+        }
+    }];
+}
+
+function authorize(url) {
+    const code = new URLSearchParams(url.split("?")[1] ?? "").get("code") ?? "";
+    return later(() => /^[0-9]{6,}$/.test(code)).then((valid) => (valid ? true : Promise.reject(new Error("Unknown Quick Connect code"))));
+}
+
 export function serveItems(screens) {
+    const users = accounts(screens);
     window.ApiClient = {
         getCurrentUserId: () => "sample",
+        getCurrentUser: () => Promise.resolve(structuredClone(users[0])),
+        getUsers: () => later(() => structuredClone(users)),
+        ajax: (request) => (request.url.startsWith("QuickConnect/Authorize") ? authorize(request.url) : later(() => ({}))),
         getItem: (user, id) => Promise.resolve(item(screens, id)),
         getItems: (user, options) => later(() => answer("Items", options ?? {}, screens)),
         getUrl: (path, query) => path + "?" + new URLSearchParams(Object.entries(query ?? {}).map(([key, value]) => [key, String(value)])).toString(),

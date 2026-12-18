@@ -75,11 +75,14 @@
     }
 }
 
-.card:is(.overflowBackdropCard, .backdropCard) > .cardBox:has(> .cardScalable > .cardImageContainer.lazy:is([data-src], .lazy-hidden, :not(.palatina-shown, .palatina-handing))) > .cardText {
+.card.palatina-captioned > .cardBox:has(> .cardScalable > .cardImageContainer > div:not(.palatina-shown, .palatina-handing) > img) > .cardText,
+.card.palatina-captioned > .cardBox:has(> .cardScalable > .cardImageContainer.lazy:is([data-src], .lazy-hidden, :not(.palatina-shown, .palatina-handing))) > .cardText {
     visibility: hidden;
 }
 
 .cardImageContainer > div:has(> img) {
+    position: absolute;
+    inset: 0;
     border-radius: var(--palatina-radius);
 }
 

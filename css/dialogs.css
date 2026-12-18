@@ -36,6 +36,57 @@
     max-height: var(--palatina-menu-height) !important;
 }
 
+.MuiPaper-root.MuiPopover-paper.palatina-under {
+    --palatina-menu-padding: 12px 16px 12px calc(var(--palatina-side-gutter) + var(--palatina-icon-size) / 12);
+
+    width: var(--palatina-side-panel);
+    min-width: 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+    backdrop-filter: none;
+    opacity: 1 !important;
+    pointer-events: auto;
+    transform: none !important;
+    transition: opacity 0.25s cubic-bezier(0.2, 0, 0, 1) !important;
+}
+
+.MuiPaper-root.MuiPopover-paper.palatina-under[style*="opacity: 0"] {
+    opacity: 0 !important;
+    transition: opacity 0.2s cubic-bezier(0.4, 0, 1, 1) !important;
+}
+
+[data-palatina-under],
+[data-palatina-under] > .MuiBackdrop-root {
+    pointer-events: none;
+}
+
+.palatina-under .MuiMenu-list {
+    translate: 0 0;
+    transition: translate 0.25s cubic-bezier(0.2, 0, 0, 1);
+}
+
+.palatina-under[style*="opacity: 0"] .MuiMenu-list {
+    translate: calc(-1 * var(--palatina-side-nudge)) 0;
+    transition: translate 0.2s cubic-bezier(0.4, 0, 1, 1);
+}
+
+.palatina-under :is(.MuiListItemIcon-root, .MuiDivider-root) {
+    display: none;
+}
+
+.MuiPaper-root.MuiPopover-paper.palatina-under .MuiMenuItem-root:is(:hover, :active, .Mui-focusVisible, .Mui-selected) {
+    background-color: transparent;
+}
+
+.palatina-under .MuiListSubheader-root {
+    padding: var(--palatina-menu-padding);
+    font-size: 0.875rem;
+    line-height: 1.5;
+    background: none;
+}
+
 .dialog:not(.dialog-fullscreen, .actionsheet-fullscreen) :is(.formDialogHeader, .formDialogFooter) {
     background-color: transparent;
 }
@@ -126,4 +177,102 @@
 
 .palatina-menu-item:active {
     background-color: var(--jf-palette-action-hover);
+}
+
+.palatina-header-pill #app-user-menu .MuiPaper-root.MuiPopover-paper {
+    --palatina-menu-padding: 12px 16px 12px var(--palatina-side-gutter);
+
+    top: 0 !important;
+    left: 0 !important;
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    width: var(--palatina-side-shade);
+    height: 100%;
+    max-height: none !important;
+    padding: calc((var(--palatina-header-height, 48px) + var(--palatina-side-row)) / 2) 0 calc((var(--palatina-header-height, 48px) - var(--palatina-side-row)) / 2);
+    border: 0;
+    border-radius: 0;
+    background: linear-gradient(
+        to right,
+        rgb(var(--palatina-color-background-channel) / 95%) 0%,
+        rgb(var(--palatina-color-background-channel) / 95%) 6.2%,
+        rgb(var(--palatina-color-background-channel) / 95%) 12.5%,
+        rgb(var(--palatina-color-background-channel) / 94.8%) 18.8%,
+        rgb(var(--palatina-color-background-channel) / 94.3%) 25%,
+        rgb(var(--palatina-color-background-channel) / 93%) 31.2%,
+        rgb(var(--palatina-color-background-channel) / 90.3%) 37.5%,
+        rgb(var(--palatina-color-background-channel) / 85.6%) 43.8%,
+        rgb(var(--palatina-color-background-channel) / 78.5%) 50%,
+        rgb(var(--palatina-color-background-channel) / 68.7%) 56.2%,
+        rgb(var(--palatina-color-background-channel) / 56.4%) 62.5%,
+        rgb(var(--palatina-color-background-channel) / 42.4%) 68.8%,
+        rgb(var(--palatina-color-background-channel) / 28%) 75%,
+        rgb(var(--palatina-color-background-channel) / 15.2%) 81.2%,
+        rgb(var(--palatina-color-background-channel) / 5.7%) 87.5%,
+        rgb(var(--palatina-color-background-channel) / 0.9%) 93.8%,
+        transparent
+    );
+    pointer-events: none;
+    backdrop-filter: none;
+    opacity: 1 !important;
+    transform: none !important;
+    transition: opacity 0.3s cubic-bezier(0.2, 0, 0, 1) !important;
+}
+
+.palatina-header-pill #app-user-menu .MuiPaper-root.MuiPopover-paper[style*="opacity: 0"] {
+    opacity: 0 !important;
+    transition: opacity 0.3s cubic-bezier(0.4, 0, 1, 1) !important;
+}
+
+.palatina-header-pill #app-user-menu,
+.palatina-header-pill #app-user-menu .MuiBackdrop-root {
+    pointer-events: none;
+}
+
+.palatina-header-pill.palatina-side-mounted body {
+    overflow-y: visible !important;
+}
+
+#app-user-menu .MuiMenu-list {
+    display: flex;
+    flex-direction: column;
+}
+
+#app-user-menu .MuiMenu-list > [href^="#/userprofile"] {
+    order: -2;
+}
+
+#app-user-menu .MuiMenu-list > [href="#/dashboard"] {
+    order: -1;
+}
+
+#app-user-menu :is(.MuiDivider-root, [href="#/metadata"]) {
+    display: none;
+}
+
+.palatina-header-pill #app-user-menu .MuiMenu-list {
+    width: var(--palatina-side-panel);
+    pointer-events: auto;
+    flex: 1 0 auto;
+}
+
+.palatina-header-pill #app-user-menu .MuiMenu-list > * {
+    transition: opacity 0.25s cubic-bezier(0.2, 0, 0, 1) calc(var(--palatina-side-index, 0) * var(--palatina-side-step)), translate 0.25s cubic-bezier(0.2, 0, 0, 1) calc(var(--palatina-side-index, 0) * var(--palatina-side-step));
+}
+
+.palatina-header-pill #app-user-menu .MuiPaper-root.MuiPopover-paper[style*="opacity: 0"] .MuiMenu-list > * {
+    opacity: 0;
+    translate: calc(-1 * var(--palatina-side-nudge)) 0;
+    transition: opacity 0.2s cubic-bezier(0.4, 0, 1, 1), translate 0.2s cubic-bezier(0.4, 0, 1, 1);
+}
+
+.palatina-header-pill #app-user-menu .MuiMenu-list::before {
+    flex: 1 0 calc(var(--palatina-side-moved, 2) * var(--palatina-side-row));
+    order: -1;
+    content: "";
+}
+
+:is(.palatina-header-pill #app-user-menu .MuiListItemIcon-root, .MuiToolbar-root.palatina-header-nav > .MuiBox-root > :is([aria-controls="app-sync-play-menu"], [aria-controls="app-remote-play-menu"])) .MuiSvgIcon-root {
+    mask-position: calc(50% + (12 - var(--palatina-glyph-center, 12)) / 24 * var(--palatina-icon-scale, 1) * var(--palatina-icon-size)) center;
 }

@@ -1,0 +1,19 @@
+.palatina-connect .palatina-connect-error {
+    margin: -0.75rem 0 1.25rem;
+    color: var(--palatina-color-favorite);
+    font-size: 0.875rem;
+}
+
+.palatina-connect .palatina-connect-error:empty {
+    display: none;
+}
+
+.palatina-connect .button-submit {
+    margin: 0;
+}
+
+#quickConnectPreferencesPage > div {
+    box-sizing: border-box;
+    max-width: calc(26rem + 2 * var(--palatina-side-gutter));
+    margin-inline: auto;
+}

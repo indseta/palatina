@@ -9,11 +9,14 @@
 @import url("scrollers.css");
 @import url("scrollbar.css");
 @import url("home.css");
+@import url("favorites.css");
 @import url("spotlight.css");
 @import url("library.css");
 @import url("details.css");
 @import url("player.css");
 @import url("dialogs.css");
+@import url("popup.css");
+@import url("connect.css");
 @import url("fields.css");
 @import url("search.css");
 @import url("loading.css");

@@ -1,18 +1,76 @@
+@property --palatina-side-mix {
+    syntax: "<number>";
+    inherits: false;
+    initial-value: 0;
+}
+
 .MuiToolbar-root .MuiChip-root {
     display: none;
 }
 
 .MuiAppBar-root.MuiAppBar-positionFixed {
-    background-color: var(--palatina-color-glass);
-    background-image: none;
-    backdrop-filter: var(--palatina-glass-blur);
+    background: none;
+    box-shadow: none;
+}
+
+.MuiAppBar-root.MuiAppBar-positionFixed > .MuiToolbar-root:first-child::before {
+    position: absolute;
+    inset: 0 0 auto;
+    z-index: -1;
+    height: 175%;
+    background: linear-gradient(
+        rgb(var(--palatina-color-background-channel) / 75%) 0%,
+        rgb(var(--palatina-color-background-channel) / 55.4%) 19%,
+        rgb(var(--palatina-color-background-channel) / 40.6%) 34%,
+        rgb(var(--palatina-color-background-channel) / 28.6%) 47%,
+        rgb(var(--palatina-color-background-channel) / 20.9%) 56.5%,
+        rgb(var(--palatina-color-background-channel) / 14.6%) 65%,
+        rgb(var(--palatina-color-background-channel) / 9.4%) 73%,
+        rgb(var(--palatina-color-background-channel) / 5.6%) 80.2%,
+        rgb(var(--palatina-color-background-channel) / 3.1%) 86.1%,
+        rgb(var(--palatina-color-background-channel) / 1.6%) 91%,
+        rgb(var(--palatina-color-background-channel) / 0.6%) 95.2%,
+        rgb(var(--palatina-color-background-channel) / 0.1%) 98.2%,
+        transparent
+    );
+    pointer-events: none;
+    content: "";
+}
+
+.palatina-header-pill .MuiAppBar-root.MuiAppBar-positionFixed > .MuiToolbar-root:first-child::before {
+    mask-image: linear-gradient(
+        to right,
+        rgb(0 0 0 / calc(1 - var(--palatina-side-mix) * 0.95)) 0,
+        rgb(0 0 0 / calc(1 - var(--palatina-side-mix) * 0.95)) calc(var(--palatina-side-shade) * 0.0625),
+        rgb(0 0 0 / calc(1 - var(--palatina-side-mix) * 0.95)) calc(var(--palatina-side-shade) * 0.125),
+        rgb(0 0 0 / calc(1 - var(--palatina-side-mix) * 0.948)) calc(var(--palatina-side-shade) * 0.1875),
+        rgb(0 0 0 / calc(1 - var(--palatina-side-mix) * 0.943)) calc(var(--palatina-side-shade) * 0.25),
+        rgb(0 0 0 / calc(1 - var(--palatina-side-mix) * 0.93)) calc(var(--palatina-side-shade) * 0.3125),
+        rgb(0 0 0 / calc(1 - var(--palatina-side-mix) * 0.903)) calc(var(--palatina-side-shade) * 0.375),
+        rgb(0 0 0 / calc(1 - var(--palatina-side-mix) * 0.856)) calc(var(--palatina-side-shade) * 0.4375),
+        rgb(0 0 0 / calc(1 - var(--palatina-side-mix) * 0.785)) calc(var(--palatina-side-shade) * 0.5),
+        rgb(0 0 0 / calc(1 - var(--palatina-side-mix) * 0.687)) calc(var(--palatina-side-shade) * 0.5625),
+        rgb(0 0 0 / calc(1 - var(--palatina-side-mix) * 0.564)) calc(var(--palatina-side-shade) * 0.625),
+        rgb(0 0 0 / calc(1 - var(--palatina-side-mix) * 0.424)) calc(var(--palatina-side-shade) * 0.6875),
+        rgb(0 0 0 / calc(1 - var(--palatina-side-mix) * 0.28)) calc(var(--palatina-side-shade) * 0.75),
+        rgb(0 0 0 / calc(1 - var(--palatina-side-mix) * 0.152)) calc(var(--palatina-side-shade) * 0.8125),
+        rgb(0 0 0 / calc(1 - var(--palatina-side-mix) * 0.057)) calc(var(--palatina-side-shade) * 0.875),
+        rgb(0 0 0 / calc(1 - var(--palatina-side-mix) * 0.009)) calc(var(--palatina-side-shade) * 0.9375),
+        black var(--palatina-side-shade)
+    );
+    mask-size: 100% 100%;
+    mask-repeat: no-repeat;
+    transition: --palatina-side-mix 0.3s cubic-bezier(0.4, 0, 1, 1);
+}
+
+.palatina-header-pill.palatina-side-open .MuiAppBar-root.MuiAppBar-positionFixed > .MuiToolbar-root:first-child::before {
+    --palatina-side-mix: 1;
+
+    transition: --palatina-side-mix 0.3s cubic-bezier(0.2, 0, 0, 1);
 }
 
 .palatina-header-split .MuiAppBar-root.MuiAppBar-positionFixed {
     position: absolute;
-    background-color: transparent;
-    box-shadow: none;
-    backdrop-filter: none;
 }
 
 .palatina-header-split .MuiAppBar-root.MuiAppBar-positionFixed::before {
@@ -27,9 +85,60 @@
     right: 0;
     left: 0;
     z-index: 1;
+}
+
+.palatina-side-mounted .MuiAppBar-root.MuiAppBar-positionFixed {
+    z-index: 1301;
+}
+
+.palatina-side-mounted.palatina-header-split .MuiAppBar-root.MuiAppBar-positionFixed {
+    z-index: auto;
+}
+
+.palatina-side-mounted.palatina-header-split .MuiAppBar-root.MuiAppBar-positionFixed > .MuiToolbar-root:first-child {
+    z-index: 1301;
+}
+
+.palatina-side-mounted .MuiPopover-root:not(#app-user-menu) {
+    z-index: 1302;
+}
+
+.MuiToolbar-root.palatina-header-nav {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    column-gap: 1rem;
+    align-items: center;
+    min-height: var(--palatina-header-bar);
+}
+
+.palatina-header-nav > * {
+    grid-row: 1;
+}
+
+.palatina-header-nav > .MuiStack-root {
+    grid-column: 2;
+    min-width: 0;
+    padding: var(--palatina-pill-padding);
+    overflow-x: auto;
+    border: 1px solid var(--palatina-color-divider);
+    border-radius: var(--palatina-pill-radius);
     background-color: var(--palatina-color-glass);
-    box-shadow: var(--Paper-shadow);
+    scrollbar-width: none;
     backdrop-filter: var(--palatina-glass-blur);
+}
+
+.palatina-header-nav > .MuiStack-root::-webkit-scrollbar {
+    display: none;
+}
+
+.palatina-header-nav > .MuiBox-root {
+    grid-column: 3;
+    justify-self: end;
+}
+
+.palatina-header-nav > .MuiBox-root:last-child {
+    grid-column: 1;
+    justify-self: start;
 }
 
 .MuiPaper-root.MuiDrawer-paper {
@@ -37,4 +146,20 @@
     background-color: var(--palatina-color-glass);
     background-image: none;
     backdrop-filter: var(--palatina-glass-blur);
+}
+
+.palatina-header-pill.palatina-side-mounted .MuiAppBar-root.MuiAppBar-positionFixed,
+.palatina-side-mounted .MuiToolbar-root.palatina-header-nav,
+.palatina-side-mounted .MuiToolbar-root.palatina-header-nav > .MuiBox-root {
+    pointer-events: none;
+}
+
+.palatina-side-mounted .MuiToolbar-root.palatina-header-nav > .MuiStack-root {
+    pointer-events: auto;
+}
+
+@media (hover: none), (pointer: coarse), (pointer: none) {
+    .palatina-side-mounted .MuiToolbar-root.palatina-header-nav > .MuiBox-root > * {
+        pointer-events: auto;
+    }
 }

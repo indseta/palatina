@@ -616,6 +616,7 @@
 .material-icons.phonelink_lock,
 .MuiSvgIcon-root[data-testid="PhonelinkLockIcon"] {
     --palatina-icon: var(--palatina-svg-phone-lock-24-filled);
+    --palatina-glyph-center: 13;
     --palatina-icon-scale: 0.952;
 }
 

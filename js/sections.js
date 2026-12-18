@@ -6,18 +6,11 @@ import { added, genres, movies, newest, shows, watching } from "./queries.js";
 
 const wide = {
     shape: "overflowBackdrop",
-    thumb: true,
-    parent: true
+    thumb: true
 };
 const tall = {
     shape: "overflowPortrait",
-    thumb: false,
-    parent: false
-};
-const season = {
-    shape: "overflowPortrait",
-    thumb: false,
-    parent: true
+    thumb: false
 };
 const picks = 3;
 const memory = "palatina-empty-rows";
@@ -113,7 +106,7 @@ const rows = [
         open: fixed(newest)
     },
     {
-        card: season,
+        card: tall,
         title: "Latest Seasons",
         open: fixed(shows)
     },
@@ -148,7 +141,7 @@ function heading(title) {
     return "<span class=\"palatina-skeleton-heading\" data-palatina-frame><span class=\"palatina-skeleton palatina-skeleton-title\"></span></span>";
 }
 
-function frame(title, card) {
+export function frame(title, card) {
     return "<div class=\"sectionTitleContainer sectionTitleContainer-cards padded-left\"><h2 class=\"sectionTitle sectionTitle-cards\">" + heading(title) + "</h2></div><div is=\"emby-scroller\" class=\"padded-top-focusscale padded-bottom-focusscale\" data-centerfocus=\"true\"><div is=\"emby-itemscontainer\" class=\"itemsContainer scrollSlider focuscontainer-x\" data-monitor=\"videoplayback,markplayed\">" + placeholders(card, card.thumb ? 8 : 12) + "</div></div>";
 }
 
