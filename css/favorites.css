@@ -39,3 +39,17 @@
         opacity: 0;
     }
 }
+
+#favoritesTab.palatina-favorites-loading {
+    position: relative;
+}
+
+#favoritesTab.palatina-favorites-loading > .sections {
+    opacity: 0;
+}
+
+#favoritesTab > .palatina-favorites-skeleton {
+    position: absolute;
+    inset: 0 0 auto;
+    pointer-events: none;
+}

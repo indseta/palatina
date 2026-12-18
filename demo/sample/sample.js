@@ -22,6 +22,7 @@ let under = null;
 let leaving = null;
 let stopPlayer = () => null;
 let stopScrollers = () => null;
+let stopSpacer = () => null;
 let autoplay = false;
 let pending = null;
 let loading = null;
@@ -253,6 +254,20 @@ function openLayer(overlay, trigger) {
     return;
 }
 
+function spacer(root) {
+    const bar = root.querySelector(".MuiAppBar-root");
+    const gap = bar?.nextElementSibling;
+    if (!gap || gap.getAttribute("aria-hidden") !== "true") {
+        return () => null;
+    }
+    const observer = new ResizeObserver(() => {
+        gap.style.height = Math.ceil(bar.getBoundingClientRect().height) + "px";
+        return;
+    });
+    observer.observe(bar);
+    return () => observer.disconnect();
+}
+
 function begin(screen) {
     if (current !== screen) {
         return;
@@ -292,6 +307,8 @@ function show(name) {
     bindSliders(document.body);
     stopScrollers();
     stopScrollers = bindScrollers(document.body);
+    stopSpacer();
+    stopSpacer = spacer(document.body);
     window.scrollTo(0, 0);
     window.palatinaReady = true;
     const video = document.querySelector("video");

@@ -7,6 +7,10 @@
     display: none;
 }
 
+.sectionTitleTextButton > .sectionTitle {
+    margin-bottom: 0;
+}
+
 :is(a[href], button, select, [role="button"], [role="link"], [role="menuitem"], [role="option"], [role="tab"], .itemAction, .emby-input, .emby-textarea, .MuiInputBase-input):not(:disabled, .sectionTitleTextButton, .button-submit, .button-delete, .skip-button, .btnStartNow, .palatina-spotlight-play, .MuiButton-contained, .navMenuOption-selected, .cardText *) {
     color: var(--palatina-color-interactive);
 }
