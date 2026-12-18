@@ -101,8 +101,12 @@ function sync() {
 
 const watch = new MutationObserver(sync);
 
+function unfolded() {
+    return [...document.querySelectorAll("[data-palatina-under]")].find((root) => !root.classList.contains("MuiModal-hidden") && root.querySelector(".MuiPopover-paper:not([style*='opacity: 0'])"));
+}
+
 function collapse(event) {
-    const nested = [...document.querySelectorAll("[data-palatina-under]")].find((root) => !root.classList.contains("MuiModal-hidden") && root.querySelector(".MuiPopover-paper:not([style*='opacity: 0'])"));
+    const nested = unfolded();
     if (!nested || nested.contains(event.target)) {
         return;
     }
@@ -110,6 +114,17 @@ function collapse(event) {
         event.preventDefault();
         event.stopPropagation();
     }
+    nested.querySelector(".MuiBackdrop-root")?.click();
+    return;
+}
+
+function key(event) {
+    const nested = event.key === "Escape" ? unfolded() : null;
+    if (!nested) {
+        return;
+    }
+    event.preventDefault();
+    event.stopPropagation();
     nested.querySelector(".MuiBackdrop-root")?.click();
     return;
 }
@@ -134,5 +149,6 @@ export function start() {
     sync();
     new MutationObserver(sync).observe(document.body, { childList: true });
     window.addEventListener("click", click, true);
+    window.addEventListener("keydown", key, true);
     return;
 }
