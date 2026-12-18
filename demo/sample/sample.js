@@ -20,7 +20,6 @@ let current = null;
 let layer = null;
 let under = null;
 let leaving = null;
-let shadeBar = null;
 let stopPlayer = () => null;
 let stopScrollers = () => null;
 let stopSpacer = () => null;
@@ -327,10 +326,6 @@ function show(name) {
     document.body.setAttribute("style", screen.bodyStyle);
     theme.disabled = !screen.custom;
     document.body.replaceChildren(...parse(screen.html).childNodes);
-    if (shadeBar) {
-        shadeBar.hidden = screen.kind === "player";
-        document.body.append(shadeBar);
-    }
     linger();
     loadBackdrop(kept);
     loadImages(document.body);
@@ -493,7 +488,7 @@ function overlayFor(element) {
 function click(event) {
     const element = event.target;
     const prevented = event.defaultPrevented;
-    if (element.closest(".palatina-menu, .sample-shade")) {
+    if (element.closest(".palatina-menu")) {
         return;
     }
     const link = element.closest("[data-sample-href], a[href^='#']");
@@ -595,60 +590,6 @@ document.addEventListener("keydown", keydown);
 window.addEventListener("scroll", scrolled, { passive: true });
 window.addEventListener("resize", resized);
 window.addEventListener("hashchange", changed);
-const shadeEdges = [100, 95, 90, 85, 80];
-
-function newShade(u) {
-    const v = u ** 1.7;
-    return 1 - v * v * v * (v * (v * 6 - 15) + 10);
-}
-
-function shadeRules(step) {
-    const edge = shadeEdges[step] / 100;
-    const stops = Array.from({ length: 17 }, (_, index) => {
-        const u = index / 16;
-        return {
-            u: u,
-            a: newShade(u) * edge
-        };
-    });
-    const paper = stops.map(({ u, a }) => "rgb(var(--palatina-color-background-channel) / " + (a * 100).toFixed(1) + "%) " + (u * 100).toFixed(2) + "%").join(", ");
-    const mask = stops.map(({ u, a }) => "rgb(0 0 0 / calc(1 - var(--palatina-side-mix) * " + a.toFixed(3) + ")) calc(var(--palatina-side-shade) * " + u + ")").join(", ");
-    return "html[data-sample-shade].palatina-header-pill #app-user-menu .MuiPaper-root.MuiPopover-paper { background: linear-gradient(to right, " + paper + "); }\n"
-        + "html[data-sample-shade].palatina-header-pill .MuiAppBar-root.MuiAppBar-positionFixed > .MuiToolbar-root:first-child::before { mask-image: linear-gradient(to right, " + mask + "); }";
-}
-
-function shadeSwitch() {
-    if (handheld.matches) {
-        return;
-    }
-    const style = document.createElement("style");
-    document.head.append(style);
-    shadeBar = document.createElement("div");
-    shadeBar.className = "sample-shade";
-    shadeBar.append(...shadeEdges.map((edge, index) => {
-        const button = document.createElement("button");
-        button.type = "button";
-        button.textContent = edge + "%";
-        button.dataset.shade = String(index);
-        return button;
-    }));
-    const pick = (event) => {
-        const button = event.target.closest("button");
-        if (!button) {
-            return;
-        }
-        document.documentElement.dataset.sampleShade = button.dataset.shade;
-        style.textContent = shadeRules(Number(button.dataset.shade));
-        shadeBar.querySelectorAll("button").forEach((entry) => entry.setAttribute("aria-pressed", String(entry === button)));
-        return;
-    };
-    shadeBar.addEventListener("pointerover", pick);
-    shadeBar.addEventListener("click", pick);
-    pick({ target: shadeBar.children[2] });
-    return;
-}
-
-shadeSwitch();
 handheld.addEventListener("change", () => location.reload());
 trail.push(location.hash.slice(1) || data.start);
 show(trail[0]);
