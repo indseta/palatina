@@ -319,7 +319,7 @@ function answer(path, query, screens) {
         "UserItems/Resume": () => catalog.resume,
         "Shows/NextUp": () => [],
         "Items": () => items(query),
-        "Persons": () => searched(catalog.persons, query),
+        "Persons": () => (query.Filters === "IsFavorite" ? [] : searched(catalog.persons, query)),
         "Genres": genres
     };
     const found = children(path, query, screens) ?? (routes[path] ?? (() => []))();
