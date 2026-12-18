@@ -104,12 +104,7 @@
 
 .card > .cardBox > .cardText.palatina-caption-split > .palatina-caption-extra {
     flex: none;
-    color: var(--palatina-color-dim);
     mask-image: none;
-}
-
-.card > .cardBox > .cardText.palatina-caption-split > .palatina-caption-extra a[href] {
-    color: inherit;
 }
 
 .card:is([data-type="Movie"], [data-type="Series"], [data-type="Season"], [data-type="Episode"]):not(.palatina-captioned) > .cardBox > .cardText {
