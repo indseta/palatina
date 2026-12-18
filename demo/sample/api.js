@@ -42,6 +42,7 @@ function details(screen, id, serverId) {
     const logo = match(html, /class="detailLogo[^"]*" style="[^"]*background-image: url\(&quot;([^&]+)&quot;\)/);
     const info = [...html.matchAll(/<div class="mediaInfoItem">([^<]+)<\/div>/g)].map((entry) => entry[1]);
     const length = info.find((entry) => /^\d+[hm]/.test(entry));
+    const ended = match(info[0] ?? "", /^\d{4} - (\d{4})$/);
     art.set(id, { Backdrop: backdrop, Logo: logo });
     return {
         Id: id,
@@ -52,6 +53,7 @@ function details(screen, id, serverId) {
         IsFolder: screen.kind === "Series",
         ProductionYear: Number(match(info[0] ?? "", /^(\d{4})/)) || null,
         Status: /Present/.test(info[0] ?? "") ? "Continuing" : "Ended",
+        EndDate: ended ? new Date(Date.UTC(Number(ended), 6, 1)).toISOString() : null,
         RunTimeTicks: length ? ticks(length) : null,
         OfficialRating: match(html, /mediaInfoOfficialRating">([^<]+)</),
         Overview: text(match(html, /<p class="overview[^"]*"><bdi>([\s\S]*?)<\/bdi><\/p>/)),
@@ -257,7 +259,7 @@ function build(screens) {
         shows: order(section(home, "Recently Added in Shows"), series),
         episodes: listed,
         persons: persons,
-        all: new Map([...movies, ...series, ...parts].map((entry) => [entry.Id, entry]))
+        all: new Map([...listed, ...resume, ...movies, ...series, ...parts].map((entry) => [entry.Id, entry]))
     };
 }
 

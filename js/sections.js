@@ -6,18 +6,11 @@ import { added, genres, movies, newest, shows, watching } from "./queries.js";
 
 const wide = {
     shape: "overflowBackdrop",
-    thumb: true,
-    parent: true
+    thumb: true
 };
 const tall = {
     shape: "overflowPortrait",
-    thumb: false,
-    parent: false
-};
-const season = {
-    shape: "overflowPortrait",
-    thumb: false,
-    parent: true
+    thumb: false
 };
 const picks = 3;
 const memory = "palatina-empty-rows";
@@ -113,7 +106,7 @@ const rows = [
         open: fixed(newest)
     },
     {
-        card: season,
+        card: tall,
         title: "Latest Seasons",
         open: fixed(shows)
     },

@@ -11,8 +11,7 @@ const lists = [
 ];
 const shelf = {
     shape: "overflowPortrait",
-    thumb: false,
-    parent: false
+    thumb: false
 };
 const rows = 2;
 const patience = 4000;

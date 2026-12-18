@@ -81,8 +81,7 @@ function image(client, item, options) {
     return {
         url: url,
         blurhash: item.ImageBlurHashes?.[picked.type]?.[picked.tag],
-        cover: picked.type === "Primary" && Boolean(shaped) && Math.abs(shaped - aspect) / aspect <= 0.2,
-        titled: picked.type === "Thumb" && (item.Type !== "Episode" || picked.id !== item.Id)
+        cover: picked.type === "Primary" && Boolean(shaped) && Math.abs(shaped - aspect) / aspect <= 0.2
     };
 }
 
@@ -132,45 +131,31 @@ function link(target, text) {
     return "<a href=\"" + route(target.Id, target.ServerId) + "\" data-id=\"" + target.Id + "\" data-serverid=\"" + target.ServerId + "\" data-type=\"" + target.Type + "\" data-mediatype=\"undefined\" data-channelid=\"undefined\" data-isfolder=\"" + target.IsFolder + "\" class=\"itemAction textActionButton\" data-action=\"link\">" + label + "</a>";
 }
 
-function caption(item) {
-    const filler = "<div class=\"cardText cardTextCentered\">&nbsp;</div>";
-    if (item.Type !== "Episode") {
-        return filler + filler;
-    }
-    return "<div class=\"cardText cardTextCentered cardText-secondary\"><bdi>" + link({
+function own(item, text) {
+    return link({
         Id: item.Id,
         ServerId: item.ServerId,
         Type: item.Type,
         IsFolder: item.IsFolder
-    }, title(item)) + "</bdi></div>" + filler;
+    }, text);
 }
 
-function lines(item, options, titled) {
-    if (titled) {
-        return caption(item);
+function series(item) {
+    if (!item.SeriesId) {
+        return escape(item.SeriesName);
     }
-    const texts = [];
-    if (options.parent && (item.Type === "Episode" || item.Type === "Season") && item.SeriesName) {
-        texts.push(item.SeriesId ? link({
-            Id: item.SeriesId,
-            ServerId: item.ServerId,
-            Type: "Series",
-            IsFolder: true
-        }, item.SeriesName) : escape(item.SeriesName));
-    }
-    texts.push(link({
-        Id: item.Id,
+    return link({
+        Id: item.SeriesId,
         ServerId: item.ServerId,
-        Type: item.Type,
-        IsFolder: item.IsFolder
-    }, title(item, options.brief)));
-    if (!options.brief) {
-        texts.push(year(item));
-    }
-    const shown = texts.filter(Boolean).slice(0, 2);
-    const html = shown.map((text, index) => "<div class=\"cardText cardTextCentered " + (index ? "cardText-secondary" : "cardText-first") + "\"><bdi>" + text + "</bdi></div>");
-    const filler = Array.from({ length: 2 - shown.length }, () => "<div class=\"cardText cardTextCentered\">&nbsp;</div>");
-    return html.concat(filler).join("");
+        Type: "Series",
+        IsFolder: true
+    }, item.SeriesName);
+}
+
+export function caption(item, brief) {
+    const parented = (item.Type === "Episode" || item.Type === "Season") && Boolean(item.SeriesName);
+    const texts = parented ? [series(item), own(item, title(item, brief))] : [own(item, title(item, brief)), escape(year(item))];
+    return texts.map((text, index) => "<div class=\"cardText cardTextCentered " + (index ? "cardText-secondary" : "cardText-first") + "\"><bdi>" + (text || "&nbsp;") + "</bdi></div>").join("");
 }
 
 function markable(item) {
@@ -240,12 +225,12 @@ function card(client, item, index, options) {
     const mode = layout();
     const art = image(client, item, options);
     const icon = "<span class=\"cardImageIcon material-icons " + (icons[item.Type] ?? "folder") + "\" aria-hidden=\"true\"></span>";
-    const classes = ["card", options.shape + "Card", mode === "desktop" ? "card-hoverable" : "", mode === "tv" ? "show-focus" : "", "card-withuserdata"].filter(Boolean).join(" ");
+    const classes = ["card", options.shape + "Card", mode === "desktop" ? "card-hoverable" : "", mode === "tv" ? "show-focus" : "", "card-withuserdata", "palatina-captioned"].filter(Boolean).join(" ");
     const label = " aria-label=\"" + escape(item.Name) + "\" role=\"img\"";
     const open = "<a href=\"" + route(item.Id, item.ServerId) + "\" data-action=\"link\" class=\"cardImageContainer" + (art?.cover ? " coveredImage" : "") + (art ? "" : " " + tint(item.Name)) + " cardContent itemAction" + (art ? " lazy\" data-src=\"" + art.url + "\"" + (art.blurhash ? " data-blurhash=\"" + art.blurhash + "\"" : "") : "\"") + label + ">";
     const inner = indicators(item) + (art ? "" : icon) + footer(item);
     const overlay = (mode === "mobile" ? corner(item) : "") + (mode === "desktop" ? hover(item) : "");
-    return "<div" + attributes(item, String(index)) + " class=\"" + classes + "\"><div class=\"cardBox cardBox-bottompadded\"><div class=\"cardScalable\"><div class=\"cardPadder cardPadder-" + options.shape + "\">" + (art ? icon : "") + "</div>" + open + inner + "</a>" + overlay + "</div>" + lines(item, options, Boolean(art?.titled)) + "</div></div>";
+    return "<div" + attributes(item, String(index)) + " class=\"" + classes + "\"><div class=\"cardBox cardBox-bottompadded\"><div class=\"cardScalable\"><div class=\"cardPadder cardPadder-" + options.shape + "\">" + (art ? icon : "") + "</div>" + open + inner + "</a>" + overlay + "</div>" + caption(item, options.brief) + "</div></div>";
 }
 
 export function placeholders(options, count) {

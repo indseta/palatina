@@ -155,7 +155,7 @@ export function reveal(cover, part, contents, done) {
 }
 
 function captions(image) {
-    const box = image.closest(".card:is(.overflowBackdropCard, .backdropCard) > .cardBox");
+    const box = image.closest(".card.palatina-captioned > .cardBox");
     return box ? [...box.querySelectorAll(":scope > .cardText")] : [];
 }
 
@@ -190,7 +190,7 @@ function faded(event) {
     }
     const wrapper = event.target.parentNode;
     if (loaded(wrapper) && !wrapper.classList.contains("palatina-shown") && !wrapper.classList.contains("palatina-handing")) {
-        reveal(wrapper, "::before", [], () => wrapper.classList.add("palatina-shown"));
+        reveal(wrapper, "::before", captions(wrapper), () => wrapper.classList.add("palatina-shown"));
     }
     return;
 }

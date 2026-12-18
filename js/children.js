@@ -9,7 +9,6 @@ const kinds = {
         card: {
             shape: "overflowPortrait",
             thumb: false,
-            parent: false,
             brief: true
         },
         fetch: (client, item) => seasons(client, item.Id)
@@ -18,7 +17,6 @@ const kinds = {
         card: {
             shape: "overflowBackdrop",
             thumb: false,
-            parent: false,
             brief: true
         },
         fetch: (client, item) => episodes(client, item.SeriesId, item.Id)
