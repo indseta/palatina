@@ -24,15 +24,11 @@
     padding-left: calc(1em + var(--palatina-icon-size));
 }
 
-.dialogContainer.palatina-search {
-    align-items: flex-start;
-    padding-top: max(var(--palatina-side-gutter), 12vh);
-}
-
 .palatina-search > .palatina-popup-dialog {
     display: flex;
     flex-direction: column;
     width: min(36rem, 100%);
+    height: min(46rem, 100%);
     padding: 1.5rem 2rem 0;
 }
 
@@ -54,7 +50,7 @@
 }
 
 .palatina-search-results {
-    flex: 0 1 auto;
+    flex: 1 1 auto;
     min-height: 0;
     margin-inline: -2rem;
     padding: 0 2rem 1.5rem;
