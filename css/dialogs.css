@@ -47,6 +47,7 @@
     box-shadow: none;
     backdrop-filter: none;
     opacity: 1 !important;
+    pointer-events: auto;
     transform: none !important;
     transition: opacity 0.25s cubic-bezier(0.2, 0, 0, 1) !important;
 }
@@ -54,6 +55,11 @@
 .MuiPaper-root.MuiPopover-paper.palatina-under[style*="opacity: 0"] {
     opacity: 0 !important;
     transition: opacity 0.2s cubic-bezier(0.4, 0, 1, 1) !important;
+}
+
+[data-palatina-under],
+[data-palatina-under] > .MuiBackdrop-root {
+    pointer-events: none;
 }
 
 .palatina-under .MuiMenu-list {

@@ -101,10 +101,22 @@ function sync() {
 
 const watch = new MutationObserver(sync);
 
+function collapse(event) {
+    const nested = [...document.querySelectorAll("[data-palatina-under]")].find((root) => !root.classList.contains("MuiModal-hidden") && root.querySelector(".MuiPopover-paper:not([style*='opacity: 0'])"));
+    if (!nested || nested.contains(event.target)) {
+        return;
+    }
+    if (event.target.closest?.(`[aria-controls='${nested.id}']`)) {
+        event.preventDefault();
+        event.stopPropagation();
+    }
+    nested.querySelector(".MuiBackdrop-root")?.click();
+    return;
+}
+
 function click(event) {
-    const list = state.root?.querySelector(".MuiMenu-list");
-    if (list && event.target.matches?.(".MuiPopover-root:not(#app-user-menu):has(.palatina-under) > .MuiBackdrop-root") && event.clientX > list.getBoundingClientRect().right) {
-        close();
+    collapse(event);
+    if (event.cancelBubble) {
         return;
     }
     if (!document.documentElement.classList.contains("palatina-side-mounted") || event.target.closest?.(kept) !== null) {

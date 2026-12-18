@@ -5,12 +5,15 @@ const rows = ".palatina-side-open .palatina-header-nav > .MuiBox-root > :is([ari
 
 function under(menu, anchor) {
     const rect = anchor.getBoundingClientRect();
-    const rows = [...document.querySelectorAll("#app-user-menu .MuiMenu-list > *")].map((element) => element.getBoundingClientRect()).filter((box) => box.height > 0 && box.top >= rect.bottom);
+    const lead = anchor.previousElementSibling?.matches("[aria-controls='app-sync-play-menu']") ? anchor.previousElementSibling : null;
+    const base = lead ? lead.getBoundingClientRect().bottom + rect.height : rect.bottom;
+    const rows = [...document.querySelectorAll("#app-user-menu .MuiMenu-list > *")].map((element) => element.getBoundingClientRect()).filter((box) => box.height > 0 && box.top >= base);
     const floor = Math.min(window.innerHeight - edge, ...rows.map((box) => box.top));
     menu.style.setProperty("--palatina-menu-left", "0px");
-    menu.style.setProperty("--palatina-menu-top", rect.bottom + "px");
-    menu.style.setProperty("--palatina-menu-height", Math.max(0, floor - rect.bottom) + "px");
+    menu.style.setProperty("--palatina-menu-top", lead ? `calc(${base}px + var(--palatina-side-push, 0px))` : base + "px");
+    menu.style.setProperty("--palatina-menu-height", Math.max(0, floor - base) + "px");
     menu.classList.add("palatina-placed", "palatina-under");
+    menu.closest(".MuiPopover-root")?.setAttribute("data-palatina-under", "");
     return;
 }
 
@@ -20,6 +23,7 @@ export function place(menu, anchor) {
         return;
     }
     menu.classList.remove("palatina-under");
+    menu.closest(".MuiPopover-root")?.removeAttribute("data-palatina-under");
     const rect = anchor.getBoundingClientRect();
     const side = Math.max(edge, window.innerWidth * gutter);
     const below = window.innerHeight - rect.bottom - gap - edge;
