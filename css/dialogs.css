@@ -36,6 +36,10 @@
     max-height: var(--palatina-menu-height) !important;
 }
 
+.palatina-beside {
+    transform-origin: 0 var(--palatina-menu-origin) !important;
+}
+
 .dialog:not(.dialog-fullscreen, .actionsheet-fullscreen) :is(.formDialogHeader, .formDialogFooter) {
     background-color: transparent;
 }
