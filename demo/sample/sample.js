@@ -19,6 +19,7 @@ let classes = [];
 let current = null;
 let layer = null;
 let under = null;
+let leaving = null;
 let stopPlayer = () => null;
 let stopScrollers = () => null;
 let autoplay = false;
@@ -73,9 +74,36 @@ function target(hash) {
     return near[0] ?? (path === "" ? "home" : null);
 }
 
+function side(nodes) {
+    if (!document.documentElement.classList.contains("palatina-header-pill")) {
+        return null;
+    }
+    return nodes.map((node) => node.matches("#app-user-menu") ? node.querySelector(".MuiPopover-paper") : null).find(Boolean) ?? null;
+}
+
+function flush() {
+    if (leaving) {
+        clearTimeout(leaving.timer);
+        leaving.nodes.forEach((node) => node.remove());
+        leaving = null;
+    }
+    return;
+}
+
 function closeLayer() {
     if (layer) {
-        layer.nodes.forEach((node) => node.remove());
+        const paper = side(layer.nodes);
+        if (paper) {
+            flush();
+            paper.style.opacity = "0";
+            layer.nodes.forEach((node) => node.style.setProperty("pointer-events", "none"));
+            leaving = {
+                nodes: layer.nodes,
+                timer: setTimeout(flush, 300)
+            };
+        } else {
+            layer.nodes.forEach((node) => node.remove());
+        }
         layer.undo.forEach(([element, name, value]) => (value === null ? element.removeAttribute(name) : element.setAttribute(name, value)));
         layer = under;
         under = null;
@@ -166,12 +194,21 @@ function openLayer(overlay, trigger) {
         layer = null;
     }
     const nodes = overlay.nodes.map(parse);
+    const panel = side(nodes);
+    if (panel) {
+        flush();
+        panel.style.opacity = "0";
+    }
     const papers = overlay.anchor ? nodes.flatMap((node) => [...node.querySelectorAll(".MuiPopover-paper, .MuiMenu-paper")]).map((paper) => anchoring(paper, overlay.anchor)) : [];
     nodes.forEach((node) => {
         document.body.append(node);
         return;
     });
     papers.forEach((entry) => place(entry, trigger));
+    if (panel) {
+        panel.getBoundingClientRect();
+        panel.style.opacity = "1";
+    }
     nodes.forEach((node) => node.querySelectorAll(".actionSheet[style*='position: fixed']").forEach((sheet) => placeSheet(sheet, trigger)));
     if (overlay.follow) {
         const label = trigger.textContent.trim();

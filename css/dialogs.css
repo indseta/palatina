@@ -139,21 +139,18 @@
     width: calc(var(--palatina-side-gutter) + var(--palatina-side-width));
     height: 100%;
     max-height: none !important;
-    padding-top: calc(var(--palatina-header-height, 48px) + 2 * var(--palatina-side-row));
+    padding-top: calc(var(--palatina-header-height, 48px) + 8px);
     border: 0;
     border-inline-end: 1px solid var(--palatina-color-divider);
     border-radius: 0;
     opacity: 1 !important;
     transform: none !important;
-    transition: translate 0.3s cubic-bezier(0.4, 0, 1, 1) !important;
+    transition: translate 0.3s cubic-bezier(0.2, 0, 0, 1) !important;
 }
 
 .palatina-header-pill #app-user-menu .MuiPaper-root.MuiPopover-paper[style*="opacity: 0"] {
     translate: -100% 0;
-}
-
-.palatina-header-pill #app-user-menu:not(.MuiModal-hidden) .MuiPaper-root.MuiPopover-paper {
-    animation: palatina-side-in 0.3s cubic-bezier(0.2, 0, 0, 1);
+    transition: translate 0.3s cubic-bezier(0.4, 0, 1, 1) !important;
 }
 
 .palatina-header-pill #app-user-menu .MuiMenu-list {
@@ -162,16 +159,23 @@
     flex-direction: column;
 }
 
-.palatina-header-pill #app-user-menu .MuiMenu-list > :first-child {
-    margin-top: auto;
+.palatina-header-pill #app-user-menu .MuiMenu-list::before {
+    flex: 1 0 auto;
+    content: "";
+}
+
+.palatina-header-pill #app-user-menu .MuiMenu-list > :is([href^="#/userprofile"], [href="#/mypreferencesmenu"]) {
+    order: -1;
+}
+
+.palatina-header-pill #app-user-menu .MuiMenu-list > [href="#/mypreferencesmenu"] {
+    margin-top: calc(var(--palatina-side-moved, 2) * var(--palatina-side-row));
+}
+
+.palatina-header-pill #app-user-menu .MuiMenu-list > [href="#/mypreferencesmenu"] + .MuiDivider-root {
+    display: none;
 }
 
 :is(.palatina-header-pill #app-user-menu .MuiListItemIcon-root, .MuiToolbar-root.palatina-header-nav > .MuiBox-root > :is([aria-controls="app-sync-play-menu"], [aria-controls="app-remote-play-menu"])) .MuiSvgIcon-root {
     mask-position: calc(var(--palatina-glyph-left, 0) / -24 * var(--palatina-icon-scale, 1) * 1em) center;
-}
-
-@keyframes palatina-side-in {
-    from {
-        translate: -100% 0;
-    }
 }

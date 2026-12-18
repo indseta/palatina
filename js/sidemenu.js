@@ -25,6 +25,7 @@ function sync() {
     const html = document.documentElement;
     html.classList.toggle("palatina-side-mounted", mounted);
     html.classList.toggle("palatina-side-open", mounted && !/opacity: 0(;|$)/.test(paper?.getAttribute("style") ?? ""));
+    html.style.setProperty("--palatina-side-moved", String(document.querySelectorAll(`.palatina-header-nav > .MuiBox-root > :is(${moved})`).length));
     return;
 }
 
