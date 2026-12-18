@@ -105,6 +105,8 @@
 
 .MuiToolbar-root.palatina-header-nav {
     display: grid;
+    padding-right: max(env(safe-area-inset-right), var(--palatina-header-edge));
+    padding-left: var(--palatina-side-edge);
     grid-template-columns: 1fr auto 1fr;
     column-gap: 1rem;
     align-items: center;

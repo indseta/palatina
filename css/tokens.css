@@ -28,7 +28,9 @@
     --palatina-header-bar: 4rem;
     --palatina-pill-radius: 999px;
     --palatina-pill-padding: 3px;
+    --palatina-header-edge: calc(var(--palatina-header-bar) / 2 - var(--palatina-header-icon) / 2);
     --palatina-side-gutter: max(env(safe-area-inset-left), 3.3vw);
+    --palatina-side-edge: max(env(safe-area-inset-left), var(--palatina-header-edge));
     --palatina-side-width: 13rem;
     --palatina-side-row: calc(0.875rem * 1.5 + 24px);
     --palatina-side-panel: calc(var(--palatina-side-gutter) + var(--palatina-side-width));
