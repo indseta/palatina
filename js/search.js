@@ -1,4 +1,4 @@
-import { escape } from "./cards.js";
+import { escape, source } from "./cards.js";
 import { english } from "./language.js";
 import { close, intercept, popup } from "./popup.js";
 
@@ -61,7 +61,7 @@ function shared(client, area) {
         userId: client.getCurrentUserId(),
         Fields: "PrimaryImageAspectRatio",
         ImageTypeLimit: 1,
-        EnableImageTypes: "Primary",
+        EnableImageTypes: "Primary,Backdrop,Thumb",
         EnableTotalRecordCount: false
     };
     if (area.parentId) {
@@ -115,19 +115,17 @@ function suggest(client, area) {
 }
 
 function picture(client, item) {
-    const own = item.ImageTags?.Primary;
-    const id = own ? item.Id : item.SeriesId;
-    const tag = own ?? item.SeriesPrimaryImageTag;
-    if (!id || !tag) {
+    const picked = source(item, false);
+    if (!picked) {
         return "";
     }
     const ratio = window.devicePixelRatio || 1;
-    return client.getImageUrl(id, {
-        type: "Primary",
+    return client.getImageUrl(picked.id, {
+        type: picked.type,
         fillHeight: Math.ceil(60 * ratio),
         fillWidth: Math.ceil(40 * ratio),
         quality: 96,
-        tag: tag
+        tag: picked.tag
     });
 }
 

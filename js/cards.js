@@ -36,7 +36,7 @@ function share(shape) {
     return screen * (screen >= 760 ? 0.23 : 0.42);
 }
 
-function source(item, thumb) {
+export function source(item, thumb) {
     const candidates = thumb ? [
         [item.ImageTags?.Thumb, item.Id, "Thumb"],
         [item.SeriesThumbImageTag, item.SeriesId, "Thumb"],
