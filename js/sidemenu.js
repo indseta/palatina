@@ -38,6 +38,7 @@ function sync() {
             watch.observe(root, {
                 attributes: true,
                 attributeFilter: ["class", "style"],
+                childList: true,
                 subtree: true
             });
         }
