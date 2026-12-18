@@ -1,8 +1,8 @@
 import { escape } from "./cards.js";
 import { english } from "./language.js";
+import { intercept, opened, popup } from "./popup.js";
 
 const links = "a[href^='#/quickconnect']";
-const leaving = 200;
 const copy = {
     title: "Quick Connect",
     text: "To sign in with Quick Connect, select the 'Quick Connect' button on the device you are logging in from and enter the displayed code below.",
@@ -14,10 +14,7 @@ const copy = {
     unknown: "Unknown Quick Connect code",
     invalid: "Invalid Quick Connect code"
 };
-const state = {
-    nodes: null,
-    busy: false
-};
+const state = { busy: false };
 
 function people(client) {
     return client.getCurrentUser().then((user) => {
@@ -46,15 +43,15 @@ function choice(user, list) {
 }
 
 function markup(user, list) {
-    return "<button type=\"button\" class=\"paper-icon-button-light palatina-connect-close\" title=\"" + copy.close + "\" aria-label=\"" + copy.close + "\"><span class=\"material-icons close\" aria-hidden=\"true\"></span></button>"
-        + "<form class=\"palatina-connect-form\" novalidate><h2 class=\"palatina-connect-title\" id=\"palatinaConnectTitle\">" + copy.title + "</h2><p class=\"palatina-connect-text\">" + copy.text + "</p>" + choice(user, list)
+    return "<button type=\"button\" class=\"paper-icon-button-light palatina-popup-close\" title=\"" + copy.close + "\" aria-label=\"" + copy.close + "\"><span class=\"material-icons close\" aria-hidden=\"true\"></span></button>"
+        + "<form class=\"palatina-connect-form\" novalidate><h2 class=\"palatina-popup-title\">" + copy.title + "</h2><p class=\"palatina-popup-text\">" + copy.text + "</p>" + choice(user, list)
         + "<div class=\"inputContainer\"><label for=\"palatinaConnectCode\" class=\"inputLabel inputLabelUnfocused\">" + copy.code + "</label><input id=\"palatinaConnectCode\" class=\"emby-input\" type=\"text\" inputmode=\"numeric\" pattern=\"[0-9\\s]*\" minlength=\"6\" required autocomplete=\"off\"></div>"
         + "<p class=\"palatina-connect-error\" role=\"alert\"></p><button class=\"emby-button raised button-submit block\" type=\"submit\"><span>" + copy.submit + "</span></button></form>";
 }
 
 function done(dialog) {
     const form = dialog.querySelector(".palatina-connect-form");
-    form.innerHTML = "<h2 class=\"palatina-connect-title\" id=\"palatinaConnectTitle\">" + copy.title + "</h2><p class=\"palatina-connect-text\">" + copy.done + "</p><button class=\"emby-button raised button-submit block\" type=\"button\" data-palatina-close><span>" + copy.close + "</span></button>";
+    form.innerHTML = "<h2 class=\"palatina-popup-title\">" + copy.title + "</h2><p class=\"palatina-popup-text\">" + copy.done + "</p><button class=\"emby-button raised button-submit block\" type=\"button\" data-palatina-close><span>" + copy.close + "</span></button>";
     form.querySelector("button").focus();
     return;
 }
@@ -96,71 +93,17 @@ function submit(event) {
     return;
 }
 
-function close() {
-    const nodes = state.nodes;
-    if (!nodes) {
-        return;
-    }
-    state.nodes = null;
-    document.removeEventListener("keydown", key, true);
-    nodes.backdrop.classList.remove("dialogBackdropOpened");
-    nodes.container.classList.add("palatina-connect-leaving");
-    setTimeout(() => {
-        nodes.backdrop.remove();
-        nodes.container.remove();
-        return;
-    }, leaving);
-    return;
-}
-
-function key(event) {
-    if (event.key === "Escape" && !document.querySelector(".palatina-menu")) {
-        event.preventDefault();
-        event.stopPropagation();
-        close();
-    }
-    return;
-}
-
-function pressed(event) {
-    if (!event.target.closest(".dialog") || event.target.closest(".palatina-connect-close, [data-palatina-close]")) {
-        close();
-    }
-    return;
-}
-
 function show(user, list) {
-    const backdrop = document.createElement("div");
-    const container = document.createElement("div");
-    const dialog = document.createElement("div");
-    backdrop.className = "dialogBackdrop palatina-connect-backdrop";
-    container.className = "dialogContainer palatina-connect";
-    dialog.className = "dialog palatina-connect-dialog";
-    dialog.setAttribute("role", "dialog");
-    dialog.setAttribute("aria-modal", "true");
-    dialog.setAttribute("aria-labelledby", "palatinaConnectTitle");
-    dialog.innerHTML = markup(user, list);
-    container.append(dialog);
-    document.body.append(backdrop, container);
-    state.nodes = {
-        backdrop: backdrop,
-        container: container
-    };
+    const dialog = popup("connect", copy.title, markup(user, list));
+    dialog.classList.add("palatina-popup-scroll");
     dialog.querySelector("form").addEventListener("submit", submit);
-    container.addEventListener("click", pressed);
-    container.addEventListener("wheel", (event) => event.preventDefault(), { passive: false });
-    document.addEventListener("keydown", key, true);
-    requestAnimationFrame(() => {
-        backdrop.classList.add("dialogBackdropOpened");
-        return;
-    });
     dialog.querySelector("#palatinaConnectCode").focus({ preventScroll: true });
     return;
 }
 
 function open() {
     const client = window.ApiClient;
-    if (state.nodes || state.busy) {
+    if (opened() || state.busy) {
         return;
     }
     state.busy = true;
@@ -176,13 +119,8 @@ function open() {
 }
 
 function click(event) {
-    const link = event.target.closest?.(links);
-    if (!link || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || !english() || !window.ApiClient) {
+    if (!english() || !intercept(event, links)) {
         return;
-    }
-    event.preventDefault();
-    if (!link.closest(".MuiPopover-root")) {
-        event.stopPropagation();
     }
     open();
     return;

@@ -229,6 +229,21 @@ function build(screens) {
     const movies = titles.filter((entry) => entry.Type === "Movie").map((entry) => found.get(entry.Id));
     const series = titles.filter((entry) => entry.Type === "Series");
     const parts = seasons(screens, found, serverId);
+    const shows = new Map(series.map((entry) => [entry.Id, entry]));
+    const listed = parts.flatMap((part) => episodes(screens, part.Id)).map((entry) => ({
+        ...entry,
+        ProductionYear: shows.get(entry.SeriesId)?.ProductionYear,
+        SeriesPrimaryImageTag: posters.has(entry.SeriesId) ? "sample" : undefined
+    }));
+    const persons = Object.values(screens).filter((screen) => screen.kind === "Person").map((screen) => {
+        const entry = details(screen, params(screen.hash).id, serverId);
+        const url = match(screen.html, /class="cardImageContainer coveredImage[^"]*" style="[^"]*background-image: url\(&quot;([^&]+)&quot;\)/);
+        if (url) {
+            posters.set(entry.Id, url);
+            entry.ImageTags.Primary = "sample";
+        }
+        return entry;
+    });
     const order = (cards, list) => {
         const ids = cards.map((card) => card.dataset.id);
         return [...list].sort((a, b) => (ids.includes(a.Id) ? ids.indexOf(a.Id) : ids.length) - (ids.includes(b.Id) ? ids.indexOf(b.Id) : ids.length));
@@ -240,6 +255,8 @@ function build(screens) {
         seasons: parts,
         added: order(section(home, "Recently Added in Movies"), movies),
         shows: order(section(home, "Recently Added in Shows"), series),
+        episodes: listed,
+        persons: persons,
         all: new Map([...movies, ...series, ...parts].map((entry) => [entry.Id, entry]))
     };
 }
@@ -252,11 +269,22 @@ function newest(list) {
     return [...list].sort((a, b) => (b.ProductionYear ?? 0) - (a.ProductionYear ?? 0));
 }
 
+function searched(list, query) {
+    const term = String(query.SearchTerm ?? "").toLowerCase();
+    return list.filter((entry) => (entry.Name ?? "").toLowerCase().includes(term));
+}
+
 function items(query) {
     const types = (query.IncludeItemTypes ?? "Movie,Series").split(",");
     const sort = query.SortBy ?? "";
     if (query.Filters === "IsFavorite") {
         return [];
+    }
+    if (query.SearchTerm) {
+        return searched([...catalog.movies, ...catalog.series, ...catalog.episodes], query).filter((entry) => types.includes(entry.Type));
+    }
+    if (sort.endsWith("Random") && types.includes("Series") && types.includes("Movie")) {
+        return shuffle([...catalog.movies, ...catalog.series]);
     }
     if (query.Ids) {
         return query.Ids.split(",").map((id) => catalog.all.get(id)).filter(Boolean);
@@ -291,6 +319,7 @@ function answer(path, query, screens) {
         "UserItems/Resume": () => catalog.resume,
         "Shows/NextUp": () => [],
         "Items": () => items(query),
+        "Persons": () => searched(catalog.persons, query),
         "Genres": genres
     };
     const found = children(path, query, screens) ?? (routes[path] ?? (() => []))();

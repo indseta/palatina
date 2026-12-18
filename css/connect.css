@@ -1,67 +1,14 @@
-.dialogContainer.palatina-connect {
-    box-sizing: border-box;
-    padding: var(--palatina-side-gutter);
-}
-
-.palatina-connect > .palatina-connect-dialog {
-    position: relative;
-    box-sizing: border-box;
-    width: min(26rem, 100%);
-    max-height: 100%;
-    padding: 2rem;
-    overflow-y: auto;
-    box-shadow: none;
-    animation: palatina-connect-in 0.25s cubic-bezier(0.2, 0, 0, 1);
-}
-
-.palatina-connect.palatina-connect-leaving > .palatina-connect-dialog {
-    opacity: 0;
-    scale: 0.98;
-    transition: opacity 0.2s cubic-bezier(0.4, 0, 1, 1), scale 0.2s cubic-bezier(0.4, 0, 1, 1);
-}
-
-.palatina-connect.palatina-connect-leaving {
-    pointer-events: none;
-}
-
-@keyframes palatina-connect-in {
-    from {
-        opacity: 0;
-        scale: 0.98;
-    }
-}
-
-.palatina-connect-dialog .palatina-connect-close {
-    position: absolute;
-    top: 0.75rem;
-    right: 0.75rem;
-}
-
-.palatina-connect-dialog .palatina-connect-title {
-    margin: 0 0 0.75rem;
-    color: var(--palatina-color-text);
-    font-size: 1.5rem;
-    font-weight: 700;
-}
-
-.palatina-connect-dialog .palatina-connect-text {
-    margin: 0 0 1.75rem;
-    color: var(--palatina-color-muted);
-    font-size: 0.9375rem;
-    line-height: 1.45;
-}
-
-.palatina-connect-dialog .palatina-connect-error {
+.palatina-connect .palatina-connect-error {
     margin: -0.75rem 0 1.25rem;
     color: var(--palatina-color-favorite);
     font-size: 0.875rem;
 }
 
-.palatina-connect-dialog .palatina-connect-error:empty {
+.palatina-connect .palatina-connect-error:empty {
     display: none;
 }
 
-.palatina-connect-dialog .button-submit {
+.palatina-connect .button-submit {
     margin: 0;
 }
 
