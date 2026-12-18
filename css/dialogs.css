@@ -76,7 +76,7 @@
     display: none;
 }
 
-.palatina-under .MuiMenuItem-root:is(:hover, :active, .Mui-focusVisible, .Mui-selected) {
+.MuiPaper-root.MuiPopover-paper.palatina-under .MuiMenuItem-root:is(:hover, :active, .Mui-focusVisible, .Mui-selected) {
     background-color: transparent;
 }
 
