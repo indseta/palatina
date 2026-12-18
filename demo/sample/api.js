@@ -255,6 +255,9 @@ function newest(list) {
 function items(query) {
     const types = (query.IncludeItemTypes ?? "Movie,Series").split(",");
     const sort = query.SortBy ?? "";
+    if (query.Filters === "IsFavorite") {
+        return [];
+    }
     if (query.Ids) {
         return query.Ids.split(",").map((id) => catalog.all.get(id)).filter(Boolean);
     }
