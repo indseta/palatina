@@ -139,7 +139,7 @@
     width: calc(var(--palatina-side-gutter) + var(--palatina-side-width));
     height: 100%;
     max-height: none !important;
-    padding: calc(var(--palatina-header-height, 48px) + 8px) 0 8px;
+    padding: calc((var(--palatina-header-height, 48px) + var(--palatina-side-row)) / 2) 0 calc((var(--palatina-header-height, 48px) - var(--palatina-side-row)) / 2);
     border: 0;
     border-inline-end: 1px solid var(--palatina-color-divider);
     border-radius: 0;
@@ -160,19 +160,20 @@
 }
 
 .palatina-header-pill #app-user-menu .MuiMenu-list::before {
-    flex: 1 0 auto;
+    flex: 1 0 calc(var(--palatina-side-moved, 2) * var(--palatina-side-row));
+    order: -1;
     content: "";
 }
 
-.palatina-header-pill #app-user-menu .MuiMenu-list > :is([href^="#/userprofile"], [href="#/mypreferencesmenu"]) {
+.palatina-header-pill #app-user-menu .MuiMenu-list > [href^="#/userprofile"] {
+    order: -2;
+}
+
+.palatina-header-pill #app-user-menu .MuiMenu-list > [href="#/dashboard"] {
     order: -1;
 }
 
-.palatina-header-pill #app-user-menu .MuiMenu-list > [href="#/mypreferencesmenu"] {
-    margin-top: calc(var(--palatina-side-moved, 2) * var(--palatina-side-row));
-}
-
-.palatina-header-pill #app-user-menu .MuiDivider-root {
+.palatina-header-pill #app-user-menu :is(.MuiDivider-root, [href="#/metadata"]) {
     display: none;
 }
 
