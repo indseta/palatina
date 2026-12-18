@@ -36,12 +36,49 @@
     max-height: var(--palatina-menu-height) !important;
 }
 
-.palatina-under {
-    transform-origin: 0 0 !important;
+.MuiPaper-root.MuiPopover-paper.palatina-under {
+    --palatina-menu-padding: 12px 16px 12px calc(var(--palatina-side-gutter) + var(--palatina-icon-size) + var(--palatina-menu-icon-gap));
+
+    width: var(--palatina-side-panel);
+    min-width: 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+    backdrop-filter: none;
+    opacity: 1 !important;
+    transform: none !important;
+    transition: opacity 0.25s cubic-bezier(0.2, 0, 0, 1) !important;
 }
 
-.palatina-under .MuiListItemIcon-root .MuiSvgIcon-root {
-    mask-position: calc(var(--palatina-glyph-left, 2) / -24 * var(--palatina-icon-scale, 1) * 1em) center;
+.MuiPaper-root.MuiPopover-paper.palatina-under[style*="opacity: 0"] {
+    opacity: 0 !important;
+    transition: opacity 0.2s cubic-bezier(0.4, 0, 1, 1) !important;
+}
+
+.palatina-under .MuiMenu-list {
+    translate: 0 0;
+    transition: translate 0.25s cubic-bezier(0.2, 0, 0, 1);
+}
+
+.palatina-under[style*="opacity: 0"] .MuiMenu-list {
+    translate: calc(-1 * var(--palatina-side-nudge)) 0;
+    transition: translate 0.2s cubic-bezier(0.4, 0, 1, 1);
+}
+
+.palatina-under :is(.MuiListItemIcon-root, .MuiDivider-root) {
+    display: none;
+}
+
+.palatina-under .MuiMenuItem-root:is(:hover, :active, .Mui-focusVisible, .Mui-selected) {
+    background-color: transparent;
+}
+
+.palatina-under .MuiListSubheader-root {
+    padding: var(--palatina-menu-padding);
+    font-size: 0.875rem;
+    line-height: 1.5;
+    background: none;
 }
 
 .dialog:not(.dialog-fullscreen, .actionsheet-fullscreen) :is(.formDialogHeader, .formDialogFooter) {
