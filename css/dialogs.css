@@ -37,7 +37,7 @@
 }
 
 .MuiPaper-root.MuiPopover-paper.palatina-under {
-    --palatina-menu-padding: 12px 16px 12px var(--palatina-side-gutter);
+    --palatina-menu-padding: 12px 16px 12px calc(var(--palatina-side-gutter) + var(--palatina-icon-size) / 12);
 
     width: var(--palatina-side-panel);
     min-width: 0;
@@ -271,5 +271,5 @@
 }
 
 :is(.palatina-header-pill #app-user-menu .MuiListItemIcon-root, .MuiToolbar-root.palatina-header-nav > .MuiBox-root > :is([aria-controls="app-sync-play-menu"], [aria-controls="app-remote-play-menu"])) .MuiSvgIcon-root {
-    mask-position: calc(var(--palatina-glyph-left, 0) / -24 * var(--palatina-icon-scale, 1) * 1em) center;
+    mask-position: calc(50% + (12 - var(--palatina-glyph-center, 12)) / 24 * var(--palatina-icon-scale, 1) * var(--palatina-icon-size)) center;
 }

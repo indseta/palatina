@@ -67,7 +67,6 @@
 .MuiSvgIcon-root[data-testid="DownloadIcon"],
 .MuiSvgIcon-root[data-testid="FileDownloadIcon"] {
     --palatina-icon: var(--palatina-svg-arrow-download-24-filled);
-    --palatina-glyph-left: 4;
 }
 
 .material-icons.keyboard_return {
@@ -161,7 +160,6 @@
 .MuiSvgIcon-root[data-testid="CastIcon"],
 .MuiSvgIcon-root[data-testid="CastConnectedIcon"] {
     --palatina-icon: var(--palatina-svg-cast-24-filled);
-    --palatina-glyph-left: 2;
 }
 
 .material-icons.message {
@@ -329,7 +327,6 @@
 .MuiSvgIcon-root[data-testid="EditIcon"] {
     --palatina-icon: var(--palatina-svg-edit-24-filled);
     --palatina-icon-scale: 0.992;
-    --palatina-glyph-left: 1.991;
 }
 
 .material-icons.error {
@@ -407,7 +404,6 @@
 .MuiSvgIcon-root[data-testid="ViewModuleIcon"] {
     --palatina-icon: var(--palatina-svg-grid-24-filled);
     --palatina-icon-scale: 1.111;
-    --palatina-glyph-left: 3;
 }
 
 .material-icons.favorite,
@@ -575,7 +571,6 @@
 .material-icons.groups,
 .MuiSvgIcon-root[data-testid="GroupsIcon"] {
     --palatina-icon: var(--palatina-svg-people-community-24-filled);
-    --palatina-glyph-left: 2;
 }
 
 .material-icons.person,
@@ -590,7 +585,6 @@
 
 .MuiSvgIcon-root[data-testid="AccountCircleIcon"] {
     --palatina-icon: var(--palatina-svg-person-circle-24-filled);
-    --palatina-glyph-left: 2;
 }
 
 .MuiSvgIcon-root[data-testid="PersonRemoveIcon"] {
@@ -622,8 +616,8 @@
 .material-icons.phonelink_lock,
 .MuiSvgIcon-root[data-testid="PhonelinkLockIcon"] {
     --palatina-icon: var(--palatina-svg-phone-lock-24-filled);
+    --palatina-glyph-center: 13;
     --palatina-icon-scale: 0.952;
-    --palatina-glyph-left: 4;
 }
 
 .material-icons.picture_in_picture_alt {
@@ -718,7 +712,6 @@
 .MuiSvgIcon-root[data-testid="SettingsIcon"] {
     --palatina-icon: var(--palatina-svg-settings-24-filled);
     --palatina-icon-scale: 1.026;
-    --palatina-glyph-left: 2.639;
 }
 
 .material-icons.share {
@@ -730,7 +723,6 @@
 .material-icons.meeting_room,
 .MuiSvgIcon-root[data-testid="LogoutIcon"] {
     --palatina-icon: var(--palatina-svg-sign-out-24-filled);
-    --palatina-glyph-left: 2;
 }
 
 .material-icons.replay_10 {
@@ -785,7 +777,6 @@
 .material-icons.storage,
 .MuiSvgIcon-root[data-testid="StorageIcon"] {
     --palatina-icon: var(--palatina-svg-storage-24-filled);
-    --palatina-glyph-left: 2;
 }
 
 .material-icons.remove {
