@@ -81,6 +81,11 @@
     background-color: var(--palatina-color-placeholder);
 }
 
+.card > .cardBox > .cardText {
+    padding-inline: 0;
+    text-align: start !important;
+}
+
 .card:is([data-type="Movie"], [data-type="Series"], [data-type="Season"], [data-type="Episode"]):not(.palatina-captioned) > .cardBox > .cardText {
     visibility: hidden;
 }
