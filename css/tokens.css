@@ -49,6 +49,8 @@
     --palatina-backdrop-height: 60vh;
     --palatina-gap-row: 0.5rem;
     --palatina-gap-section: 1.75rem;
+    --palatina-gap-shelf: 0.875rem;
+    --palatina-gap-first: calc(2.5rem - var(--palatina-gap-shelf));
     --palatina-scroll-fade: 4rem;
     --palatina-spotlight-height: max(22rem, min(70vh, 56.25vw));
     --palatina-spotlight-overlap: 5.5rem;
@@ -56,6 +58,7 @@
 
 @media (width <= 50em) {
     :root {
+        --palatina-gap-shelf: calc(var(--palatina-side-gutter) * 1.5 - 1.2rem);
         --palatina-spotlight-height: max(20rem, 85vw);
         --palatina-spotlight-overlap: 3.5rem;
     }

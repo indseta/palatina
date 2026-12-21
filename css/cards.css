@@ -69,6 +69,10 @@
     background-color: var(--palatina-color-placeholder);
 }
 
+.card > .cardBox-bottompadded {
+    margin-bottom: 1.2em !important;
+}
+
 .cardBox:not(.visualCardBox) .cardPadder {
     background-color: var(--palatina-color-placeholder);
 }
