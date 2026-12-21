@@ -53,7 +53,7 @@ function playstate(button) {
     button.classList.add("emby-button");
     button.classList.toggle("playstatebutton-played", played);
     button.querySelector(".material-icons")?.classList.add(played ? "playstatebutton-icon-played" : "playstatebutton-icon-unplayed");
-    button.setAttribute("aria-label", played ? "Watched" : "Mark played");
+    button.setAttribute("aria-label", played ? "Watched" : "Mark as watched");
     return;
 }
 

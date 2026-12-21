@@ -1,0 +1,177 @@
+:is(.userPreferencesPage, .dialog-content-centered, .uploadItemImageForm, .uploadSubtitleForm) :is(.checkboxContainer, .inputContainer),
+:is(.userPreferencesPage, .dialog-content-centered, .uploadItemImageForm, .uploadSubtitleForm) .MuiFormControl-root {
+    position: relative;
+}
+
+:is(.userPreferencesPage, .dialog-content-centered, .uploadItemImageForm, .uploadSubtitleForm) .emby-checkbox-label {
+    align-items: center;
+    padding-inline: 0 var(--palatina-check-indent);
+}
+
+:is(.userPreferencesPage, .dialog-content-centered, .uploadItemImageForm, .uploadSubtitleForm) .checkboxContainer > .emby-checkbox-label,
+:is(.userPreferencesPage, .dialog-content-centered, .uploadItemImageForm, .uploadSubtitleForm) .MuiFormControlLabel-root {
+    position: static;
+}
+
+:is(.userPreferencesPage, .dialog-content-centered, .uploadItemImageForm, .uploadSubtitleForm) .emby-checkbox-label > .checkboxOutline {
+    top: calc(50% - var(--palatina-icon-size) / 2);
+    inset-inline: auto calc(var(--palatina-icon-size) / -12);
+}
+
+:is(.userPreferencesPage, .dialog-content-centered, .uploadItemImageForm, .uploadSubtitleForm) .MuiFormControlLabel-root {
+    align-items: center;
+    padding-inline-end: var(--palatina-check-indent);
+}
+
+:is(.userPreferencesPage, .dialog-content-centered, .uploadItemImageForm, .uploadSubtitleForm) .MuiFormControlLabel-root > .MuiCheckbox-root {
+    position: absolute;
+    top: calc(50% - var(--palatina-icon-size) / 2);
+    margin: 0;
+    padding: 0;
+    inset-inline-end: calc(var(--palatina-icon-size) / -12);
+}
+
+:is(.userPreferencesPage, .dialog-content-centered, .uploadItemImageForm, .uploadSubtitleForm) .checkboxFieldDescription,
+:is(.userPreferencesPage, .dialog-content-centered, .uploadItemImageForm, .uploadSubtitleForm) .MuiFormControl-root > .MuiFormControlLabel-root + .MuiFormHelperText-root {
+    padding-inline: 0 var(--palatina-check-indent);
+}
+
+@media (width > 50em) {
+    :is(.userPreferencesPage, .dialog-content-centered, .uploadItemImageForm, .uploadSubtitleForm) {
+        --palatina-gap-field: 0.75rem;
+        --palatina-field-columns: repeat(2, minmax(0, 1fr));
+        --palatina-field-row: 1;
+        --palatina-field-column: 2;
+    }
+
+    :is(.userPreferencesPage, .dialog-content-centered, .uploadItemImageForm, .uploadSubtitleForm) :is(.selectContainer, .selectContainer > div:not([class]), .inputContainer, .sliderContainer-settings),
+    :is(.userPreferencesPage, .dialog-content-centered, .uploadItemImageForm, .uploadSubtitleForm) .MuiFormControl-root:has(> .MuiInputLabel-root) {
+        display: grid;
+        grid-template-columns: var(--palatina-field-columns);
+        column-gap: var(--palatina-form-gap);
+        align-items: center;
+    }
+
+    :is(.userPreferencesPage, .dialog-content-centered, .uploadItemImageForm, .uploadSubtitleForm) .selectContainer:has(> div:not([class])) {
+        display: block;
+    }
+
+    :is(.userPreferencesPage, .dialog-content-centered, .uploadItemImageForm, .uploadSubtitleForm) :is(.selectLabel, .inputLabel, .sliderLabel),
+    :is(.userPreferencesPage, .dialog-content-centered, .uploadItemImageForm, .uploadSubtitleForm) .MuiFormControl-root > .MuiInputLabel-root.MuiInputLabel-filled {
+        grid-column: 1;
+        margin: 0;
+    }
+
+    :is(.userPreferencesPage, .dialog-content-centered, .uploadItemImageForm, .uploadSubtitleForm) :is(.emby-input, .mdl-slider-container),
+    :is(.userPreferencesPage, .dialog-content-centered, .uploadItemImageForm, .uploadSubtitleForm) .MuiFormControl-root > .MuiInputBase-root {
+        grid-row: 1;
+        grid-column: 2;
+    }
+
+    :is(.userPreferencesPage, .dialog-content-centered, .uploadItemImageForm, .uploadSubtitleForm) .emby-input[type="color"] {
+        justify-self: end;
+    }
+
+    :is(.userPreferencesPage, .dialog-content-centered, .uploadItemImageForm, .uploadSubtitleForm) :is(.selectContainer, .inputContainer, .sliderContainer-settings) .fieldDescription,
+    :is(.userPreferencesPage, .dialog-content-centered, .uploadItemImageForm, .uploadSubtitleForm) .MuiFormControl-root:has(> .MuiInputLabel-root) > .MuiFormHelperText-root {
+        grid-column: 1;
+    }
+
+    :is(.userPreferencesPage, .dialog-content-centered, .uploadItemImageForm, .uploadSubtitleForm) .emby-checkbox-label,
+    :is(.userPreferencesPage, .dialog-content-centered, .uploadItemImageForm, .uploadSubtitleForm) .MuiFormControlLabel-root {
+        min-height: var(--palatina-control-height);
+    }
+}
+
+@media (hover: hover) and (pointer: fine) {
+    :is(.userPreferencesPage, .dialog-content-centered, .uploadItemImageForm, .uploadSubtitleForm) :is(.selectContainer, .inputContainer, .checkboxContainer, .sliderContainer-settings) > .fieldDescription,
+    :is(.userPreferencesPage, .dialog-content-centered, .uploadItemImageForm, .uploadSubtitleForm) .MuiFormControl-root > .MuiFormHelperText-root.MuiFormHelperText-root {
+        position: absolute;
+        top: calc(100% + 4px);
+        z-index: 5;
+        box-sizing: border-box;
+        width: max-content;
+        max-width: min(var(--palatina-form-width) - var(--palatina-form-field) - var(--palatina-form-gap), 100%);
+        margin: 0;
+        padding: 0.5rem 0.75rem;
+        border: 1px solid var(--palatina-color-divider);
+        border-radius: var(--palatina-radius);
+        background-color: var(--palatina-color-glass);
+        backdrop-filter: var(--palatina-glass-blur);
+        visibility: hidden;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.2s, visibility 0s 0.2s;
+        inset-inline-start: 0;
+    }
+
+    :is(.userPreferencesPage, .dialog-content-centered, .uploadItemImageForm, .uploadSubtitleForm) :is(.selectContainer, .inputContainer, .checkboxContainer, .sliderContainer-settings):hover > .fieldDescription,
+    :is(.userPreferencesPage, .dialog-content-centered, .uploadItemImageForm, .uploadSubtitleForm) .MuiFormControl-root:hover > .MuiFormHelperText-root.MuiFormHelperText-root {
+        visibility: visible;
+        opacity: 1;
+        transition: opacity 0.2s 0.4s, visibility 0s 0.4s;
+    }
+
+    :is(.userPreferencesPage, .dialog-content-centered, .uploadItemImageForm, .uploadSubtitleForm) .MuiFormControl-root:hover > .MuiFormHelperText-root:has(a) {
+        top: 100%;
+        pointer-events: auto;
+    }
+}
+
+:is(.userPreferencesPage, .dialog-content-centered, .uploadItemImageForm, .uploadSubtitleForm) label.checkboxContainer {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    :is(.userPreferencesPage, .dialog-content-centered, .uploadItemImageForm, .uploadSubtitleForm) :is(label, .MuiFormControlLabel-root, .emby-checkbox-label):is(*, :hover, :active) {
+        color: var(--palatina-color-text);
+        cursor: default;
+    }
+
+    :is(.userPreferencesPage, .dialog-content-centered, .uploadItemImageForm, .uploadSubtitleForm) label.checkboxContainer {
+        pointer-events: auto;
+    }
+
+    :is(.userPreferencesPage, .dialog-content-centered, .uploadItemImageForm, .uploadSubtitleForm) label.checkboxContainer:hover {
+        z-index: 6;
+    }
+
+    :is(.userPreferencesPage, .dialog-content-centered, .uploadItemImageForm, .uploadSubtitleForm) :is(.checkboxOutline, .MuiCheckbox-root) {
+        cursor: pointer;
+    }
+
+    :is(.userPreferencesPage, .dialog-content-centered, .uploadItemImageForm, .uploadSubtitleForm) :is(.checkboxOutline, .MuiCheckbox-root):is(:hover, :active) {
+        color: var(--palatina-color-highlight);
+    }
+}
+
+@media not all and (hover: hover) and (pointer: fine) {
+    :is(.userPreferencesPage, .dialog-content-centered, .uploadItemImageForm, .uploadSubtitleForm) .selectContainer > div + .fieldDescription {
+        margin-top: var(--palatina-gap-label);
+    }
+}
+
+.dialog-content-centered .inputContainer > .flex,
+.dialog-content-centered .inputContainer > .flex > .flex-grow {
+    display: contents;
+}
+
+.dialog-content-centered .inlineForm {
+    display: block;
+}
+
+[dir] .dialog-content-centered .inlineForm > :is(.inputContainer, .selectContainer) {
+    margin: 0 0 var(--palatina-gap-field);
+}
+
+.dialog-content-centered br:not(:is(.fieldDescription, .selectedSearchResult, .selectedSearchResult > div > div) > br) {
+    display: none;
+}
+
+.dialog-content-centered .newCollectionForm > div:first-child,
+.dialog-content-centered .popupIdentifyForm > p {
+    margin: 0 0 var(--palatina-gap);
+    color: var(--palatina-color-muted);
+}

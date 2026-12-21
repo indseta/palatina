@@ -92,7 +92,7 @@ function tint(name) {
     return "defaultCardBackground defaultCardBackground" + (Number(String(sum).slice(-1)) % 5 + 1);
 }
 
-function number(item) {
+export function number(item) {
     if (item.ParentIndexNumber === 0) {
         return "Special";
     }

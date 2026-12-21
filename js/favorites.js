@@ -16,8 +16,8 @@ const shelf = {
 const rows = 2;
 const patience = 4000;
 const copy = {
-    title: "No favorites yet",
-    text: "Movies and shows you mark with the heart button will show up here."
+    title: "No favorites",
+    text: "Select the heart on a movie or show to add it."
 };
 const active = new WeakMap();
 const checks = new WeakMap();

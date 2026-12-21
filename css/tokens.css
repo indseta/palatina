@@ -35,6 +35,26 @@
     --palatina-side-row: calc(0.875rem * 1.5 + 24px);
     --palatina-side-panel: calc(var(--palatina-side-gutter) + var(--palatina-side-width));
     --palatina-side-shade: min(1.75 * var(--palatina-side-panel), 30vw);
+    --palatina-side-gradient: linear-gradient(
+        to right,
+        rgb(var(--palatina-color-background-channel) / 95%) 0%,
+        rgb(var(--palatina-color-background-channel) / 95%) 6.2%,
+        rgb(var(--palatina-color-background-channel) / 95%) 12.5%,
+        rgb(var(--palatina-color-background-channel) / 94.8%) 18.8%,
+        rgb(var(--palatina-color-background-channel) / 94.3%) 25%,
+        rgb(var(--palatina-color-background-channel) / 93%) 31.2%,
+        rgb(var(--palatina-color-background-channel) / 90.3%) 37.5%,
+        rgb(var(--palatina-color-background-channel) / 85.6%) 43.8%,
+        rgb(var(--palatina-color-background-channel) / 78.5%) 50%,
+        rgb(var(--palatina-color-background-channel) / 68.7%) 56.2%,
+        rgb(var(--palatina-color-background-channel) / 56.4%) 62.5%,
+        rgb(var(--palatina-color-background-channel) / 42.4%) 68.8%,
+        rgb(var(--palatina-color-background-channel) / 28%) 75%,
+        rgb(var(--palatina-color-background-channel) / 15.2%) 81.2%,
+        rgb(var(--palatina-color-background-channel) / 5.7%) 87.5%,
+        rgb(var(--palatina-color-background-channel) / 0.9%) 93.8%,
+        transparent
+    );
     --palatina-side-nudge: 12px;
     --palatina-side-step: 40ms;
     --palatina-menu-padding: 6px 16px;
@@ -45,7 +65,18 @@
     --palatina-menu-icon-gap: calc(36px - var(--palatina-icon-size));
     --palatina-library-menu-width: 12rem;
     --palatina-control-height: 2.55rem;
+    --palatina-popup-width: 26rem;
+    --palatina-title-size: 1.5rem;
+    --palatina-subtitle-size: 1.2rem;
+    --palatina-dialog-edge: 2rem;
+    --palatina-form-width: 48rem;
+    --palatina-form-field: calc((var(--palatina-form-width) - var(--palatina-form-gap)) / 2);
+    --palatina-form-gap: 2rem;
+    --palatina-form-button: 12rem;
+    --palatina-check-indent: calc(var(--palatina-icon-size) + 0.5rem);
     --palatina-gap: 2.5rem;
+    --palatina-gap-field: 1.5rem;
+    --palatina-gap-label: 0.375rem;
     --palatina-backdrop-height: 60vh;
     --palatina-gap-row: 0.5rem;
     --palatina-gap-section: 1.75rem;
@@ -58,8 +89,17 @@
 
 @media (width <= 50em) {
     :root {
+        --palatina-title-size: 1.4rem;
+        --palatina-dialog-edge: var(--palatina-side-gutter);
+        --palatina-gap: 1.5rem;
         --palatina-gap-shelf: calc(var(--palatina-side-gutter) * 1.5 - 1.2rem);
         --palatina-spotlight-height: max(20rem, 85vw);
+        --palatina-spotlight-overlap: 3.5rem;
+    }
+}
+
+@media (height <= 30em) {
+    :root {
         --palatina-spotlight-overlap: 3.5rem;
     }
 }

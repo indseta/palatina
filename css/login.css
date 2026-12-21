@@ -1,0 +1,87 @@
+.standalonePage:not(.wizardPage, .hide) {
+    display: flex;
+    box-sizing: border-box;
+    min-height: calc(100vh - var(--palatina-header-height, 48px));
+    min-height: calc(100dvh - var(--palatina-header-height, 48px));
+    padding: 0 0 var(--palatina-header-height, 48px) !important;
+}
+
+.standalonePage:not(.wizardPage) > div {
+    box-sizing: border-box;
+    width: min(var(--palatina-popup-width), 100% - 2 * var(--palatina-side-gutter));
+    margin: auto;
+    padding: 2rem !important;
+    border: 1px solid var(--palatina-color-divider);
+    border-radius: var(--palatina-radius);
+    background-color: var(--palatina-color-glass);
+    backdrop-filter: var(--palatina-glass-blur);
+}
+
+.standalonePage:not(.wizardPage) > div :is(h1, h2) {
+    margin: 0 0 1.5rem !important;
+    padding: 0;
+    text-align: start;
+}
+
+.standalonePage:not(.wizardPage) > div div:has(> .sectionTitle) {
+    justify-content: flex-start;
+    padding: 0 !important;
+}
+
+.standalonePage:not(.wizardPage) .readOnlyContent {
+    margin: 0 !important;
+}
+
+.standalonePage:not(.wizardPage) .raised.block {
+    margin-block: 0.75rem 0;
+}
+
+.standalonePage:not(.wizardPage) br {
+    display: none;
+}
+
+.loginDisclaimerContainer:has(> .loginDisclaimer:empty) {
+    display: none;
+}
+
+#divUsers {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    justify-content: center;
+    margin-bottom: 1.75rem;
+}
+
+#divUsers .card {
+    width: 6.5rem;
+    margin: 0;
+    padding: 0;
+}
+
+#divUsers .cardBox {
+    margin: 0;
+    background: none;
+}
+
+#divUsers :is(.cardScalable, .cardContent, .cardPadder, .cardImage, .cardImageContainer) {
+    border-radius: 50%;
+}
+
+#divUsers .cardImage {
+    background-color: var(--palatina-color-placeholder);
+}
+
+#divUsers .cardImageIcon {
+    font-size: 3.5rem;
+}
+
+#divUsers .cardFooter {
+    padding: 0.5rem 0 0;
+    background: none;
+}
+
+#divUsers .cardText {
+    padding: 0;
+    color: inherit;
+    font-size: 0.9375rem;
+}

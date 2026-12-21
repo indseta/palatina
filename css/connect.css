@@ -11,9 +11,3 @@
 .palatina-connect .button-submit {
     margin: 0;
 }
-
-#quickConnectPreferencesPage > div {
-    box-sizing: border-box;
-    max-width: calc(26rem + 2 * var(--palatina-side-gutter));
-    margin-inline: auto;
-}

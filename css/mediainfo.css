@@ -1,0 +1,55 @@
+.mediaInfoLabel {
+    color: var(--palatina-color-muted);
+    font-weight: 400;
+}
+
+.dialog .mediaInfoContent {
+    width: auto;
+    margin: 0;
+}
+
+.mediaInfoSource,
+.mediaInfoStream {
+    display: grid;
+    grid-template-columns: 9rem minmax(0, 1fr);
+    gap: 0.5rem 1rem;
+    align-content: start;
+    align-items: baseline;
+}
+
+.mediaInfoSource br {
+    display: none;
+}
+
+.mediaInfoSource > div:first-child,
+.mediaInfoStream {
+    grid-column: 1 / -1;
+}
+
+.mediaInfoStream {
+    margin: 1.5rem 0 0;
+    padding: 0;
+}
+
+.formDialogContent .mediaInfoStreamType {
+    grid-column: 1 / -1;
+    margin: 0;
+}
+
+.mediaInfoAttribute {
+    overflow-wrap: anywhere;
+}
+
+@media (width > 50em) {
+    .mediaInfoSource {
+        grid-template-columns: repeat(2, 9rem minmax(0, 1fr));
+    }
+
+    .mediaInfoSource > .mediaInfoAttribute {
+        grid-column: 2 / -1;
+    }
+
+    .mediaInfoStream {
+        grid-column: span 2;
+    }
+}

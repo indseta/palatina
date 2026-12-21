@@ -1,0 +1,51 @@
+.dialog .originalFile {
+    display: grid;
+    grid-template-columns: var(--palatina-field-columns, max-content 1fr);
+    column-gap: var(--palatina-form-gap);
+    margin: 0 0 var(--palatina-gap-field) !important;
+    color: var(--palatina-color-text);
+}
+
+.dialog .originalFile > .originalSubtitleFileLabel {
+    margin: 0;
+    color: inherit;
+}
+
+.subtitleFeaturePillow {
+    margin: 0;
+    padding: 0.125rem 0.5rem;
+    border: 1px solid var(--palatina-color-divider);
+    border-radius: var(--palatina-radius);
+    background: none;
+    color: var(--palatina-color-text);
+    font-size: 0.875rem;
+}
+
+.subtitleResults .listItemBody {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0 1rem;
+    align-items: center;
+}
+
+.subtitleResults .listItemBody > * {
+    grid-column: 1;
+}
+
+.subtitleResults .listItemBody > :has(.subtitleFeaturePillow) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+    grid-area: 1 / 2 / span 3;
+}
+
+.formDialogContent :is(.subtitleList, .subtitleResults) > h2 {
+    margin-bottom: 0.25rem;
+}
+
+@media (width > 50em) {
+    .subtitleSearchForm > .flex {
+        --palatina-row-tools: calc(2 * var(--palatina-icon-size) + 3 * 0.556rem);
+        --palatina-field-columns: calc((100% + var(--palatina-row-tools) - var(--palatina-form-gap)) / 2) minmax(0, 1fr);
+    }
+}

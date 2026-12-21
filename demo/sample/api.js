@@ -338,7 +338,7 @@ export function nextTitle(screens) {
     if (!episode) {
         return "";
     }
-    return episode.SeriesName + " - S" + episode.ParentIndexNumber + ":E" + episode.IndexNumber + " - " + episode.Name;
+    return episode.SeriesName + " - S" + episode.ParentIndexNumber + " E" + episode.IndexNumber + " - " + episode.Name;
 }
 
 export function viewParams(screen) {

@@ -3,19 +3,6 @@
     display: none !important;
 }
 
-.homePage .sectionTitle-cards {
-    font-size: 1.9rem;
-    font-weight: 700;
-    line-height: 1.1;
-    letter-spacing: -0.015em;
-}
-
 .homePage :is(.palatina-sections, .palatina-favorites-skeleton, #favoritesTab > .sections) {
     padding-top: var(--palatina-gap-first);
-}
-
-@media (width <= 50em) {
-    .homePage .sectionTitle-cards {
-        font-size: 1.4rem;
-    }
 }

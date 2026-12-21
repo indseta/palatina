@@ -1,0 +1,32 @@
+.sectionTitle-cards,
+.itemDetailPage .sectionTitle,
+.page h2.sectionTitle,
+.userPreferencesPage :is(.sectionTitle, .MuiTypography-h2),
+.palatina-popup-dialog .palatina-popup-title,
+.standalonePage:not(.wizardPage) > div :is(h1, h2),
+.formDialogHeader > .formDialogHeaderTitle.formDialogHeaderTitle,
+.noItemsMessage > .MuiTypography-h1,
+#favoritesTab > .palatina-empty > .palatina-empty-title {
+    color: var(--palatina-color-text);
+    font-size: var(--palatina-title-size);
+    font-weight: 700;
+    line-height: 1.25;
+    letter-spacing: normal;
+}
+
+.userPreferencesPage h3.sectionTitle,
+.formDialogContent :is(h1, h2),
+.palatina-search-heading {
+    color: var(--palatina-color-text);
+    font-size: var(--palatina-subtitle-size);
+    font-weight: 700;
+    line-height: 1.25;
+}
+
+.noItemsMessage > .MuiTypography-h1 {
+    margin-bottom: var(--palatina-gap-row);
+}
+
+.noItemsMessage > .MuiTypography-body1 {
+    color: var(--palatina-color-muted);
+}

@@ -62,6 +62,7 @@
 
 .material-icons.download,
 .material-icons.file_download,
+.material-icons.cloud_download,
 .material-icons.get_app,
 .material-icons.vertical_align_bottom,
 .MuiSvgIcon-root[data-testid="DownloadIcon"],
@@ -247,10 +248,6 @@
     --palatina-icon: var(--palatina-svg-closed-caption-24-filled);
 }
 
-.material-icons.cloud_download {
-    --palatina-icon: var(--palatina-svg-cloud-arrow-down-24-filled);
-}
-
 .MuiSvgIcon-root[data-testid="BackupIcon"] {
     --palatina-icon: var(--palatina-svg-cloud-arrow-up-24-filled);
 }
@@ -299,6 +296,7 @@
 }
 
 .material-icons.clear,
+.btnRemoveFromEditorList > .material-icons.delete,
 .material-icons.clear_all,
 .material-icons.close,
 .MuiSvgIcon-root[data-testid="CloseIcon"] {

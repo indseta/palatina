@@ -2,7 +2,6 @@ const selector = "#app-user-menu";
 const moved = "[aria-controls='app-sync-play-menu'], [aria-controls='app-remote-play-menu']";
 const kept = `#app-user-menu .MuiMenu-list, .MuiBackdrop-root, .MuiPopover-root:not(#app-user-menu), .MuiDialog-root, ${moved}`;
 const subs = ["app-sync-play-menu", "app-remote-play-menu"];
-const short = { "Cast to Device": "Cast" };
 const state = {
     root: null,
     subs: []
@@ -22,9 +21,8 @@ function order(root) {
 
 function label(button) {
     const text = button.getAttribute("aria-label") ?? "";
-    const value = short[text] ?? text;
-    if (button.dataset.palatinaLabel !== value) {
-        button.dataset.palatinaLabel = value;
+    if (button.dataset.palatinaLabel !== text) {
+        button.dataset.palatinaLabel = text;
     }
     return;
 }

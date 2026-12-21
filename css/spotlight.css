@@ -192,3 +192,19 @@ html.palatina-spotlight-top {
         visibility: hidden;
     }
 }
+
+@media (height <= 30em) {
+    .palatina-spotlight-body,
+    .palatina-spotlight-pager {
+        bottom: calc(var(--palatina-spotlight-overlap) + 1rem);
+    }
+
+    .palatina-spotlight-logo {
+        width: min(14rem, 70%);
+        max-height: 3.5rem;
+    }
+
+    .palatina-spotlight-overview {
+        -webkit-line-clamp: 2;
+    }
+}

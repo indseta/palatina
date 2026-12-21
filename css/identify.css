@@ -1,0 +1,30 @@
+.popupIdentifyForm > .fldPath {
+    margin: 0 0 var(--palatina-gap-field);
+    padding: 0;
+    overflow-wrap: anywhere;
+}
+
+.popupIdentifyForm > .fldPath > .txtPath {
+    margin: 0;
+}
+
+.selectedSearchResult {
+    margin-bottom: 1.25rem;
+}
+
+.selectedSearchResult img {
+    border-radius: var(--palatina-radius);
+}
+
+@media (width > 50em) {
+    .popupIdentifyForm > .fldPath {
+        display: grid;
+        grid-template-columns: var(--palatina-field-columns);
+        column-gap: var(--palatina-form-gap);
+        align-items: center;
+    }
+
+    .popupIdentifyForm > .fldPath.hide {
+        display: none;
+    }
+}

@@ -91,6 +91,22 @@
     background-color: transparent;
 }
 
+.dialog:not(.dialog-fullscreen, .actionsheet-fullscreen) :is(.editItemMetadataForm, .popupIdentifyForm) .formDialogFooter {
+    background-color: rgb(var(--palatina-color-background-channel) / 95%);
+}
+
+@media (width <= 80em), (height <= 45em) {
+    .dialog:is(.dialog-fixedSize, .dialog-fullscreen-lowres) :is(.formDialogHeader, .formDialogFooter.formDialogFooter) {
+        background-color: var(--palatina-color-background);
+    }
+}
+
+@media (width <= 50em) {
+    .formDialogFooter {
+        flex-wrap: nowrap;
+    }
+}
+
 .MuiPopover-paper :is(.MuiAccordion-root, .MuiAccordionSummary-root) {
     background-color: transparent;
 }
@@ -193,26 +209,7 @@
     padding: calc((var(--palatina-header-height, 48px) + var(--palatina-side-row)) / 2) 0 calc((var(--palatina-header-height, 48px) - var(--palatina-side-row)) / 2);
     border: 0;
     border-radius: 0;
-    background: linear-gradient(
-        to right,
-        rgb(var(--palatina-color-background-channel) / 95%) 0%,
-        rgb(var(--palatina-color-background-channel) / 95%) 6.2%,
-        rgb(var(--palatina-color-background-channel) / 95%) 12.5%,
-        rgb(var(--palatina-color-background-channel) / 94.8%) 18.8%,
-        rgb(var(--palatina-color-background-channel) / 94.3%) 25%,
-        rgb(var(--palatina-color-background-channel) / 93%) 31.2%,
-        rgb(var(--palatina-color-background-channel) / 90.3%) 37.5%,
-        rgb(var(--palatina-color-background-channel) / 85.6%) 43.8%,
-        rgb(var(--palatina-color-background-channel) / 78.5%) 50%,
-        rgb(var(--palatina-color-background-channel) / 68.7%) 56.2%,
-        rgb(var(--palatina-color-background-channel) / 56.4%) 62.5%,
-        rgb(var(--palatina-color-background-channel) / 42.4%) 68.8%,
-        rgb(var(--palatina-color-background-channel) / 28%) 75%,
-        rgb(var(--palatina-color-background-channel) / 15.2%) 81.2%,
-        rgb(var(--palatina-color-background-channel) / 5.7%) 87.5%,
-        rgb(var(--palatina-color-background-channel) / 0.9%) 93.8%,
-        transparent
-    );
+    background: var(--palatina-side-gradient);
     pointer-events: none;
     backdrop-filter: none;
     opacity: 1 !important;
@@ -275,4 +272,19 @@
 
 :is(.palatina-header-pill #app-user-menu .MuiListItemIcon-root, .MuiToolbar-root.palatina-header-nav > .MuiBox-root > :is([aria-controls="app-sync-play-menu"], [aria-controls="app-remote-play-menu"])) .MuiSvgIcon-root {
     mask-position: calc(50% + (12 - var(--palatina-glyph-center, 12)) / 24 * var(--palatina-icon-scale, 1) * var(--palatina-icon-size)) center;
+}
+
+@media (width > 80em) and (height > 45em) {
+    .dialog-small:has(> .formDialogHeader) {
+        width: calc(var(--palatina-form-width) + 2 * var(--palatina-dialog-edge));
+        max-height: 80%;
+    }
+
+    .dialog-small:has(> .formDialogHeader):not(:has(.availableImagesList)) {
+        height: auto;
+    }
+
+    .dialog-small:has(> .formDialogHeader) > .formDialogContent {
+        min-height: 0;
+    }
 }

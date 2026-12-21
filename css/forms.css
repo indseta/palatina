@@ -1,0 +1,70 @@
+.dialog:has(.dialog-content-centered) {
+    --palatina-dialog-inset: max(var(--palatina-dialog-edge), (100% - var(--palatina-form-width)) / 2);
+}
+
+.dialog > .formDialogHeader:not(.formDialogHeader-clear) {
+    gap: 0.75rem;
+    box-sizing: border-box;
+    padding: 1.25rem var(--palatina-dialog-inset, var(--palatina-dialog-edge)) 0.75rem;
+}
+
+.dialog > .formDialogHeader:not(.formDialogHeader-clear) > .formDialogHeaderTitle {
+    margin: 0;
+}
+
+.dialog > .formDialogContent {
+    padding-top: 0 !important;
+}
+
+.dialog .dialogContentInner {
+    box-sizing: border-box;
+    max-width: none;
+    padding: 0.75rem var(--palatina-dialog-inset, var(--palatina-dialog-edge)) var(--palatina-dialog-edge) !important;
+}
+
+.dialog .dialogContentInner:has(.formDialogFooter) {
+    padding-bottom: 7rem !important;
+}
+
+.formDialogContent :is(h1, h2) {
+    margin: var(--palatina-gap) 0 1.25rem;
+}
+
+.formDialogContent p {
+    margin: 0 0 1.25rem;
+    color: var(--palatina-color-muted);
+}
+
+.formDialogContent .listItem,
+.formDialogContent .listItem:is(:hover, :active) {
+    box-sizing: border-box;
+    min-height: 3.25rem;
+    padding: 0;
+    border-bottom: 1px solid var(--palatina-color-divider);
+    border-radius: 0;
+    background: none;
+}
+
+.formDialogContent .listItem:last-child {
+    border-bottom: 0;
+}
+
+.formDialogContent .listItem > .listItemIcon {
+    display: none;
+}
+
+.formDialogContent .listItem > .listItemBody {
+    padding-inline: 0;
+}
+
+.dialog-content-centered .emby-checkbox-label:not(.checkboxContainer, .checkboxContainer > *) {
+    margin: 0 0 var(--palatina-gap-field);
+}
+
+.formDialogContent :is(.dialogContentInner, .subtitleList, .identificationSearchResults) > :is(h1, h2):first-child {
+    margin-top: 0;
+}
+
+.formDialogContent .listItem .secondary {
+    color: var(--palatina-color-muted);
+}

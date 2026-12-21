@@ -10,6 +10,7 @@ import { overlays } from "./overlays.js";
 import { createAssets } from "./assets.js";
 import { capture, baseline, captureOverlay, record } from "./capture.js";
 import { latinFonts } from "./fonts.js";
+import { strings } from "./strings.js";
 import { onlyTheme } from "./themes.js";
 
 const out = ".cache/page";
@@ -235,7 +236,8 @@ const css = await stylesheet(requests.request, assets);
 await browser.close();
 await writeFile(out + "/jellyfin.css", "@charset \"UTF-8\";\n" + onlyTheme(css, desktop.screens.home.theme));
 await writeFile(out + "/screens.json", JSON.stringify({ ...desktop, phone: handheld }));
-for (const file of ["index.html", "sample.js", "api.js", "backdrop.js", "images.js", "scroller.js", "slider.js", "dialogs.js", "elements.js", "player.js", "skip.js", "upnext.js", "sample.css", "upnext.css"]) {
+await writeFile(out + "/strings.js", await strings());
+for (const file of ["index.html", "sample.js", "api.js", "backdrop.js", "images.js", "scroller.js", "slider.js", "dialogs.js", "elements.js", "panel.js", "player.js", "skip.js", "upnext.js", "words.js", "sample.css", "upnext.css"]) {
     await cp("demo/sample/" + file, out + "/" + file);
 }
 await cp("css", out + "/css", { recursive: true });

@@ -1,0 +1,237 @@
+.userPreferencesPage :is(form, .readOnlyContent) {
+    max-width: var(--palatina-form-width);
+    margin-inline: auto !important;
+}
+
+.userPreferencesPage > :is(.padded-left, .settingsContainer) {
+    padding-top: 1.5rem;
+}
+
+.userPreferencesPage :is(.sectionTitle, .MuiTypography-h2) {
+    margin: 0 0 1.25rem;
+    padding: 0 !important;
+}
+
+.userPreferencesPage h3.sectionTitle {
+    margin-top: var(--palatina-gap);
+}
+
+.userPreferencesPage .verticalSection {
+    margin: var(--palatina-gap) 0;
+}
+
+.userPreferencesPage .verticalSection > .verticalSection {
+    margin: 0 0 var(--palatina-gap-field);
+}
+
+.userPreferencesPage .detailSection,
+.userPreferencesPage :is(form, .readOnlyContent) > .verticalSection:first-child {
+    margin-top: 0;
+}
+
+.userPreferencesPage form > .checkboxContainer {
+    margin-top: calc(var(--palatina-gap-field) - var(--palatina-gap));
+}
+
+.userPreferencesPage :is(form, .readOnlyContent) br:not(.fieldDescription > br) {
+    display: none;
+}
+
+.userPreferencesPage form > .MuiStack-root > * + * {
+    margin-top: var(--palatina-gap);
+}
+
+.userPreferencesPage form > .MuiStack-root > .MuiStack-root > * + * {
+    margin-top: var(--palatina-gap-field);
+}
+
+.userPreferencesPage form > .MuiStack-root > .MuiStack-root > .MuiTypography-h2 + * {
+    margin-top: 0;
+}
+
+.userPreferencesPage .listItem-border {
+    border-color: var(--palatina-color-divider) !important;
+}
+
+.viewOrderList > .listItem {
+    border-bottom: 1px solid var(--palatina-color-divider);
+    border-radius: 0;
+}
+
+.userPreferencesPage .listItem,
+.userPreferencesPage .listItem:is(:hover, :active) {
+    min-height: 3.25rem;
+    padding: 0;
+    background: none;
+}
+
+.userPreferencesPage .listItem > .listItemIcon {
+    width: auto;
+    height: auto;
+    margin: 0;
+    padding: 0;
+    background: none;
+    color: inherit;
+    font-size: var(--palatina-icon-size);
+}
+
+.userPreferencesPage .listItem > .listItemBody {
+    padding-inline: var(--palatina-menu-icon-gap) 0;
+}
+
+.viewOrderList {
+    background: none;
+    box-shadow: none;
+}
+
+.viewOrderList .btnViewItemDown {
+    margin-inline-end: -0.556em;
+}
+
+#homeScreenPreferencesPage p {
+    margin: 0 0 var(--palatina-gap-field);
+}
+
+.folderGroupList .emby-checkbox-label {
+    margin-bottom: var(--palatina-gap-row);
+}
+
+.subtitleappearance-preview {
+    margin: 0 0 1rem !important;
+    border-radius: var(--palatina-radius);
+    background: linear-gradient(140deg, #2a2a2a, #7a7a7a) !important;
+}
+
+.subtitleAppearanceSection > .subtitleappearance-fullpreview + div {
+    margin: 0 0 1.25rem !important;
+}
+
+#quickConnectPreferencesPage .sectionTitle + div {
+    margin-bottom: 1.25rem;
+    color: var(--palatina-color-muted);
+    line-height: 1.45;
+}
+
+#userProfilePage .readOnlyContent {
+    display: grid !important;
+    grid-template-columns: minmax(0, auto);
+    gap: 1rem;
+    justify-content: center;
+    justify-items: center;
+    margin-bottom: var(--palatina-gap) !important;
+    padding: 0 !important;
+}
+
+#userProfilePage .readOnlyContent > div:last-child {
+    display: contents !important;
+}
+
+#userProfilePage .username {
+    overflow-wrap: anywhere;
+    font-size: var(--palatina-title-size) !important;
+    font-weight: 700;
+    text-align: center;
+}
+
+#userProfilePage #btnAddImage {
+    display: none;
+}
+
+#userProfilePage #uploadImage {
+    z-index: 2;
+    border-radius: 50%;
+}
+
+#userProfilePage .imagePlaceHolder::before,
+#userProfilePage .imagePlaceHolder::after {
+    position: absolute;
+    content: "";
+    inset: 0;
+    opacity: 0;
+    transition: opacity 0.2s;
+    pointer-events: none;
+}
+
+#userProfilePage .imagePlaceHolder::before {
+    z-index: 1;
+    background: var(--palatina-color-highlight);
+    -webkit-mask: var(--palatina-svg-edit-24-filled) center / var(--palatina-play-size) no-repeat;
+    mask: var(--palatina-svg-edit-24-filled) center / var(--palatina-play-size) no-repeat;
+}
+
+#userProfilePage .imagePlaceHolder::after {
+    border-radius: 50%;
+    background: rgb(var(--palatina-color-background-channel) / 50%);
+    backdrop-filter: var(--palatina-poster-blur);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    #userProfilePage .imagePlaceHolder:hover::before,
+    #userProfilePage .imagePlaceHolder:hover::after {
+        opacity: 1;
+    }
+}
+
+@media not all and (hover: hover) and (pointer: fine) {
+    #userProfilePage .imagePlaceHolder::before,
+    #userProfilePage .imagePlaceHolder::after {
+        width: 2.25rem;
+        height: 2.25rem;
+        inset: auto 0 0 auto;
+        opacity: 1;
+    }
+
+    #userProfilePage .imagePlaceHolder::before {
+        background: var(--palatina-color-contrast);
+        mask-size: var(--palatina-icon-size);
+    }
+
+    #userProfilePage .imagePlaceHolder::after {
+        background: var(--palatina-color-interactive);
+    }
+}
+
+#userProfilePage #image {
+    width: 8rem !important;
+    height: 8rem !important;
+    background-color: var(--palatina-color-placeholder);
+}
+
+#userProfilePage .readOnlyContent:has(#btnAddImage:not(.hide)) #image {
+    background-image: none !important;
+}
+
+#userProfilePage .readOnlyContent:has(#btnAddImage:not(.hide)) #image::before {
+    display: block;
+    height: 100%;
+    background-color: var(--palatina-color-interactive);
+    content: "";
+    -webkit-mask: var(--palatina-svg-person-24-filled) center / 60% no-repeat;
+    mask: var(--palatina-svg-person-24-filled) center / 60% no-repeat;
+}
+
+.userPreferencesPage form .raised,
+.userPreferencesPage button[type="submit"].MuiButton-root {
+    justify-content: center;
+    align-self: center;
+    width: min(100%, var(--palatina-form-button));
+    margin: var(--palatina-gap) auto 0;
+}
+
+.userPreferencesPage form .raised + .raised {
+    margin-top: var(--palatina-gap-field);
+}
+
+#userProfilePage .readOnlyContent .raised {
+    margin: 0;
+}
+
+.fieldDescription:has(+ .viewOrderList) {
+    margin-bottom: var(--palatina-gap-row);
+}
+
+@media (width > 50em) {
+    .folderGroupList .emby-checkbox-label {
+        margin: 0;
+    }
+}

@@ -19,7 +19,7 @@ export function start() {
             state.toolbar = toolbar;
         }
         const split = Boolean(toolbar?.nextElementSibling?.matches(".MuiToolbar-root"));
-        const nav = Boolean(toolbar?.querySelector(":scope > .MuiStack-root"));
+        const nav = Boolean(toolbar?.querySelector(":scope > .MuiStack-root > :nth-child(2)"));
         toolbar?.classList.toggle("mui-fixed", split);
         toolbar?.classList.toggle("palatina-header-nav", nav);
         root.classList.toggle("palatina-header-pill", nav);

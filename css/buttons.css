@@ -11,17 +11,17 @@
     margin-bottom: 0;
 }
 
-:is(a[href], button, select, [role="button"], [role="link"], [role="menuitem"], [role="option"], [role="tab"], .itemAction, .emby-input, .emby-textarea, .MuiInputBase-input):not(:disabled, .sectionTitleTextButton, .button-submit, .button-delete, .skip-button, .btnStartNow, .palatina-spotlight-play, .MuiButton-contained, .navMenuOption-selected, .cardText *) {
+:is(a[href], button, select, [role="button"], [role="link"], [role="menuitem"], [role="option"], [role="tab"], .itemAction, .emby-input, .emby-textarea, .MuiInputBase-input):not(:disabled, .sectionTitleTextButton, .button-submit, .submit, .button-delete, .skip-button, .btnStartNow, .palatina-spotlight-play, .MuiButton-contained, .navMenuOption-selected, .cardText *) {
     color: var(--palatina-color-interactive);
 }
 
 @media (hover: hover) and (pointer: fine) {
-    :is(a[href], button, select, [role="button"], [role="link"], [role="menuitem"], [role="option"], [role="tab"], .itemAction, .emby-input, .emby-textarea, .MuiInputBase-input):not(:disabled, .sectionTitleTextButton, .button-submit, .button-delete, .skip-button, .btnStartNow, .palatina-spotlight-play, .MuiButton-contained, .navMenuOption-selected, .cardText *):hover {
+    :is(a[href], button, select, [role="button"], [role="link"], [role="menuitem"], [role="option"], [role="tab"], .itemAction, .emby-input, .emby-textarea, .MuiInputBase-input):not(:disabled, .sectionTitleTextButton, .button-submit, .submit, .button-delete, .skip-button, .btnStartNow, .palatina-spotlight-play, .MuiButton-contained, .navMenuOption-selected, .cardText *):hover {
         color: var(--palatina-color-highlight);
     }
 }
 
-:is(a[href], button, select, [role="button"], [role="link"], [role="menuitem"], [role="option"], [role="tab"], .itemAction, .emby-input, .emby-textarea, .MuiInputBase-input):not(:disabled, .sectionTitleTextButton, .button-submit, .button-delete, .skip-button, .btnStartNow, .palatina-spotlight-play, .MuiButton-contained, .navMenuOption-selected, .cardText *):is(:active, .emby-tab-button-active, .alphaPickerButton-selected, .MuiButton-textPrimary, .Mui-selected, .palatina-menu-item-selected) {
+:is(a[href], button, select, [role="button"], [role="link"], [role="menuitem"], [role="option"], [role="tab"], .itemAction, .emby-input, .emby-textarea, .MuiInputBase-input):not(:disabled, .sectionTitleTextButton, .button-submit, .submit, .button-delete, .skip-button, .btnStartNow, .palatina-spotlight-play, .MuiButton-contained, .navMenuOption-selected, .cardText *):is(:active, .emby-tab-button-active, .alphaPickerButton-selected, .MuiButton-textPrimary, .Mui-selected, .palatina-menu-item-selected) {
     color: var(--palatina-color-highlight);
 }
 
@@ -62,27 +62,30 @@ a.button-link[style]:active {
     color: inherit;
 }
 
-:is(.fab, .raised, a[data-role="button"]):not(.button-submit, .button-delete, .upNextDialog-button):focus {
-    background: var(--jf-palette-Button-inheritContainedBg);
-    color: var(--jf-palette-text-secondary);
+:is(.raised, a[data-role="button"]):not(.button-submit, .button-delete, .upNextDialog-button, .submit),
+:is(.raised, a[data-role="button"]):not(.button-submit, .button-delete, .upNextDialog-button, .submit):focus {
+    border: 1px solid var(--palatina-color-divider);
+    background: var(--palatina-color-background);
+    color: var(--palatina-color-interactive);
 }
 
-:is(.fab, .raised, a[data-role="button"]):not(.button-submit, .button-delete, .upNextDialog-button):active {
-    background: var(--jf-palette-Button-inheritContainedHoverBg);
+:is(.raised, a[data-role="button"]):not(.button-submit, .button-delete, .upNextDialog-button, .submit):active {
+    color: var(--palatina-color-highlight);
 }
 
 @media (hover: hover) and (pointer: fine) {
-    :is(.fab, .raised, a[data-role="button"]):not(.button-submit, .button-delete, .upNextDialog-button):hover {
-        background: var(--jf-palette-Button-inheritContainedHoverBg);
+    :is(.raised, a[data-role="button"]):not(.button-submit, .button-delete, .upNextDialog-button, .submit):hover {
+        background: var(--palatina-color-background);
+        color: var(--palatina-color-highlight);
     }
 }
 
 @media not all and (hover: hover) and (pointer: fine) {
-    :is(.fab, .raised, a[data-role="button"]):not(.button-submit, .button-delete, .upNextDialog-button):hover:not(:active) {
-        background: var(--jf-palette-Button-inheritContainedBg);
+    :is(.raised, a[data-role="button"]):not(.button-submit, .button-delete, .upNextDialog-button, .submit):hover:not(:active) {
+        background: var(--palatina-color-background);
     }
 
-    .button-submit:hover:not(:active) {
+    :is(.button-submit, .raised.submit):hover:not(:active) {
         background: var(--jf-palette-primary-main);
     }
 
@@ -91,11 +94,13 @@ a.button-link[style]:active {
     }
 }
 
+.raised.submit,
 .button-submit:focus {
     background: var(--jf-palette-primary-main);
     color: var(--jf-palette-primary-contrastText);
 }
 
+.raised.submit:active,
 .button-submit:active {
     background: var(--jf-palette-primary-dark);
 }
@@ -265,6 +270,26 @@ a.button-link[style]:active {
     }
 }
 
+.fab.emby-button,
+.fab.emby-button:is(:hover, :focus, :active) {
+    margin: 0 !important;
+    margin-inline-start: 0.25rem !important;
+    padding: 0.556em;
+    border: 0;
+    background: none;
+    box-shadow: none;
+    font-size: var(--palatina-icon-size);
+}
+
+.formDialogHeader > .btnHelp {
+    font-size: 0.875rem;
+    font-weight: 400;
+}
+
+.formDialogHeader > .btnHelp > .material-icons {
+    font-size: var(--palatina-icon-size);
+}
+
 .overview-expand.emby-button,
 .sectionTitleContainer .more.raised {
     min-width: 0;
@@ -276,6 +301,7 @@ a.button-link[style]:active {
 
 .sectionTitleContainer .more.raised,
 .sectionTitleContainer .more.raised:is(:hover, :focus) {
+    border: 0;
     background: transparent;
 }
 
@@ -403,13 +429,62 @@ body:has(#indexPage:not(.hide) #homeTab.is-active) .MuiToolbar-root a.MuiButton-
 .MuiMenuItem-root.MuiButtonBase-root,
 .MuiMenuItem-root .MuiListItemText-primary,
 .MuiAccordionSummary-root .MuiTypography-root,
-button:is(.raised, .button-submit, .button-delete, .button-cancel),
+:is(button, a):is(.raised, .button-submit, .button-delete, .button-cancel),
 :is(.listItem-button, .emby-button.listItem-border) :is(.listItemBodyText, .actionSheetItemAsideText) {
     font-size: 0.875rem;
 }
 
 :is(.MuiAppBar-root, .osdHeader) .MuiSvgIcon-root:not(.MuiAvatar-fallback) {
     font-size: var(--palatina-header-icon) !important;
+}
+
+.MuiDrawer-paper .MuiListItemButton-root {
+    display: flex;
+    align-items: center;
+    box-sizing: border-box;
+    width: 100%;
+    min-height: var(--palatina-side-row);
+    padding: 12px 16px 12px var(--palatina-side-gutter);
+    border: 0;
+    background: none;
+    color: var(--palatina-color-interactive);
+    font: inherit;
+    font-size: 0.875rem;
+    line-height: 1.5;
+    text-align: start;
+    cursor: pointer;
+}
+
+.MuiDrawer-paper .MuiListItemButton-root .MuiListItemIcon-root {
+    display: flex;
+    min-width: 36px;
+    color: inherit;
+}
+
+.MuiDrawer-paper .MuiListItemButton-root .MuiSvgIcon-root {
+    width: 1em;
+    height: 1em;
+    font-size: var(--palatina-icon-size);
+}
+
+.MuiDrawer-paper .MuiListItemButton-root .MuiListItemText-root {
+    margin: 0;
+}
+
+.MuiDrawer-paper .MuiListItemButton-root .MuiListItemText-primary {
+    font: inherit;
+}
+
+.MuiDrawer-paper .MuiListItemButton-root:is(:active, .Mui-selected) {
+    background: none;
+    color: var(--palatina-color-highlight);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .MuiDrawer-paper .MuiListItemButton-root:hover {
+        background: none;
+        color: var(--palatina-color-highlight);
+    }
 }
 
 .MuiPaper-root.MuiPopover-paper .MuiMenuItem-root {
@@ -523,11 +598,35 @@ body:has(#indexPage:not(.hide) #homeTab.is-active) .MuiToolbar-root.palatina-hea
     display: none;
 }
 
+.palatina-drawer .MuiAppBar-root .MuiIconButton-root[href^="#/search"] {
+    margin-inline-end: -14px;
+}
+
+.palatina-drawer .MuiAppBar-root .MuiIconButton-root:is([aria-controls="app-sync-play-menu"], [aria-controls="app-remote-play-menu"]) {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 48px;
+    height: 48px;
+    padding-inline: 0;
+    margin-inline-start: var(--palatina-side-gutter);
+    visibility: hidden;
+}
+
+.palatina-drawer .MuiAppBar-root > .MuiToolbar-root:first-child > .MuiIconButton-root:first-child {
+    --palatina-bar: calc(var(--palatina-header-icon) * 0.994 / 24);
+    --palatina-bar-start: 14px;
+
+    margin-inline-start: -14px;
+}
+
 .MuiToolbar-root.palatina-header-nav > .MuiBox-root .MuiIconButton-root > .MuiAvatar-root::before,
-.MuiToolbar-root.palatina-header-nav > .MuiBox-root .MuiIconButton-root > .MuiAvatar-root::after {
+.palatina-drawer .MuiAppBar-root > .MuiToolbar-root:first-child > .MuiIconButton-root:first-child::before,
+.MuiToolbar-root.palatina-header-nav > .MuiBox-root .MuiIconButton-root > .MuiAvatar-root::after,
+.palatina-drawer .MuiAppBar-root > .MuiToolbar-root:first-child > .MuiIconButton-root:first-child::after {
     position: absolute;
     top: calc(50% - var(--palatina-bar));
-    left: 0;
+    left: var(--palatina-bar-start, 0);
     width: calc(20 * var(--palatina-bar));
     height: calc(2 * var(--palatina-bar));
     border-radius: var(--palatina-bar);
@@ -536,27 +635,33 @@ body:has(#indexPage:not(.hide) #homeTab.is-active) .MuiToolbar-root.palatina-hea
     transition: rotate 0.15s, translate 0.15s 0.15s, box-shadow 0.15s 0.15s;
 }
 
-.MuiToolbar-root.palatina-header-nav > .MuiBox-root .MuiIconButton-root > .MuiAvatar-root::before {
+.MuiToolbar-root.palatina-header-nav > .MuiBox-root .MuiIconButton-root > .MuiAvatar-root::before,
+.palatina-drawer .MuiAppBar-root > .MuiToolbar-root:first-child > .MuiIconButton-root:first-child::before {
     box-shadow: 0 calc(6 * var(--palatina-bar)) currentcolor;
     translate: 0 calc(-6 * var(--palatina-bar));
 }
 
-.MuiToolbar-root.palatina-header-nav > .MuiBox-root .MuiIconButton-root > .MuiAvatar-root::after {
+.MuiToolbar-root.palatina-header-nav > .MuiBox-root .MuiIconButton-root > .MuiAvatar-root::after,
+.palatina-drawer .MuiAppBar-root > .MuiToolbar-root:first-child > .MuiIconButton-root:first-child::after {
     translate: 0 calc(6 * var(--palatina-bar));
 }
 
 .palatina-side-open .MuiToolbar-root.palatina-header-nav > .MuiBox-root .MuiIconButton-root > .MuiAvatar-root::before,
-.palatina-side-open .MuiToolbar-root.palatina-header-nav > .MuiBox-root .MuiIconButton-root > .MuiAvatar-root::after {
+.palatina-drawer-open .MuiAppBar-root > .MuiToolbar-root:first-child > .MuiIconButton-root:first-child::before,
+.palatina-side-open .MuiToolbar-root.palatina-header-nav > .MuiBox-root .MuiIconButton-root > .MuiAvatar-root::after,
+.palatina-drawer-open .MuiAppBar-root > .MuiToolbar-root:first-child > .MuiIconButton-root:first-child::after {
     translate: calc(var(--palatina-icon-size) / 2 - 10 * var(--palatina-bar)) 0;
     transition: translate 0.15s, box-shadow 0.15s, rotate 0.15s 0.15s;
 }
 
-.palatina-side-open .MuiToolbar-root.palatina-header-nav > .MuiBox-root .MuiIconButton-root > .MuiAvatar-root::before {
+.palatina-side-open .MuiToolbar-root.palatina-header-nav > .MuiBox-root .MuiIconButton-root > .MuiAvatar-root::before,
+.palatina-drawer-open .MuiAppBar-root > .MuiToolbar-root:first-child > .MuiIconButton-root:first-child::before {
     box-shadow: 0 0 transparent;
     rotate: 45deg;
 }
 
-.palatina-side-open .MuiToolbar-root.palatina-header-nav > .MuiBox-root .MuiIconButton-root > .MuiAvatar-root::after {
+.palatina-side-open .MuiToolbar-root.palatina-header-nav > .MuiBox-root .MuiIconButton-root > .MuiAvatar-root::after,
+.palatina-drawer-open .MuiAppBar-root > .MuiToolbar-root:first-child > .MuiIconButton-root:first-child::after {
     rotate: -45deg;
 }
 
@@ -595,6 +700,10 @@ body:has(#indexPage:not(.hide) #homeTab.is-active) .MuiToolbar-root.palatina-hea
 
 .MuiToolbar-root.palatina-header-nav > .MuiBox-root > :is([aria-controls="app-sync-play-menu"], [aria-controls="app-remote-play-menu"]) .MuiSvgIcon-root {
     font-size: var(--palatina-icon-size) !important;
+}
+
+.palatina-drawer .MuiAppBar-root > .MuiToolbar-root:first-child > .MuiIconButton-root:first-child > .MuiSvgIcon-root {
+    visibility: hidden;
 }
 
 .palatina-side-mounted .MuiToolbar-root.palatina-header-nav > .MuiBox-root > :is([aria-controls="app-sync-play-menu"], [aria-controls="app-remote-play-menu"]) {
@@ -828,4 +937,73 @@ body:has(#indexPage:not(.hide) #homeTab.is-active) .MuiToolbar-root.palatina-hea
     .listItemImageButton {
         display: none;
     }
+}
+
+:is(button, a):is(.raised, .button-submit, .button-delete, .button-cancel):not(.fab, .more),
+.userPreferencesPage button[type="submit"].MuiButton-root {
+    min-height: var(--palatina-control-height);
+    padding-block: 0;
+    font-weight: 400;
+    line-height: normal;
+}
+
+.userPreferencesPage button[type="submit"].MuiButton-root {
+    border-radius: var(--palatina-radius);
+    background-color: var(--jf-palette-primary-main);
+    color: var(--jf-palette-primary-contrastText);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .userPreferencesPage button[type="submit"].MuiButton-root:hover {
+        background-color: var(--jf-palette-primary-dark);
+    }
+}
+
+.userPreferencesPage button[type="submit"].MuiButton-root:active {
+    background-color: var(--jf-palette-primary-dark);
+}
+
+.formDialogHeader > button:first-child {
+    margin-inline-start: -0.556em;
+}
+
+.formDialogHeader :is(button, a):last-child,
+.formDialogContent .listItem > button:last-child {
+    margin-inline-end: -0.556em !important;
+}
+
+.dialog .imageEditorCard .cardText > button {
+    margin: 0;
+}
+
+.dialog .imageEditorCard .cardText > button[disabled] {
+    display: none;
+}
+
+.dialog .imageEditorCard .cardText > button:last-child {
+    margin-inline-end: -0.556em;
+}
+
+:is(#listGenres, #listStudios, #listTags) .btnRemoveFromEditorList.btnRemoveFromEditorList {
+    --palatina-icon-size: 0.875rem;
+
+    margin: 0 !important;
+    padding: 0.5rem;
+}
+
+.formDialogHeader > a.btnHelp:last-child {
+    margin-inline-end: -0.25em !important;
+}
+
+.subtitleSearchForm .emby-select-iconbutton {
+    margin: 0;
+}
+
+.subtitleSearchForm .btnOpenUploadMenu {
+    margin-inline-end: -0.556em;
+}
+
+#fldUpload > .button-submit {
+    width: var(--palatina-form-button);
+    margin: 1.5rem auto 0;
 }

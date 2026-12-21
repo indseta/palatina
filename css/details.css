@@ -143,3 +143,24 @@
 .itemDetailPage.palatina-children #listChildrenCollapsible {
     display: none;
 }
+
+.layout-mobile .itemDetailPage :is(.itemMiscInfo, .mainDetailButtons) {
+    justify-content: flex-start;
+    text-align: start;
+}
+
+.layout-mobile .itemDetailPage .detailRibbon .mainDetailButtons {
+    margin-block: var(--palatina-gap-row) 0;
+    margin-inline: -0.72em 0;
+    padding-inline: 0;
+}
+
+.layout-mobile .itemDetailPage :is(.nameContainer, .itemName) {
+    justify-content: flex-start;
+    align-items: flex-start;
+    text-align: start;
+}
+
+.layout-mobile .itemDetailPage .detailRibbon {
+    padding-bottom: 0;
+}

@@ -1,0 +1,57 @@
+.formDialogContent :is(.uploadItemImageForm, .uploadSubtitleForm) > .flex {
+    display: none;
+}
+
+:is(.imageEditor-dropZone, .subtitleEditor-dropZone) {
+    height: 16rem;
+    margin: 0;
+    border: 1px dashed var(--palatina-color-track);
+    border-radius: var(--palatina-radius);
+    color: var(--palatina-color-text);
+}
+
+:is(.imageEditor-dropZone, .subtitleEditor-dropZone) input[type="file"] {
+    cursor: pointer;
+}
+
+:is(#dropImageText, #labelDropSubtitle)::before {
+    content: "";
+    display: block;
+    width: 2.5rem;
+    height: 2.5rem;
+    margin: 0 auto 0.75rem;
+    background-color: currentcolor;
+    mask: var(--palatina-drop-icon) center / contain no-repeat;
+}
+
+#dropImageText {
+    --palatina-drop-icon: var(--palatina-svg-image-24-filled);
+}
+
+#labelDropSubtitle {
+    --palatina-drop-icon: var(--palatina-svg-closed-caption-24-filled);
+}
+
+#subtitleOutput .material-icons {
+    margin-inline-end: 0.5rem;
+}
+
+#fldUpload {
+    padding-top: 1.25rem;
+}
+
+#fldUpload > br {
+    display: none;
+}
+
+.formDialogContent .uploadSubtitleForm .checkboxContainer {
+    display: block;
+    margin: 0;
+}
+
+.formDialogContent .uploadSubtitleForm .checkboxContainer > .emby-checkbox-label {
+    position: relative;
+    display: flex;
+    width: auto;
+    margin: 0 0 var(--palatina-gap-field);
+}

@@ -23,9 +23,6 @@
 
 #favoritesTab > .palatina-empty > .palatina-empty-title {
     margin: 0;
-    color: var(--palatina-color-text);
-    font-size: 1.5rem;
-    font-weight: 700;
 }
 
 #favoritesTab > .palatina-empty > .palatina-empty-text {

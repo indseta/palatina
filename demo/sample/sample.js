@@ -3,16 +3,24 @@ import { hasBackdrop, loadBackdrop } from "./backdrop.js";
 import { loadImages } from "./images.js";
 import { bindScrollers } from "./scroller.js";
 import { bindSliders } from "./slider.js";
+import { createPanel } from "./panel.js";
 import { startPlayer } from "./player.js";
 import { bindDialogs, closesDialog, isFormDialog } from "./dialogs.js";
 import { watchElements } from "./elements.js";
+import { translate } from "./js/wording.js";
 
 document.head.append(...document.body.querySelectorAll("meta"));
 const handheld = matchMedia("(max-width: 600px), (max-height: 500px)");
 const all = await (await fetch("screens.json")).json();
 const data = handheld.matches && all.phone ? all.phone : all;
 const names = Object.keys(data.screens);
-serveItems(data.screens);
+data.overlays.forEach((overlay) => {
+    overlay.trigger = overlay.trigger.replace(/\[aria-label='([^']+)'\]/g, (stock, label) => ":is(" + stock + ", [aria-label='" + translate(label) + "'])");
+    return;
+});
+const panel = createPanel(data === all ? [] : data.overlays, parse);
+const layers = data === all ? data.overlays : data.overlays.filter((overlay) => !["drawer", "user-menu"].includes(overlay.name));
+serveItems(all.screens);
 watchElements();
 const trail = [];
 let classes = [];
@@ -327,6 +335,7 @@ function show(name) {
     theme.disabled = !screen.custom;
     document.body.replaceChildren(...parse(screen.html).childNodes);
     linger();
+    panel.park(screen.kind, (hash) => data.screens[target(hash)] === screen);
     loadBackdrop(kept);
     loadImages(document.body);
     bindSliders(document.body);
@@ -449,7 +458,7 @@ function togglePlayed(button) {
     icon?.classList.toggle("playstatebutton-icon-played", played);
     icon?.classList.toggle("playstatebutton-icon-unplayed", !played);
     button.setAttribute("data-played", String(played));
-    button.title = played ? "Watched" : "Mark played";
+    button.title = played ? "Watched" : "Mark as watched";
     if (text) {
         text.innerText = button.title;
     }
@@ -476,7 +485,7 @@ function scrolled() {
 }
 
 function overlayFor(element) {
-    for (const overlay of data.overlays) {
+    for (const overlay of layers) {
         const trigger = element.closest(overlay.trigger);
         if (trigger && (!overlay.kinds || overlay.kinds.includes(current.kind))) {
             return { overlay: overlay, trigger: trigger };
@@ -489,6 +498,9 @@ function click(event) {
     const element = event.target;
     const prevented = event.defaultPrevented;
     if (element.closest(".palatina-menu")) {
+        return;
+    }
+    if (panel.click(event)) {
         return;
     }
     const link = element.closest("[data-sample-href], a[href^='#']");
@@ -578,6 +590,7 @@ function click(event) {
 
 function keydown(event) {
     if (event.key === "Escape") {
+        panel.close();
         closeLayer();
     }
     return;

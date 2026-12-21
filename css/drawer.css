@@ -1,0 +1,75 @@
+.palatina-drawer {
+    --palatina-side-panel: min(17rem, 80vw);
+    --palatina-side-shade: 30rem;
+}
+
+.MuiPaper-root.MuiDrawer-paper {
+    box-sizing: border-box;
+    width: var(--palatina-side-panel);
+    padding-top: var(--palatina-header-height, 48px);
+    overflow: hidden;
+    border: 0;
+    background: none;
+    box-shadow: none;
+}
+
+.MuiDrawer-root > .MuiBackdrop-root {
+    background: var(--palatina-side-gradient) 0 0 / var(--palatina-side-shade) 100% no-repeat;
+}
+
+.MuiDrawer-paper > [role="presentation"] {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+}
+
+.MuiDrawer-paper .MuiList-root {
+    flex: none;
+    padding: 0;
+}
+
+.MuiDrawer-paper .MuiListItem-root {
+    padding: 0;
+}
+
+.MuiDrawer-paper :is(.MuiDivider-root, .MuiListSubheader-root, .MuiListItem-root:has(img)) {
+    display: none;
+}
+
+.MuiDrawer-paper .palatina-drawer-list {
+    order: 1;
+    margin-top: auto;
+    padding-top: var(--palatina-side-row);
+    padding-bottom: max(env(safe-area-inset-bottom), 0.75rem);
+}
+
+.palatina-drawer-mounted .MuiAppBar-root.MuiAppBar-positionFixed {
+    z-index: 1301;
+    pointer-events: none;
+}
+
+.palatina-drawer-mounted.palatina-header-split .MuiAppBar-root.MuiAppBar-positionFixed {
+    z-index: auto;
+}
+
+.palatina-drawer-mounted.palatina-header-split .MuiAppBar-root.MuiAppBar-positionFixed > .MuiToolbar-root:first-child {
+    z-index: 1301;
+}
+
+.palatina-drawer-mounted .MuiAppBar-root > .MuiToolbar-root:first-child > .MuiIconButton-root:first-child {
+    pointer-events: auto;
+}
+
+.palatina-drawer .MuiAppBar-root > .MuiToolbar-root:first-child > .MuiBox-root {
+    transition: opacity 0.2s;
+}
+
+.palatina-drawer-open .MuiAppBar-root > .MuiToolbar-root:first-child > .MuiBox-root {
+    opacity: 0;
+}
+
+.palatina-drawer .MuiAppBar-root > .MuiToolbar-root:first-child > .MuiBox-root:has(> [aria-controls="app-user-menu"]) {
+    display: none;
+}

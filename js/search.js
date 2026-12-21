@@ -1,4 +1,4 @@
-import { escape, source } from "./cards.js";
+import { escape, number, source } from "./cards.js";
 import { english } from "./language.js";
 import { close, intercept, popup } from "./popup.js";
 
@@ -10,7 +10,7 @@ const copy = {
     search: "Search",
     close: "Close",
     suggestions: "Suggestions",
-    empty: "Sorry! No results found for \"{0}\""
+    empty: "No results for \"{0}\""
 };
 const titles = {
     Movie: "Movies",
@@ -21,7 +21,7 @@ const titles = {
     MusicAlbum: "Albums",
     Audio: "Songs",
     TvChannel: "Channels",
-    PhotoAlbum: "Photo Albums",
+    PhotoAlbum: "Photo albums",
     Photo: "Photos",
     AudioBook: "Audiobooks",
     Book: "Books",
@@ -134,11 +134,9 @@ function names(item) {
             subtitle: item.ProductionYear ? String(item.ProductionYear) : ""
         };
     }
-    const numbered = typeof item.ParentIndexNumber === "number" && typeof item.IndexNumber === "number";
-    const prefix = numbered ? "S" + item.ParentIndexNumber + ":E" + item.IndexNumber : "";
     return {
         title: item.SeriesName ?? item.Name ?? "",
-        subtitle: [prefix, item.Name].filter(Boolean).join(" · ")
+        subtitle: [number(item), item.Name].filter(Boolean).join(" - ")
     };
 }
 

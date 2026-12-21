@@ -1,0 +1,69 @@
+.editMetadataForm .metadataFormFields > div:first-child {
+    padding: 0 !important;
+}
+
+.editMetadataForm .metadataFormFields > [id$="Collapsible"] {
+    margin-top: var(--palatina-gap) !important;
+}
+
+.editMetadataForm [id$="Collapsible"] > h2 {
+    margin: 0 0 1.25rem !important;
+}
+
+.editMetadataForm [id$="Collapsible"]:has(> .paperList) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.editMetadataForm [id$="Collapsible"]:has(> .paperList) > h2 {
+    margin: 0 !important;
+}
+
+.editMetadataForm .paperList {
+    flex: 0 0 100%;
+    margin: 0;
+    background: none;
+    box-shadow: none;
+}
+
+:is(#listGenres, #listStudios, #listTags) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    padding-top: 0.75rem;
+}
+
+:is(#listGenres, #listStudios, #listTags):empty {
+    padding-top: 0;
+}
+
+.formDialogContent :is(#listGenres, #listStudios, #listTags) > .listItem {
+    width: auto;
+    min-height: 2.25rem;
+    padding-inline: 0.75rem 0.25rem;
+    border: 1px solid var(--palatina-color-divider);
+    border-radius: var(--palatina-radius);
+    background-color: var(--palatina-color-background);
+}
+
+#peopleList .btnEditPerson {
+    width: 100%;
+    padding-block: 0.75rem;
+}
+
+.editMetadataForm .selectContainer + .editorfieldDescription {
+    margin: 0 0 var(--palatina-gap-field);
+}
+
+.formDialogContent #txtOverview {
+    min-height: 10rem;
+}
+
+@media (width > 50em) {
+    #peopleList .btnEditPerson {
+        display: grid;
+        grid-template-columns: var(--palatina-field-columns);
+        column-gap: var(--palatina-form-gap);
+    }
+}

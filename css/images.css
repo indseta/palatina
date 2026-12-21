@@ -1,0 +1,132 @@
+.imageEditor-buttons {
+    margin: var(--palatina-gap) 0 1.25rem;
+}
+
+.imageEditor-buttons.first-imageEditor-buttons {
+    margin-top: 0;
+}
+
+#imagesContainer br,
+#backdropsContainer br {
+    display: none;
+}
+
+.formDialogContent :is(#images, #backdrops, .availableImagesList, .identificationSearchResultList) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.25rem 1rem;
+    justify-content: flex-start;
+}
+
+.formDialogContent :is(.imageEditorCard, .identificationSearchResultList > .card):is(.backdropCard, .squareCard) {
+    --palatina-card-columns: 3;
+}
+
+.formDialogContent :is(.imageEditorCard, .identificationSearchResultList > .card) {
+    --palatina-card-columns: 5;
+
+    box-sizing: border-box;
+    width: calc((100% - (var(--palatina-card-columns) - 1) * 1rem - 0.1px) / var(--palatina-card-columns));
+    margin: 0;
+    padding: 0;
+}
+
+.formDialogContent .imageEditorCard.bannerCard {
+    --palatina-card-columns: 2;
+}
+
+.formDialogContent .identificationSearchResultList .cardBox {
+    margin: 0 !important;
+}
+
+.dialog .imageEditorCard .cardBox {
+    margin: 0 !important;
+    background: none;
+    box-shadow: none;
+}
+
+.dialog .imageEditorCard .cardScalable {
+    overflow: hidden;
+    border-radius: var(--palatina-radius);
+    background-color: var(--palatina-color-placeholder) !important;
+}
+
+.dialog .imageEditorCard .cardFooter {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: start;
+    padding: var(--palatina-gap-row) 0 0;
+    background: none;
+}
+
+.dialog .imageEditorCard .cardText {
+    padding: 0;
+    color: var(--palatina-color-muted);
+    font-size: 0.875rem;
+    font-weight: 400;
+    text-align: start;
+}
+
+.dialog .cardCenteredText {
+    white-space: normal;
+}
+
+.dialog .imageEditorCard .cardTextCentered {
+    text-align: start !important;
+}
+
+.dialog .imageEditorCard .cardText:last-child {
+    grid-area: 1 / 2 / span 3;
+}
+
+.dialog .imageEditorCard h3.cardText {
+    color: var(--palatina-color-text);
+    font-size: 1rem;
+}
+
+.dialog .dialogContentInner > .flex:has(#selectImageProvider) {
+    gap: 1rem;
+    align-items: flex-end !important;
+    justify-content: flex-start !important;
+    margin: 0 0 1.25rem !important;
+}
+
+.dialog .flex:has(#selectImageProvider) > * {
+    min-height: var(--palatina-control-height);
+    margin: 0 !important;
+    line-height: var(--palatina-control-height);
+}
+
+.dialog .flex:has(#selectImageProvider) .selectContainer {
+    min-width: 12rem;
+    margin: 0;
+}
+
+.dialog .flex:has(#selectImageProvider) > .availableImagesPaging {
+    order: 1;
+    margin-inline-start: auto !important;
+}
+
+.dialog .flex:has(#selectImageProvider) > .emby-checkbox-label {
+    display: flex;
+    align-items: center;
+}
+
+.dialog .flex:has(#selectImageProvider) > .emby-checkbox-label > .checkboxOutline {
+    top: calc(50% - var(--palatina-icon-size) / 2);
+}
+
+@media (width <= 50em) {
+    .formDialogContent :is(.imageEditorCard, .identificationSearchResultList > .card) {
+        --palatina-card-columns: 3;
+    }
+
+    .formDialogContent .imageEditorCard.bannerCard {
+        --palatina-card-columns: 1;
+    }
+
+    .formDialogContent :is(.imageEditorCard, .identificationSearchResultList > .card):is(.backdropCard, .squareCard),
+    .availableImagesList .imageEditorCard.portraitCard {
+        --palatina-card-columns: 2;
+    }
+}
