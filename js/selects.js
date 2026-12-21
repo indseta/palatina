@@ -90,6 +90,8 @@ function scroll(event) {
 
 function key(event) {
     if (state.menu && event.key === "Escape") {
+        event.preventDefault();
+        event.stopImmediatePropagation();
         close();
     }
     return;
