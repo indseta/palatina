@@ -15,7 +15,8 @@ const state = {
     index: 0,
     turn: 0,
     depth: 1,
-    layer: null
+    layer: null,
+    starting: false
 };
 
 function decode(url) {
@@ -261,6 +262,23 @@ function forward(button) {
     return;
 }
 
+function resume(button) {
+    const client = window.ApiClient;
+    if (state.starting) {
+        return;
+    }
+    state.starting = true;
+    client.getItem(client.getCurrentUserId(), button.dataset.id).then((item) => {
+        button.dataset.positionticks = String(item.UserData?.PlaybackPositionTicks ?? 0);
+        return;
+    }).catch(() => null).finally(() => {
+        state.starting = false;
+        forward(button);
+        return;
+    });
+    return;
+}
+
 function open(entry) {
     const link = element("a", "");
     link.href = "#/details?id=" + entry.item.Id + "&serverId=" + entry.item.ServerId;
@@ -280,7 +298,7 @@ function click(event) {
     const button = event.target.closest(".palatina-spotlight-play");
     if (button) {
         event.preventDefault();
-        forward(button);
+        resume(button);
         return;
     }
     const entry = state.items[state.index];
