@@ -132,7 +132,7 @@ function show(page, params) {
     }
     const had = backdrop.classList.contains("palatina-shown");
     hide(backdrop);
-    lookup(client, id).then((item) => {
+    lookup(client, id, (item) => {
         if (state.page !== page || settled(backdrop)) {
             return;
         }
@@ -151,7 +151,7 @@ function show(page, params) {
             list: list
         };
         return;
-    }).catch(() => null);
+    });
     return;
 }
 

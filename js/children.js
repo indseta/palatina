@@ -69,12 +69,12 @@ function show(page, params) {
     if (!id || !client) {
         return;
     }
-    lookup(client, id).then((item) => {
+    lookup(client, id, (item) => {
         if (shown.get(page) === id) {
             mount(page, item);
         }
         return;
-    }).catch(() => null);
+    });
     return;
 }
 
