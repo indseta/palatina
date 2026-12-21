@@ -35,8 +35,7 @@ const kinds = {
 };
 const state = {
     ticket: 0,
-    timer: 0,
-    user: null
+    timer: 0
 };
 
 function get(client, path, query) {
@@ -44,8 +43,7 @@ function get(client, path, query) {
 }
 
 function viewer(client) {
-    state.user ??= client.getCurrentUser().catch(() => null);
-    return state.user;
+    return client.getCurrentUser().catch(() => null);
 }
 
 function scope(link) {
