@@ -42,12 +42,40 @@
     display: none;
 }
 
+.layout-mobile .itemBackdrop {
+    height: var(--palatina-backdrop-height);
+}
+
 .detailLogo,
 [dir="rtl"] .detailLogo {
-    top: min(calc((var(--palatina-backdrop-height) - 16vh + var(--palatina-scroll, 0px)) / 2), calc(var(--palatina-backdrop-height) - 16vh - var(--palatina-gap)));
+    top: min(calc((var(--palatina-backdrop-height) - var(--palatina-logo-height) + var(--palatina-scroll, 0px)) / 2), calc(var(--palatina-backdrop-height) - var(--palatina-logo-height) - var(--palatina-gap)));
     right: 0;
     left: 0;
+    height: var(--palatina-logo-height);
     margin: 0 auto;
+}
+
+:is(.layout-desktop, .layout-mobile) .detailLogo {
+    display: block;
+}
+
+.layout-mobile .detailLogo {
+    width: min(60vw, 20rem);
+    margin-top: -48px;
+}
+
+@supports (animation-timeline: scroll()) {
+    .layout-mobile .detailLogo.lazy:is(.lazy-image-fadein, .lazy-image-fadein-fast) {
+        animation: palatina-ready 1ms, palatina-drift linear both;
+        animation-timeline: auto, scroll(root);
+        animation-range: normal, 0 calc(var(--palatina-backdrop-height) - var(--palatina-logo-height) - 2 * var(--palatina-gap));
+    }
+}
+
+@keyframes palatina-drift {
+    to {
+        transform: translateY(calc((var(--palatina-backdrop-height) - var(--palatina-logo-height)) / 2 - var(--palatina-gap)));
+    }
 }
 
 .layout-mobile :is([dir="ltr"], [dir="rtl"]) .infoWrapper {
