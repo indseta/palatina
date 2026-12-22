@@ -64,20 +64,6 @@
     margin-top: -48px;
 }
 
-@supports (animation-timeline: scroll()) {
-    .layout-mobile .detailLogo.lazy:is(.lazy-image-fadein, .lazy-image-fadein-fast) {
-        animation: palatina-ready 1ms, palatina-drift linear both;
-        animation-timeline: auto, scroll(root);
-        animation-range: normal, 0 calc(var(--palatina-backdrop-height) - var(--palatina-logo-height) - 2 * var(--palatina-gap));
-    }
-}
-
-@keyframes palatina-drift {
-    to {
-        transform: translateY(calc((var(--palatina-backdrop-height) - var(--palatina-logo-height)) / 2 - var(--palatina-gap)));
-    }
-}
-
 .layout-mobile :is([dir="ltr"], [dir="rtl"]) .infoWrapper {
     padding-right: 0;
     padding-left: 0;
