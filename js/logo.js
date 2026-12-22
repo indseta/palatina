@@ -10,7 +10,8 @@ function update() {
 }
 
 function show(page) {
-    state.logo = page.classList.contains("itemDetailPage") ? page.querySelector(".detailLogo") : null;
+    const follows = page.classList.contains("itemDetailPage") && !document.documentElement.classList.contains("layout-mobile");
+    state.logo = follows ? page.querySelector(".detailLogo") : null;
     update();
     return;
 }
