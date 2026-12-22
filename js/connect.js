@@ -5,7 +5,7 @@ import { intercept, opened, popup } from "./popup.js";
 const links = "a[href^='#/quickconnect']";
 const copy = {
     title: "Quick Connect",
-    text: "Select Quick Connect on the device to be signed in, then enter the code shown there.",
+    text: "Open Quick Connect on the other device, then enter the code it shows.",
     user: "User",
     code: "Quick Connect code",
     submit: "Authorize",

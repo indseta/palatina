@@ -145,11 +145,28 @@ function watch(page) {
     return;
 }
 
+function agree(dialog) {
+    if (!dialog.textContent.includes("will be removed")) {
+        return;
+    }
+    dialog.querySelectorAll(".btnOption, .MuiDialogActions-root > button").forEach((button) => {
+        const walker = document.createTreeWalker(button, NodeFilter.SHOW_TEXT);
+        while (walker.nextNode()) {
+            if (["Delete", "OK"].includes(walker.currentNode.data.trim())) {
+                walker.currentNode.data = "Remove";
+            }
+        }
+        return;
+    });
+    return;
+}
+
 function dialogs() {
     new MutationObserver((changes) => {
-        const added = changes.flatMap((change) => [...change.addedNodes]).filter((node) => node.classList?.contains("dialogContainer"));
+        const added = changes.flatMap((change) => [...change.addedNodes]).filter((node) => node.matches?.(".dialogContainer, .MuiDialog-root"));
         if (added.length > 0 && english()) {
             added.forEach(correct);
+            added.forEach(agree);
         }
         return;
     }).observe(document.body, { childList: true });
