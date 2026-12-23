@@ -35,24 +35,40 @@
     --palatina-side-row: calc(0.875rem * 1.5 + 24px);
     --palatina-side-panel: calc(var(--palatina-side-gutter) + var(--palatina-side-width));
     --palatina-side-shade: min(1.75 * var(--palatina-side-panel), 30vw);
+    --palatina-side-alpha: 95%;
     --palatina-side-gradient: linear-gradient(
         to right,
-        rgb(var(--palatina-color-background-channel) / 95%) 0%,
-        rgb(var(--palatina-color-background-channel) / 95%) 6.2%,
-        rgb(var(--palatina-color-background-channel) / 95%) 12.5%,
-        rgb(var(--palatina-color-background-channel) / 94.8%) 18.8%,
-        rgb(var(--palatina-color-background-channel) / 94.3%) 25%,
-        rgb(var(--palatina-color-background-channel) / 93%) 31.2%,
-        rgb(var(--palatina-color-background-channel) / 90.3%) 37.5%,
-        rgb(var(--palatina-color-background-channel) / 85.6%) 43.8%,
-        rgb(var(--palatina-color-background-channel) / 78.5%) 50%,
-        rgb(var(--palatina-color-background-channel) / 68.7%) 56.2%,
-        rgb(var(--palatina-color-background-channel) / 56.4%) 62.5%,
-        rgb(var(--palatina-color-background-channel) / 42.4%) 68.8%,
-        rgb(var(--palatina-color-background-channel) / 28%) 75%,
-        rgb(var(--palatina-color-background-channel) / 15.2%) 81.2%,
-        rgb(var(--palatina-color-background-channel) / 5.7%) 87.5%,
-        rgb(var(--palatina-color-background-channel) / 0.9%) 93.8%,
+        rgb(var(--palatina-color-background-channel) / var(--palatina-side-alpha)) 0%,
+        rgb(var(--palatina-color-background-channel) / var(--palatina-side-alpha)) 6.2%,
+        rgb(var(--palatina-color-background-channel) / var(--palatina-side-alpha)) 12.5%,
+        rgb(var(--palatina-color-background-channel) / calc(var(--palatina-side-alpha) * 0.998)) 18.8%,
+        rgb(var(--palatina-color-background-channel) / calc(var(--palatina-side-alpha) * 0.993)) 25%,
+        rgb(var(--palatina-color-background-channel) / calc(var(--palatina-side-alpha) * 0.979)) 31.2%,
+        rgb(var(--palatina-color-background-channel) / calc(var(--palatina-side-alpha) * 0.951)) 37.5%,
+        rgb(var(--palatina-color-background-channel) / calc(var(--palatina-side-alpha) * 0.901)) 43.8%,
+        rgb(var(--palatina-color-background-channel) / calc(var(--palatina-side-alpha) * 0.826)) 50%,
+        rgb(var(--palatina-color-background-channel) / calc(var(--palatina-side-alpha) * 0.723)) 56.2%,
+        rgb(var(--palatina-color-background-channel) / calc(var(--palatina-side-alpha) * 0.594)) 62.5%,
+        rgb(var(--palatina-color-background-channel) / calc(var(--palatina-side-alpha) * 0.446)) 68.8%,
+        rgb(var(--palatina-color-background-channel) / calc(var(--palatina-side-alpha) * 0.295)) 75%,
+        rgb(var(--palatina-color-background-channel) / calc(var(--palatina-side-alpha) * 0.16)) 81.2%,
+        rgb(var(--palatina-color-background-channel) / calc(var(--palatina-side-alpha) * 0.06)) 87.5%,
+        rgb(var(--palatina-color-background-channel) / calc(var(--palatina-side-alpha) * 0.009)) 93.8%,
+        transparent
+    );
+    --palatina-top-gradient: linear-gradient(
+        rgb(var(--palatina-color-background-channel) / 75%) 0%,
+        rgb(var(--palatina-color-background-channel) / 55.4%) 19%,
+        rgb(var(--palatina-color-background-channel) / 40.6%) 34%,
+        rgb(var(--palatina-color-background-channel) / 28.6%) 47%,
+        rgb(var(--palatina-color-background-channel) / 20.9%) 56.5%,
+        rgb(var(--palatina-color-background-channel) / 14.6%) 65%,
+        rgb(var(--palatina-color-background-channel) / 9.4%) 73%,
+        rgb(var(--palatina-color-background-channel) / 5.6%) 80.2%,
+        rgb(var(--palatina-color-background-channel) / 3.1%) 86.1%,
+        rgb(var(--palatina-color-background-channel) / 1.6%) 91%,
+        rgb(var(--palatina-color-background-channel) / 0.6%) 95.2%,
+        rgb(var(--palatina-color-background-channel) / 0.1%) 98.2%,
         transparent
     );
     --palatina-side-nudge: 12px;

@@ -1,6 +1,7 @@
 .palatina-drawer {
     --palatina-side-panel: min(17rem, 80vw);
-    --palatina-side-shade: 30rem;
+    --palatina-side-shade: 36rem;
+    --palatina-side-alpha: 100%;
 }
 
 .MuiPaper-root.MuiDrawer-paper {
@@ -23,6 +24,13 @@
     height: 100%;
     overflow-y: auto;
     overscroll-behavior: contain;
+}
+
+.palatina-drawer .MuiDrawer-modal,
+.palatina-drawer .MuiDrawer-modal > .MuiBackdrop-root,
+.palatina-drawer-fits .MuiDrawer-paper > [role="presentation"],
+.palatina-drawer-mounted .MuiAppBar-root {
+    touch-action: none;
 }
 
 .MuiDrawer-paper .MuiList-root {

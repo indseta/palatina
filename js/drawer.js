@@ -64,7 +64,9 @@ function change() {
     if (root) {
         fill(root);
     }
+    const pane = root?.querySelector(".MuiDrawer-paper > [role='presentation']");
     html.classList.toggle("palatina-drawer-mounted", mounted);
+    html.classList.toggle("palatina-drawer-fits", mounted && Boolean(pane) && pane.scrollHeight <= pane.clientHeight);
     html.classList.toggle("palatina-drawer-open", mounted && root.querySelector(".MuiDrawer-paper")?.style.transform === "none");
     return;
 }
@@ -92,5 +94,6 @@ function sync() {
 export function start() {
     sync();
     new MutationObserver(sync).observe(document.body, { childList: true });
+    window.addEventListener("resize", change);
     return;
 }
