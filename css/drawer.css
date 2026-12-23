@@ -1,6 +1,7 @@
 .palatina-drawer {
     --palatina-side-panel: min(17rem, 80vw);
-    --palatina-side-shade: 30rem;
+    --palatina-side-shade: 36rem;
+    --palatina-side-alpha: 100%;
 }
 
 .MuiPaper-root.MuiDrawer-paper {
