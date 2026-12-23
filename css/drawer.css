@@ -26,6 +26,13 @@
     overscroll-behavior: contain;
 }
 
+.palatina-drawer .MuiDrawer-modal,
+.palatina-drawer .MuiDrawer-modal > .MuiBackdrop-root,
+.palatina-drawer-fits .MuiDrawer-paper > [role="presentation"],
+.palatina-drawer-mounted .MuiAppBar-root {
+    touch-action: none;
+}
+
 .MuiDrawer-paper .MuiList-root {
     flex: none;
     padding: 0;

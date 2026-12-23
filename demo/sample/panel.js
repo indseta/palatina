@@ -8,6 +8,7 @@ function style(root, open) {
     if (root.id !== "app-user-menu") {
         root.querySelector(".MuiBackdrop-root").style.opacity = open ? "1" : "0";
         paper.style.transform = open ? "none" : "translateX(-100%)";
+        document.body.style.overflow = open ? "hidden" : "";
     } else {
         paper.style.opacity = "0";
     }
@@ -44,6 +45,7 @@ export function createPanel(overlays, parse) {
     };
     const park = (kind, selected) => {
         clearTimeout(state.timer);
+        document.body.style.overflow = "";
         state.root = null;
         state.open = false;
         if (!drawer || !menu || without.includes(kind)) {
