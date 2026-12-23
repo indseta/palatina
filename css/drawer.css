@@ -14,6 +14,10 @@
     box-shadow: none;
 }
 
+.palatina-drawer .MuiPaper-root.MuiDrawer-paper {
+    padding-bottom: var(--palatina-footer-height, 0);
+}
+
 .MuiDrawer-root > .MuiBackdrop-root {
     background: var(--palatina-side-gradient) 0 0 / var(--palatina-side-shade) 100% no-repeat;
 }
@@ -49,8 +53,9 @@
 .MuiDrawer-paper .palatina-drawer-list {
     order: 1;
     margin-top: auto;
+    margin-bottom: 0;
     padding-top: var(--palatina-side-row);
-    padding-bottom: max(env(safe-area-inset-bottom), 0.75rem);
+    padding-bottom: max(env(safe-area-inset-bottom), calc((var(--palatina-header-height, 48px) - var(--palatina-side-row)) / 2));
 }
 
 .palatina-drawer-mounted .MuiAppBar-root.MuiAppBar-positionFixed {
