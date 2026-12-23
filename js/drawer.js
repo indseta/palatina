@@ -3,6 +3,7 @@ const entries = "#app-user-menu [role='menuitem']:not([href='#/metadata'])";
 const buttons = ".MuiAppBar-root [aria-controls='app-sync-play-menu'], .MuiAppBar-root [aria-controls='app-remote-play-menu']";
 const state = {
     root: null,
+    footer: null,
     sources: []
 };
 
@@ -72,6 +73,11 @@ function change() {
 }
 
 const watch = new MutationObserver(change);
+const resize = new ResizeObserver((entries) => {
+    document.documentElement.style.setProperty("--palatina-footer-height", entries.at(-1).contentRect.height + "px");
+    change();
+    return;
+});
 
 function sync() {
     const root = document.querySelector(drawers);
@@ -85,6 +91,14 @@ function sync() {
             });
         }
         state.root = root;
+    }
+    const footer = document.querySelector("body > .appfooter");
+    if (footer !== state.footer) {
+        resize.disconnect();
+        if (footer) {
+            resize.observe(footer);
+        }
+        state.footer = footer;
     }
     document.documentElement.classList.toggle("palatina-drawer", Boolean(root));
     change();
