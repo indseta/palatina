@@ -24,16 +24,48 @@
     opacity: 0;
 }
 
+html.palatina-spotlight-rest {
+    background-color: var(--palatina-spotlight-edge, var(--palatina-color-background));
+}
+
+.palatina-spotlight-rest .palatina-spotlight-arts {
+    mask-image: linear-gradient(transparent, #000 2rem, #000 45%, rgb(0 0 0 / 35%) 78%, transparent);
+}
+
 .palatina-spotlight-backing {
     position: fixed;
     top: 0;
     inset-inline: 0;
     height: var(--palatina-spotlight-height);
-    background: center 25% / cover no-repeat;
     z-index: -1;
     clip-path: inset(0 0 80% 0);
     visibility: hidden;
     pointer-events: none;
+}
+
+.palatina-spotlight-top .palatina-spotlight-backing {
+    visibility: visible;
+}
+
+.palatina-spotlight-rest .palatina-spotlight-backing {
+    clip-path: inset(0 0 55% 0);
+}
+
+.palatina-spotlight-backing > div,
+.palatina-spotlight-backing > div > div {
+    position: absolute;
+    inset: 0;
+}
+
+.palatina-spotlight-backing > div > div {
+    background: center 25% / cover no-repeat;
+    mask-image: linear-gradient(#000 2rem, transparent 3.5rem);
+}
+
+.palatina-spotlight-backing canvas {
+    display: block;
+    width: 100%;
+    height: 45%;
 }
 
 .palatina-spotlight-horizon {
@@ -50,10 +82,13 @@
     inset: 0;
     width: 100%;
     height: 100%;
-    animation: palatina-spotlight-horizon 0.8s ease;
 }
 
-@keyframes palatina-spotlight-horizon {
+:is(.palatina-spotlight-backing, .palatina-spotlight-horizon) > * + * {
+    animation: palatina-spotlight-over 0.8s ease;
+}
+
+@keyframes palatina-spotlight-over {
     from {
         opacity: 0;
     }
@@ -61,11 +96,6 @@
 
 .palatina-spotlight.is-pulled {
     overflow: visible;
-}
-
-.palatina-spotlight-moving {
-    translate: 0 var(--palatina-spotlight-pull, 0);
-    will-change: translate;
 }
 
 @media not ((hover: hover) and (pointer: fine)) {
@@ -82,19 +112,6 @@
 
     .palatina-spotlight.is-pulled .palatina-spotlight-horizon {
         margin-top: calc(-1 * var(--palatina-spotlight-above));
-    }
-}
-
-@media not ((hover: hover) and (pointer: fine)) {
-    .palatina-spotlight-top .palatina-spotlight-backing {
-        visibility: visible;
-    }
-}
-
-@media (hover: hover) and (pointer: fine) {
-    html.palatina-spotlight-near,
-    .palatina-spotlight-near > body {
-        overscroll-behavior-y: none;
     }
 }
 
