@@ -196,8 +196,8 @@ function swap(hero, index, node) {
     state.index = index;
     const cold = Boolean(hero.querySelector(":scope > .palatina-spotlight-veil:not([data-leaving])"));
     hero.classList.toggle("palatina-spotlight-cold", cold);
+    paint(hero, backdrops.get(state.items[index].art.backdrop));
     reveal(hero, index);
-    paint(hero, state.items[index].art.backdrop);
     const dots = hero.querySelectorAll(".palatina-spotlight-pager > button");
     dots.forEach((dot) => dot.classList.remove("is-active"));
     hero.getBoundingClientRect();
