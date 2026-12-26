@@ -24,26 +24,45 @@
     opacity: 0;
 }
 
-.palatina-spotlight-glow {
+.palatina-spotlight-backing {
     position: fixed;
     top: 0;
     inset-inline: 0;
-    height: calc(var(--palatina-spotlight-height) * 0.45);
-    background: center / 100% 100% no-repeat;
+    height: var(--palatina-spotlight-height);
+    background: center 25% / cover no-repeat;
+    z-index: -1;
+    clip-path: inset(0 0 80% 0);
     visibility: hidden;
     pointer-events: none;
 }
 
-.palatina-spotlight-top .palatina-spotlight-glow {
-    visibility: visible;
+.palatina-spotlight.is-stretched :is(.palatina-spotlight-arts, .palatina-spotlight-surface) {
+    transform: scale(var(--palatina-spotlight-stretch, 1));
+    transform-origin: top;
+    will-change: transform;
 }
 
-html.palatina-spotlight-top {
-    background-color: var(--palatina-spotlight-edge, var(--palatina-color-background));
+.palatina-spotlight.is-pulled :is(.palatina-spotlight-arts, .palatina-spotlight-surface) {
+    position: fixed;
+    bottom: auto;
+    height: var(--palatina-spotlight-height);
+}
+
+@media not ((hover: hover) and (pointer: fine)) {
+    .palatina-spotlight-top .palatina-spotlight-backing {
+        visibility: visible;
+    }
+}
+
+@media (hover: hover) and (pointer: fine) {
+    html.palatina-spotlight-near,
+    .palatina-spotlight-near > body {
+        overscroll-behavior-y: none;
+    }
 }
 
 @media (width > 50em) {
-    .palatina-spotlight-arts::after {
+    :is(.palatina-spotlight-arts, .palatina-spotlight-backing)::after {
         position: absolute;
         inset: 0;
         z-index: 99;
@@ -51,7 +70,7 @@ html.palatina-spotlight-top {
         background: linear-gradient(to var(--palatina-spotlight-side, right), rgb(var(--palatina-color-background-channel) / 85%), rgb(var(--palatina-color-background-channel) / 55%) 32%, transparent 62%);
     }
 
-    [dir="rtl"] .palatina-spotlight-arts::after {
+    [dir="rtl"] :is(.palatina-spotlight-arts, .palatina-spotlight-backing)::after {
         --palatina-spotlight-side: left;
     }
 }
