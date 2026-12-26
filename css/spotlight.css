@@ -36,12 +36,6 @@
     pointer-events: none;
 }
 
-.palatina-spotlight.is-stretched :is(.palatina-spotlight-arts, .palatina-spotlight-surface) {
-    transform: scale(var(--palatina-spotlight-stretch, 1));
-    transform-origin: top;
-    will-change: transform;
-}
-
 .palatina-spotlight.is-pulled :is(.palatina-spotlight-arts, .palatina-spotlight-surface) {
     position: fixed;
     bottom: auto;
