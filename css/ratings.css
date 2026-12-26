@@ -1,0 +1,30 @@
+.mediaInfoCriticRating {
+    display: none;
+}
+
+.starRatingContainer.palatina-rating {
+    position: relative;
+    display: block;
+    width: 6.25em;
+    height: 1.25em;
+    color: transparent;
+    overflow: hidden;
+    white-space: nowrap;
+    user-select: none;
+}
+
+.palatina-rating > :is(.starIcon, .MuiSvgIcon-root) {
+    display: none;
+}
+
+.palatina-rating::before {
+    position: absolute;
+    inset: 0;
+    content: "";
+    background: linear-gradient(to var(--palatina-rating-side, right), var(--palatina-color-star) var(--palatina-rating), var(--palatina-color-track) var(--palatina-rating));
+    mask: var(--palatina-svg-star-24-filled) left center / 20% 100% repeat-x;
+}
+
+[dir="rtl"] .palatina-rating::before {
+    --palatina-rating-side: left;
+}

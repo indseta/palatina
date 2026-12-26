@@ -13,6 +13,7 @@
     --palatina-skeleton-cycle: 1.6s;
     --palatina-color-favorite: #ff453a;
     --palatina-color-played: #30d158;
+    --palatina-color-star: #f2b01e;
     --palatina-color-divider: rgb(var(--palatina-color-highlight-channel) / 12%);
     --palatina-color-glass: rgb(var(--palatina-color-background-channel) / 60%);
     --palatina-glass-blur: blur(16px);
