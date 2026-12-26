@@ -23,24 +23,8 @@ const blurs = [
     }
 ];
 
-const fold = 48;
-const melts = [
-    {
-        size: 8,
-        from: 32,
-        to: 48
-    },
-    {
-        size: 24,
-        from: 40,
-        to: 76
-    },
-    {
-        size: 48,
-        from: 64,
-        to: 130
-    }
-];
+const columns = 16;
+const spread = 18;
 
 function surface(width, height) {
     const canvas = document.createElement("canvas");
@@ -131,25 +115,27 @@ export function horizon(image, width, height, above) {
     return melted(tiled(image, width, height, above, scale), scale, above, levels);
 }
 
-export function echo(image, width, height, depth) {
-    const scale = detail(image, width, height);
-    const length = depth + fold * 2;
-    const band = tiled(image, width, height, 0, scale);
-    const strip = surface(width * scale, length * scale);
-    const tile = fold * scale;
-    for (let index = 0; index * fold < length; index += 1) {
-        strip.context.save();
-        strip.context.translate(0, (index + index % 2) * tile);
-        strip.context.scale(1, index % 2 ? -1 : 1);
-        strip.context.drawImage(band, 0, 0, band.width, tile, 0, 0, band.width, tile);
-        strip.context.restore();
+function softened(source) {
+    const target = surface(source.width, 1);
+    for (let index = 0; index <= spread * 2; index += 1) {
+        target.context.globalAlpha = 1 / (index + 1);
+        target.context.drawImage(source, index % 2 ? (index + 1) / 2 : index / -2, 0);
     }
-    const levels = melts.map((melt) => ({
-        size: melt.size,
-        from: melt.from / length,
-        to: melt.to / length
-    }));
-    return melted(strip.canvas, scale, depth, levels);
+    return target.canvas;
+}
+
+export function glow(image, width, height) {
+    const band = tiled(image, width, height, 0, detail(image, width, height));
+    let canvas = surface(band.width, band.height / 2).canvas;
+    canvas.getContext("2d").drawImage(band, 0, 0);
+    while (canvas.width > columns) {
+        canvas = resized(canvas, canvas.width / 2, canvas.height / 2);
+    }
+    canvas = resized(canvas, canvas.width, 1);
+    for (let step = 0; step < 4; step += 1) {
+        canvas = resized(canvas, canvas.width * 2, 1);
+    }
+    return softened(softened(canvas));
 }
 
 export function tone(image) {

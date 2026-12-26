@@ -1,12 +1,15 @@
-import { echo, horizon, tone } from "./horizon.js";
+import { glow, horizon, tone } from "./horizon.js";
 import { onShow } from "./router.js";
 
+const bounce = "palatina-spotlight-bounce";
+const settled = 600;
 const mouse = window.matchMedia("(hover: hover) and (pointer: fine)");
 const state = {
     hero: null,
     image: null,
     size: "",
-    resize: 0
+    resize: 0,
+    wheeled: 0
 };
 
 function active() {
@@ -52,6 +55,9 @@ function update() {
         align();
     }
     root.toggle("palatina-spotlight-rest", rests);
+    if (!rests) {
+        root.remove(bounce);
+    }
     root.toggle("palatina-spotlight-top", shown && offset < state.hero.clientHeight / 4);
     if (shown && !mouse.matches && (offset < 0 || state.hero.classList.contains("is-pulled"))) {
         pull(Math.max(0, -offset));
@@ -59,12 +65,21 @@ function update() {
     return;
 }
 
-function behind(width, height) {
-    const copy = document.createElement("div");
-    const picture = document.createElement("div");
-    picture.style.backgroundImage = "url(\"" + state.image.src + "\")";
-    copy.append(echo(state.image, width, height, Math.round(height * 0.45)), picture);
-    return copy;
+function wheel(event) {
+    const root = document.documentElement.classList;
+    const precise = event.deltaMode === WheelEvent.DOM_DELTA_PIXEL && Math.abs(event.deltaY) < 50;
+    if (precise && event.deltaY < 0 && root.contains("palatina-spotlight-rest")) {
+        root.add(bounce);
+    }
+    state.wheeled = event.timeStamp;
+    return;
+}
+
+function settle(event) {
+    if (event.timeStamp - state.wheeled > settled) {
+        document.documentElement.classList.remove(bounce);
+    }
+    return;
 }
 
 function draw() {
@@ -75,7 +90,7 @@ function draw() {
         return;
     }
     state.size = width + "x" + height;
-    stack(layer("backing"), behind(width, height));
+    stack(layer("backing"), glow(state.image, width, height));
     if (mouse.matches) {
         return;
     }
@@ -135,6 +150,8 @@ export function track(hero) {
 export function start() {
     onShow(update);
     window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("wheel", wheel, { passive: true });
+    window.addEventListener("pointermove", settle, { passive: true });
     window.addEventListener("resize", resize, { passive: true });
     mouse.addEventListener("change", draw);
     return;
