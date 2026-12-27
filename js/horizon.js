@@ -1,5 +1,28 @@
 export const under = 0.3;
-const sharpest = 3;
+const sharpest = 2;
+const blurs = [
+    {
+        size: 4,
+        from: 0,
+        to: 0.035
+    },
+    {
+        size: 12,
+        from: 0.015,
+        to: 0.1
+    },
+    {
+        size: 32,
+        from: 0.06,
+        to: 0.25
+    },
+    {
+        size: 72,
+        from: 0.2,
+        to: 0.55
+    }
+];
+
 const columns = 16;
 const spread = 18;
 
@@ -44,12 +67,52 @@ function tiled(image, width, height, above, scale) {
     return target.canvas;
 }
 
+function blurred(source, steps) {
+    let canvas = source;
+    for (let step = 0; step < steps; step += 1) {
+        canvas = resized(canvas, canvas.width / 2, canvas.height / 2);
+    }
+    for (let step = 0; step < Math.min(steps - 1, 3); step += 1) {
+        canvas = resized(canvas, canvas.width * 2, canvas.height * 2);
+    }
+    return canvas;
+}
+
+function veil(canvas, from, to) {
+    const context = canvas.getContext("2d");
+    const fade = context.createLinearGradient(0, from * canvas.height, 0, to * canvas.height);
+    fade.addColorStop(0, "rgb(0 0 0 / 0%)");
+    fade.addColorStop(1, "rgb(0 0 0)");
+    context.globalCompositeOperation = "destination-in";
+    context.fillStyle = fade;
+    context.fillRect(0, 0, canvas.width, canvas.height);
+    return canvas;
+}
+
 function detail(image, width, height) {
     return Math.min(window.devicePixelRatio, sharpest, 1 / covering(image, width, height));
 }
 
+function melted(strip, scale, levels) {
+    const target = surface(strip.width, strip.height);
+    target.context.drawImage(strip, 0, 0);
+    levels.forEach((level) => {
+        const steps = Math.max(2, Math.round(Math.log2(level.size * scale)));
+        target.context.drawImage(veil(blurred(strip, steps), level.from, level.to), 0, 0, strip.width, strip.height);
+        return;
+    });
+    return target.canvas;
+}
+
 export function horizon(image, width, height, above) {
-    return tiled(image, width, height, above, detail(image, width, height));
+    const scale = detail(image, width, height);
+    const length = above + height * under;
+    const levels = blurs.map((blur) => ({
+        size: blur.size,
+        from: (above - blur.from * height) / length,
+        to: (above - blur.to * height) / length
+    }));
+    return melted(tiled(image, width, height, above, scale), scale, levels);
 }
 
 function softened(source) {
