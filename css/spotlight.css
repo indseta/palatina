@@ -91,24 +91,13 @@ html.palatina-spotlight-rest {
     }
 }
 
-.palatina-spotlight.is-pulled {
-    overflow: visible;
-}
-
 @media not ((hover: hover) and (pointer: fine)) {
-    .palatina-spotlight.is-pulled :is(.palatina-spotlight-horizon, .palatina-spotlight-arts, .palatina-spotlight-surface) {
-        position: fixed;
-        inset: 0 0 auto;
-        translate: 0 var(--palatina-spotlight-pull, 0);
-        will-change: translate;
+    .palatina-spotlight {
+        overflow: visible;
     }
 
-    .palatina-spotlight.is-pulled :is(.palatina-spotlight-arts, .palatina-spotlight-surface) {
-        height: var(--palatina-spotlight-height);
-    }
-
-    .palatina-spotlight.is-pulled .palatina-spotlight-horizon {
-        margin-top: calc(-1 * var(--palatina-spotlight-above));
+    .palatina-spotlight-horizon {
+        will-change: transform;
     }
 }
 

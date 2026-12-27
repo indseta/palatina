@@ -16,13 +16,6 @@ function active() {
     return Boolean(state.hero?.isConnected && state.hero.offsetParent);
 }
 
-function pull(distance) {
-    const ratio = window.devicePixelRatio;
-    state.hero.classList.toggle("is-pulled", distance > 0);
-    state.hero.style.setProperty("--palatina-spotlight-pull", Math.round(distance * ratio) / ratio + "px");
-    return;
-}
-
 function layer(name) {
     return state.hero?.querySelector(":scope > .palatina-spotlight-" + name);
 }
@@ -50,7 +43,7 @@ function update() {
     const shown = active();
     const offset = window.scrollY;
     const root = document.documentElement.classList;
-    const rests = shown && offset <= 0 && mouse.matches;
+    const rests = shown && offset <= 0;
     if (rests && !root.contains("palatina-spotlight-rest")) {
         align();
     }
@@ -59,9 +52,6 @@ function update() {
         root.remove(bounce);
     }
     root.toggle("palatina-spotlight-top", shown && offset < state.hero.clientHeight / 4);
-    if (shown && !mouse.matches && (offset < 0 || state.hero.classList.contains("is-pulled"))) {
-        pull(Math.max(0, -offset));
-    }
     return;
 }
 
@@ -97,7 +87,6 @@ function draw() {
     const above = Math.round(Math.max(height * 1.6, window.innerHeight * 0.75));
     const sky = layer("horizon");
     sky.style.height = above + "px";
-    hero.style.setProperty("--palatina-spotlight-above", above + "px");
     stack(sky, horizon(state.image, width, height, above));
     return;
 }
