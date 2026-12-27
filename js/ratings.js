@@ -4,14 +4,18 @@ const watched = {
     characterData: true,
     subtree: true
 };
-const shown = new WeakMap();
 
 function rate(element) {
-    const text = [...element.childNodes].find((node) => node.nodeType === Node.TEXT_NODE && Number(node.data) > 0);
-    if (text && shown.get(text) !== text.data) {
-        text.data = (Number(text.data) / 2).toFixed(1);
-        shown.set(text, text.data);
+    const value = Number.parseFloat(element.textContent);
+    if (!(value > 0)) {
+        element.classList.remove("palatina-rating");
+        return;
     }
+    const halves = Math.min(10, Math.max(1, Math.round(value)));
+    element.classList.add("palatina-rating");
+    element.style.setProperty("--palatina-rating", halves * 10 + "%");
+    element.setAttribute("role", "img");
+    element.setAttribute("aria-label", halves / 2 + " / 5");
     return;
 }
 
