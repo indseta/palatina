@@ -48,13 +48,13 @@ function covering(image, width, height) {
     return Math.max(width / image.naturalWidth, height / image.naturalHeight);
 }
 
-function tiled(image, width, height, above, scale) {
+function tiled(image, width, height, above, scale, anchor) {
     const target = surface(width * scale, (above + height * under) * scale);
     const cover = covering(image, width, height);
     const wide = image.naturalWidth * cover;
     const tall = image.naturalHeight * cover;
     const left = (width - wide) / 2;
-    const edge = above + (height - tall) / 4;
+    const edge = above + (height - tall) * anchor;
     target.context.scale(scale, scale);
     target.context.drawImage(image, left, edge, wide, tall);
     for (let index = 1; edge - (index - 1) * tall > 0; index += 1) {
@@ -104,7 +104,7 @@ function melted(strip, scale, levels) {
     return target.canvas;
 }
 
-export function horizon(image, width, height, above) {
+export function horizon(image, width, height, above, anchor) {
     const scale = detail(image, width, height);
     const length = above + height * under;
     const levels = blurs.map((blur) => ({
@@ -112,7 +112,9 @@ export function horizon(image, width, height, above) {
         from: (above - blur.from * height) / length,
         to: (above - blur.to * height) / length
     }));
-    return melted(tiled(image, width, height, above, scale), scale, levels);
+    const canvas = melted(tiled(image, width, height, above, scale, anchor), scale, levels);
+    canvas.getContext("2d").clearRect(0, Math.ceil(above * scale) + 1, canvas.width, canvas.height);
+    return canvas;
 }
 
 function softened(source) {
@@ -124,8 +126,8 @@ function softened(source) {
     return target.canvas;
 }
 
-export function glow(image, width, height) {
-    const band = tiled(image, width, height, 0, detail(image, width, height));
+export function glow(image, width, height, anchor) {
+    const band = tiled(image, width, height, 0, detail(image, width, height), anchor);
     let canvas = surface(band.width, band.height / 2).canvas;
     canvas.getContext("2d").drawImage(band, 0, 0);
     while (canvas.width > columns) {

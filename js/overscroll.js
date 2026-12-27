@@ -1,17 +1,16 @@
-import { glow, horizon, tone, under } from "./horizon.js";
+import { glow, tone } from "./horizon.js";
+import { mirror, stack } from "./mirror.js";
 import { onShow } from "./router.js";
 
 const bounce = "palatina-spotlight-bounce";
 const settled = 600;
-const clear = 64;
-const mouse = window.matchMedia("(hover: hover) and (pointer: fine)");
+const anchor = 0.25;
 const state = {
     hero: null,
     image: null,
     size: "",
     resize: 0,
-    wheeled: 0,
-    pulled: false
+    wheeled: 0
 };
 
 function active() {
@@ -22,17 +21,6 @@ function layer(name) {
     return state.hero?.querySelector(":scope > .palatina-spotlight-" + name);
 }
 
-function stack(host, node) {
-    node.addEventListener("animationend", () => {
-        while (node.previousSibling) {
-            node.previousSibling.remove();
-        }
-        return;
-    });
-    host.append(node);
-    return;
-}
-
 function align() {
     const backing = layer("backing");
     if (backing) {
@@ -41,18 +29,9 @@ function align() {
     return;
 }
 
-function shade(offset) {
-    document.documentElement.style.setProperty("--palatina-header-shade", Math.min(1, Math.max(0, 1 + offset / clear)));
-    return;
-}
-
 function update() {
     const shown = active();
     const offset = window.scrollY;
-    if (offset < 0 || state.pulled) {
-        shade(shown ? offset : 0);
-        state.pulled = offset < 0;
-    }
     const root = document.documentElement.classList;
     const rests = shown && offset <= 0;
     if (rests && !root.contains("palatina-spotlight-rest")) {
@@ -91,15 +70,7 @@ function draw() {
         return;
     }
     state.size = width + "x" + height;
-    stack(layer("backing"), glow(state.image, width, height));
-    if (mouse.matches) {
-        return;
-    }
-    const above = Math.round(Math.max(height * 1.6, window.innerHeight * 0.75));
-    const sky = layer("horizon");
-    sky.style.setProperty("--palatina-spotlight-above", above + "px");
-    sky.style.setProperty("--palatina-spotlight-under", Math.round(height * under) + "px");
-    stack(sky, horizon(state.image, width, height, above));
+    stack(layer("backing"), glow(state.image, width, height, anchor));
     return;
 }
 
@@ -128,6 +99,9 @@ export function paint(image) {
     }
     align();
     draw();
+    if (state.hero) {
+        mirror(state.hero, image, anchor);
+    }
     return;
 }
 
@@ -137,12 +111,9 @@ export function track(hero) {
         state.image = null;
     }
     if (hero && !layer("backing")) {
-        ["palatina-spotlight-horizon", "palatina-spotlight-backing"].forEach((name) => {
-            const host = document.createElement("div");
-            host.className = name;
-            hero.prepend(host);
-            return;
-        });
+        const host = document.createElement("div");
+        host.className = "palatina-spotlight-backing";
+        hero.prepend(host);
     }
     update();
     return;
@@ -154,6 +125,5 @@ export function start() {
     window.addEventListener("wheel", wheel, { passive: true });
     window.addEventListener("pointermove", settle, { passive: true });
     window.addEventListener("resize", resize, { passive: true });
-    mouse.addEventListener("change", draw);
     return;
 }

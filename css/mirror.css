@@ -1,0 +1,37 @@
+.palatina-mirror {
+    position: absolute;
+    top: calc(-1 * var(--palatina-mirror-above, 0px));
+    inset-inline: 0;
+    height: calc(var(--palatina-mirror-above, 0px) + var(--palatina-mirror-under, 0px));
+    overflow: hidden;
+    transform: translateZ(0);
+    will-change: transform;
+    pointer-events: none;
+}
+
+.palatina-mirror > canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.palatina-mirror::before {
+    position: absolute;
+    inset: 0 0 var(--palatina-mirror-under, 0);
+    z-index: 1;
+    content: "";
+    background: linear-gradient(to top, transparent, rgb(var(--palatina-color-background-channel) / 12%) 2rem, rgb(var(--palatina-color-background-channel) / 32%) 6rem, rgb(var(--palatina-color-background-channel) / 40%) 9rem);
+}
+
+.palatina-mirror > * + * {
+    animation: palatina-spotlight-over 0.8s ease;
+}
+
+.itemBackdrop:not(.palatina-shown) > .palatina-mirror {
+    visibility: hidden;
+}
+
+.layout-mobile .itemBackdrop.palatina-shown::before {
+    opacity: var(--palatina-header-shade, 1);
+}
