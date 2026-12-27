@@ -2,7 +2,8 @@ import { onView } from "./router.js";
 import { cards, escape, placeholders } from "./cards.js";
 import { fill } from "./shelf.js";
 import { reveal } from "./skeleton.js";
-import { added, genres, movies, newest, shows, watching } from "./queries.js";
+import { added, newest, ordered, shows, watching } from "./queries.js";
+import { picks, suggestions } from "./suggestions.js";
 
 const wide = {
     shape: "overflowBackdrop",
@@ -12,7 +13,6 @@ const tall = {
     shape: "overflowPortrait",
     thumb: false
 };
-const picks = 3;
 const memory = "palatina-empty-rows";
 const mounted = new WeakMap();
 
@@ -70,23 +70,27 @@ function spread(items, above) {
     return placed;
 }
 
-function random(slot) {
-    return (client, context) => context.genres().then((found) => {
-        const picked = found[slot];
+function suggested(slot) {
+    return (client, context) => context.picked(slot).then((picked) => {
         if (!picked) {
             context.settle[slot]([]);
             return null;
         }
         let ids = [];
         const above = slot ? context.rows[slot - 1] : Promise.resolve([]);
+        const load = (previous) => {
+            if (ids.length) {
+                return ordered(client, ids);
+            }
+            return picked.load().then((items) => spread(items, previous));
+        };
         return {
-            title: picked.Name + " Movies",
-            fetch: () => above.then((previous) => movies(client, picked, ids).then((items) => {
-                const placed = spread(items, previous);
-                ids = placed.map((item) => item.Id);
+            title: picked.title,
+            fetch: () => above.then(load).then((items) => {
+                ids = items.map((item) => item.Id);
                 context.settle[slot](ids);
-                return placed;
-            })).catch(() => {
+                return items;
+            }).catch(() => {
                 context.settle[slot]([]);
                 return [];
             })
@@ -110,18 +114,10 @@ const rows = [
         title: "Latest Seasons",
         open: fixed(shows)
     },
-    {
+    ...Array.from({ length: picks }, (_, slot) => ({
         card: tall,
-        open: random(0)
-    },
-    {
-        card: tall,
-        open: random(1)
-    },
-    {
-        card: tall,
-        open: random(2)
-    },
+        open: suggested(slot)
+    })),
     {
         card: tall,
         title: "Recently Added Movies",
@@ -212,9 +208,9 @@ function build(tab, client) {
     let pending = null;
     const settle = [];
     const context = {
-        genres: () => {
-            pending ??= genres(client, picks);
-            return pending;
+        picked: (slot) => {
+            pending ??= suggestions(client);
+            return pending[slot];
         },
         rows: Array.from({ length: picks }, () => new Promise((resolve) => settle.push(resolve))),
         settle: settle

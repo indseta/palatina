@@ -25,7 +25,7 @@ function time(value) {
     return value ? Date.parse(value) : 0;
 }
 
-function ordered(client, ids) {
+export function ordered(client, ids) {
     if (!ids.length) {
         return Promise.resolve([]);
     }
@@ -147,32 +147,76 @@ export function added(client, type) {
     }).then((result) => result.Items);
 }
 
-export function genres(client, count) {
+export function genres(client, type, plenty) {
+    const total = (item) => item[type + "Count"] ?? 0;
     return get(client, "Genres", {
         userId: client.getCurrentUserId(),
-        IncludeItemTypes: "Movie",
+        IncludeItemTypes: type,
         Recursive: true,
         Fields: "ItemCounts",
         EnableTotalRecordCount: false
     }).then((result) => {
-        const ranked = result.Items.filter((item) => item.MovieCount).sort((a, b) => b.MovieCount - a.MovieCount);
-        const full = shuffle(ranked.filter((item) => item.MovieCount >= 8));
-        return full.concat(ranked.filter((item) => item.MovieCount < 8)).slice(0, count);
+        const ranked = result.Items.filter(total).sort((a, b) => total(b) - total(a));
+        return shuffle(ranked.filter((item) => total(item) >= plenty)).concat(ranked.filter((item) => total(item) < plenty));
     });
 }
 
-export function movies(client, picked, ids) {
-    if (ids.length) {
-        return ordered(client, ids);
-    }
+export function genre(client, type, picked) {
     return get(client, "Items", {
         ...base(client),
-        IncludeItemTypes: "Movie",
+        IncludeItemTypes: type,
         Recursive: true,
         GenreIds: picked.Id,
         SortBy: "Random",
         Limit: limit
     }).then((result) => result.Items);
+}
+
+export function rated(client, type) {
+    return get(client, "Items", {
+        ...base(client),
+        IncludeItemTypes: type,
+        Recursive: true,
+        Filters: "IsUnplayed",
+        MinCommunityRating: 7,
+        SortBy: "CommunityRating,SortName",
+        SortOrder: "Descending",
+        Limit: 40
+    }).then((result) => shuffle(result.Items).slice(0, limit));
+}
+
+export function recent(client) {
+    return get(client, "Items", {
+        userId: client.getCurrentUserId(),
+        IncludeItemTypes: "Movie,Episode",
+        Recursive: true,
+        Filters: "IsPlayed",
+        SortBy: "DatePlayed",
+        SortOrder: "Descending",
+        Limit: 100,
+        EnableImages: false,
+        EnableTotalRecordCount: false
+    }).then((result) => {
+        const sources = new Map();
+        result.Items.forEach((item) => {
+            const id = item.SeriesId ?? item.Id;
+            if (!sources.has(id)) {
+                sources.set(id, {
+                    id: id,
+                    name: item.SeriesName ?? item.Name
+                });
+            }
+            return;
+        });
+        return [...sources.values()].slice(0, 10);
+    });
+}
+
+export function alike(client, id) {
+    return get(client, "Items/" + id + "/Similar", {
+        ...base(client),
+        Limit: limit
+    }).then((result) => result.Items.filter((item) => ["Movie", "Series"].includes(item.Type)));
 }
 
 export function seasons(client, series) {
