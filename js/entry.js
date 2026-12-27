@@ -1,4 +1,5 @@
-import { mirror, unmirror } from "./mirror.js";
+import { cover, mirror } from "./mirror.js";
+import { kept } from "./skeleton.js";
 
 function source(backdrop) {
     return backdrop.style.backgroundImage.match(/url\(["']?(.*?)["']?\)/)?.[1] ?? "";
@@ -18,14 +19,15 @@ function reflect(backdrop) {
 }
 
 function started(event) {
-    if (!event.target.matches?.(".layout-mobile .itemBackdrop") || event.pseudoElement) {
+    if (!event.target.matches?.(".layout-mobile .itemBackdrop")) {
         return;
-    }
-    if (event.animationName === "palatina-wait") {
-        unmirror(event.target);
     }
     if (event.animationName === "palatina-ready" && source(event.target)) {
         reflect(event.target);
+        return;
+    }
+    if (["palatina-wait", "palatina-shine"].includes(event.animationName) && !kept(event.target)) {
+        cover(event.target);
     }
     return;
 }

@@ -2,6 +2,7 @@ import { onView } from "./router.js";
 import { released } from "./queries.js";
 import { shuffle } from "./shuffle.js";
 import { trimmed } from "./trim.js";
+import { cover as shroud } from "./mirror.js";
 import { paint, track } from "./overscroll.js";
 import { reveal as unveil } from "./skeleton.js";
 
@@ -312,7 +313,6 @@ function veil() {
     const cover = element("div", "palatina-spotlight-veil");
     const lines = element("div", "palatina-spotlight-lines");
     cover.setAttribute("data-palatina-frame", "");
-    cover.setAttribute("data-palatina-clock", "");
     ["is-logo", "is-meta", "", "", "is-short", "is-play"].forEach((kind) => lines.append(element("span", "palatina-skeleton palatina-spotlight-bar " + kind)));
     cover.append(element("div", "palatina-skeleton palatina-spotlight-surface"), lines);
     return cover;
@@ -328,11 +328,13 @@ function placeholder(page) {
         return;
     }
     const hero = element("section", "palatina-spotlight is-waiting");
+    hero.setAttribute("data-palatina-clock", "");
     hero.append(veil());
     tab.prepend(hero);
     tab.classList.add("palatina-spotlight-home");
     state.hero = hero;
     track(hero);
+    shroud(hero);
     return;
 }
 

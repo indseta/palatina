@@ -46,7 +46,7 @@
     top: 0;
     inset-inline: 0;
     height: var(--palatina-spotlight-height);
-    z-index: -1;
+    z-index: -2;
     clip-path: inset(0 0 80% 0);
     visibility: hidden;
     pointer-events: none;
