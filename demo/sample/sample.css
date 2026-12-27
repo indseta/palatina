@@ -7,3 +7,14 @@ body {
     color: inherit;
     font: inherit;
 }
+
+body::before {
+    position: absolute;
+    inset: -75vh 0 auto;
+    z-index: -1;
+    height: calc(75vh + 3rem);
+    background: #000;
+    transform: translateZ(0);
+    pointer-events: none;
+    content: "";
+}
