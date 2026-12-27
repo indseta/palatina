@@ -15,6 +15,7 @@
     height: 175%;
     padding-top: 50vh;
     background: var(--palatina-top-gradient) content-box no-repeat, linear-gradient(rgb(var(--palatina-color-background-channel) / 75%) 100%, transparent) top / 100% 50vh no-repeat;
+    opacity: var(--palatina-header-shade, 1);
     transform: translateZ(0);
     pointer-events: none;
     content: "";

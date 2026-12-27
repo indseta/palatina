@@ -3,13 +3,15 @@ import { onShow } from "./router.js";
 
 const bounce = "palatina-spotlight-bounce";
 const settled = 600;
+const clear = 64;
 const mouse = window.matchMedia("(hover: hover) and (pointer: fine)");
 const state = {
     hero: null,
     image: null,
     size: "",
     resize: 0,
-    wheeled: 0
+    wheeled: 0,
+    pulled: false
 };
 
 function active() {
@@ -39,9 +41,18 @@ function align() {
     return;
 }
 
+function shade(offset) {
+    document.documentElement.style.setProperty("--palatina-header-shade", Math.min(1, Math.max(0, 1 + offset / clear)));
+    return;
+}
+
 function update() {
     const shown = active();
     const offset = window.scrollY;
+    if (offset < 0 || state.pulled) {
+        shade(shown ? offset : 0);
+        state.pulled = offset < 0;
+    }
     const root = document.documentElement.classList;
     const rests = shown && offset <= 0;
     if (rests && !root.contains("palatina-spotlight-rest")) {
