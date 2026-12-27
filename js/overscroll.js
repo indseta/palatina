@@ -1,4 +1,4 @@
-import { glow, horizon, tone } from "./horizon.js";
+import { glow, horizon, tone, under } from "./horizon.js";
 import { onShow } from "./router.js";
 
 const bounce = "palatina-spotlight-bounce";
@@ -86,7 +86,8 @@ function draw() {
     }
     const above = Math.round(Math.max(height * 1.6, window.innerHeight * 0.75));
     const sky = layer("horizon");
-    sky.style.height = above + "px";
+    sky.style.setProperty("--palatina-spotlight-above", above + "px");
+    sky.style.setProperty("--palatina-spotlight-under", Math.round(height * under) + "px");
     stack(sky, horizon(state.image, width, height, above));
     return;
 }

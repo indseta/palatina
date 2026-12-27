@@ -1,4 +1,4 @@
-const under = 0.3;
+export const under = 0.3;
 const sharpest = 2;
 const blurs = [
     {
@@ -93,8 +93,8 @@ function detail(image, width, height) {
     return Math.min(window.devicePixelRatio, sharpest, 1 / covering(image, width, height));
 }
 
-function melted(strip, scale, length, levels) {
-    const target = surface(strip.width, length * scale);
+function melted(strip, scale, levels) {
+    const target = surface(strip.width, strip.height);
     target.context.drawImage(strip, 0, 0);
     levels.forEach((level) => {
         const steps = Math.max(2, Math.round(Math.log2(level.size * scale)));
@@ -112,7 +112,7 @@ export function horizon(image, width, height, above) {
         from: (above - blur.from * height) / length,
         to: (above - blur.to * height) / length
     }));
-    return melted(tiled(image, width, height, above, scale), scale, above, levels);
+    return melted(tiled(image, width, height, above, scale), scale, levels);
 }
 
 function softened(source) {

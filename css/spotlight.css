@@ -67,10 +67,10 @@ html.palatina-spotlight-rest {
 
 .palatina-spotlight-horizon {
     position: absolute;
-    bottom: 100%;
+    top: calc(-1 * var(--palatina-spotlight-above, 0px));
     inset-inline: 0;
+    height: calc(var(--palatina-spotlight-above, 0px) + var(--palatina-spotlight-under, 0px));
     overflow: hidden;
-    background: var(--palatina-color-skeleton);
     pointer-events: none;
 }
 
