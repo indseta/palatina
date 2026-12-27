@@ -21,7 +21,7 @@
     inset: 0 0 var(--palatina-mirror-under, 0);
     z-index: 1;
     content: "";
-    background: linear-gradient(to top, transparent, rgb(var(--palatina-color-background-channel) / 12%) 2rem, rgb(var(--palatina-color-background-channel) / 32%) 6rem, rgb(var(--palatina-color-background-channel) / 40%) 9rem);
+    background: rgb(var(--palatina-color-background-channel) / var(--palatina-top-shade));
 }
 
 .palatina-mirror > * + * {
@@ -33,5 +33,19 @@
 }
 
 .layout-mobile .itemBackdrop.palatina-shown::before {
-    opacity: var(--palatina-header-shade, 1);
+    background: none;
+}
+
+.palatina-mirror-shade {
+    position: absolute;
+    inset: 0 0 auto;
+    z-index: 1;
+    height: calc(1.75 * var(--palatina-header-height, 48px));
+    background: var(--palatina-top-gradient);
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.palatina-pulled .palatina-mirror-shade {
+    visibility: visible;
 }

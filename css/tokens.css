@@ -143,3 +143,26 @@
         --palatina-menu-padding: 12px 16px;
     }
 }
+
+@media not ((hover: hover) and (pointer: fine)) {
+    :root {
+        --palatina-top-shade: 45%;
+        --palatina-top-gradient:
+            linear-gradient(
+                rgb(var(--palatina-color-background-channel) / var(--palatina-top-shade)) 0%,
+                rgb(var(--palatina-color-background-channel) / 44%) 14%,
+                rgb(var(--palatina-color-background-channel) / 41%) 26%,
+                rgb(var(--palatina-color-background-channel) / 35.5%) 37%,
+                rgb(var(--palatina-color-background-channel) / 28%) 48%,
+                rgb(var(--palatina-color-background-channel) / 20.9%) 57%,
+                rgb(var(--palatina-color-background-channel) / 14.6%) 65%,
+                rgb(var(--palatina-color-background-channel) / 9.4%) 73%,
+                rgb(var(--palatina-color-background-channel) / 5.6%) 80.2%,
+                rgb(var(--palatina-color-background-channel) / 3.1%) 86.1%,
+                rgb(var(--palatina-color-background-channel) / 1.6%) 91%,
+                rgb(var(--palatina-color-background-channel) / 0.6%) 95.2%,
+                rgb(var(--palatina-color-background-channel) / 0.1%) 98.2%,
+                transparent
+            );
+    }
+}

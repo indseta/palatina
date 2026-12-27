@@ -1,11 +1,9 @@
 import { horizon, under } from "./horizon.js";
 
-const clear = 64;
 const mouse = window.matchMedia("(hover: hover) and (pointer: fine)");
 const drawn = new WeakMap();
 const state = {
-    resize: 0,
-    pulled: false
+    resize: 0
 };
 
 export function stack(host, node) {
@@ -33,8 +31,11 @@ function draw(host) {
     }
     if (!layer(host)) {
         const element = document.createElement("div");
+        const top = document.createElement("div");
         element.className = "palatina-mirror";
+        top.className = "palatina-mirror-shade";
         host.prepend(element);
+        host.append(top);
     }
     const above = Math.round(Math.max(height * 1.6, window.innerHeight * 0.75));
     work.size = size;
@@ -56,7 +57,7 @@ export function mirror(host, image, anchor) {
 
 export function unmirror(host) {
     drawn.delete(host);
-    layer(host)?.remove();
+    host.querySelectorAll(":scope > :is(.palatina-mirror, .palatina-mirror-shade)").forEach((element) => element.remove());
     return;
 }
 
@@ -73,19 +74,18 @@ function resize() {
     return;
 }
 
-function shade() {
-    const offset = window.scrollY;
-    if (offset >= 0 && !state.pulled) {
+function pull() {
+    const root = document.documentElement.classList;
+    if (window.scrollY >= 0) {
+        root.remove("palatina-pulled");
         return;
     }
-    const shown = all().some((element) => element.offsetParent && getComputedStyle(element).visibility === "visible");
-    state.pulled = offset < 0;
-    document.documentElement.style.setProperty("--palatina-header-shade", shown ? Math.min(1, Math.max(0, 1 + offset / clear)) : 1);
+    root.toggle("palatina-pulled", all().some((element) => element.offsetParent && getComputedStyle(element).visibility === "visible"));
     return;
 }
 
 export function start() {
-    window.addEventListener("scroll", shade, { passive: true });
+    window.addEventListener("scroll", pull, { passive: true });
     window.addEventListener("resize", resize, { passive: true });
     return;
 }

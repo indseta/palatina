@@ -9,16 +9,16 @@
 
 .MuiAppBar-root.MuiAppBar-positionFixed > .MuiToolbar-root:first-child::before {
     position: absolute;
-    inset: -50vh 0 auto;
+    inset: 0 0 auto;
     z-index: -1;
-    box-sizing: content-box;
     height: 175%;
-    padding-top: 50vh;
-    background: var(--palatina-top-gradient) content-box no-repeat, linear-gradient(rgb(var(--palatina-color-background-channel) / 75%) 100%, transparent) top / 100% 50vh no-repeat;
-    opacity: var(--palatina-header-shade, 1);
-    transform: translateZ(0);
+    background: var(--palatina-top-gradient);
     pointer-events: none;
     content: "";
+}
+
+.palatina-pulled .MuiAppBar-root.MuiAppBar-positionFixed > .MuiToolbar-root:first-child::before {
+    visibility: hidden;
 }
 
 .palatina-header-pill #app-user-menu::before,
