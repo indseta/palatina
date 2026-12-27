@@ -83,6 +83,14 @@
     height: 100%;
 }
 
+.palatina-spotlight-horizon::before {
+    position: absolute;
+    inset: 0 0 var(--palatina-spotlight-under, 0);
+    z-index: 1;
+    content: "";
+    background: linear-gradient(to top, transparent, rgb(var(--palatina-color-background-channel) / 12%) 2rem, rgb(var(--palatina-color-background-channel) / 32%) 6rem, rgb(var(--palatina-color-background-channel) / 40%) 9rem);
+}
+
 :is(.palatina-spotlight-backing, .palatina-spotlight-horizon) > * + * {
     animation: palatina-spotlight-over 0.8s ease;
 }
