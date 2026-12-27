@@ -31,8 +31,10 @@
     opacity: 0;
 }
 
-html.palatina-spotlight-rest {
-    background-color: var(--palatina-spotlight-edge, var(--palatina-color-background));
+@media (hover: hover) and (pointer: fine) {
+    html.palatina-spotlight-rest {
+        background-color: var(--palatina-spotlight-edge, var(--palatina-color-background));
+    }
 }
 
 .palatina-spotlight-bounce .palatina-spotlight-arts {
@@ -97,6 +99,7 @@ html.palatina-spotlight-rest {
     }
 
     .palatina-spotlight-horizon {
+        transform: translateZ(0);
         will-change: transform;
     }
 }
