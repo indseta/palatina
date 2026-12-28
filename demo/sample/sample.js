@@ -334,7 +334,11 @@ function show(name) {
     document.body.setAttribute("style", screen.bodyStyle);
     theme.disabled = !screen.custom;
     document.body.replaceChildren(...parse(screen.html).childNodes);
-    linger();
+    if (screen.custom) {
+        linger();
+    } else {
+        flush();
+    }
     panel.park(screen.kind, (hash) => data.screens[target(hash)] === screen);
     loadBackdrop(kept);
     loadImages(document.body);
