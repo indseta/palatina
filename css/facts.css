@@ -167,7 +167,7 @@
     font-size: 0.875rem;
 }
 
-.palatina-facts:not(:has(.detailsGroupItem, .trackSelections:not(.hide) > .selectContainer:not(.hide) > select:enabled)) {
+.palatina-facts:not(:has(.detailsGroupItem, .trackSelections:not(.hide) > .selectContainer:not(.hide) > select:is(.selectSource, .selectVideo):enabled)) {
     display: none;
 }
 
@@ -176,11 +176,11 @@
 }
 
 .palatina-facts .itemDetailsGroup > div:is(:not(:has(.detailsGroupItem)), :has(a[href*="studioId"])),
-.palatina-facts .trackSelections > .selectContainer:has(> select:disabled) {
+.palatina-facts .trackSelections > .selectContainer:has(> select:is(:disabled, .selectAudio, .selectSubtitles)) {
     display: none;
 }
 
-.palatina-facts :is(.detailsGroupItem, .trackSelections > .selectContainer:not(.hide, :has(> select:disabled))) {
+.palatina-facts :is(.detailsGroupItem, .trackSelections > .selectContainer:not(.hide, :has(> select:is(:disabled, .selectAudio, .selectSubtitles)))) {
     display: grid;
     grid-template-columns: var(--palatina-fact-label) minmax(0, 1fr);
     align-items: baseline;
@@ -188,7 +188,7 @@
     margin: 0 !important;
 }
 
-.palatina-facts .trackSelections > .selectContainer:not(.hide, :has(> select:disabled)) {
+.palatina-facts .trackSelections > .selectContainer:not(.hide, :has(> select:is(:disabled, .selectAudio, .selectSubtitles))) {
     justify-self: start;
     grid-template-columns: var(--palatina-fact-label) minmax(0, auto);
     max-width: 100%;
@@ -280,7 +280,7 @@
         grid-row: 4;
     }
 
-    .palatina-facts :is(.detailsGroupItem, .trackSelections > .selectContainer:not(.hide, :has(> select:disabled))) {
+    .palatina-facts :is(.detailsGroupItem, .trackSelections > .selectContainer:not(.hide, :has(> select:is(:disabled, .selectAudio, .selectSubtitles)))) {
         grid-template-columns: minmax(0, 1fr) var(--palatina-fact-arrow) var(--palatina-fact-label);
         justify-self: stretch;
         text-align: end;
