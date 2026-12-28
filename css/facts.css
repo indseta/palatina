@@ -195,7 +195,23 @@
 
     .palatina-facts {
         grid-template-columns: repeat(2, minmax(0, 34rem));
+        justify-content: space-between;
         column-gap: 4rem;
         padding-top: var(--palatina-gap);
+    }
+
+    .palatina-facts .trackSelections > .selectContainer:not(.hide) {
+        min-height: 2.25rem;
+    }
+
+    .palatina-facts .trackSelections:not(.hide) + .itemDetailsGroup .detailsGroupItem {
+        grid-template-columns: minmax(0, 1fr) var(--palatina-fact-label);
+        align-items: center;
+        min-height: 2.25rem;
+        text-align: end;
+    }
+
+    .palatina-facts .trackSelections:not(.hide) + .itemDetailsGroup .detailsGroupItem > .label {
+        order: 1;
     }
 }
