@@ -105,7 +105,7 @@
 
 .palatina-spotlight-body {
     position: absolute;
-    bottom: calc(var(--palatina-spotlight-overlap) + 2.25rem);
+    bottom: var(--palatina-spotlight-base);
     inset-inline-start: 3.3%;
     z-index: 100;
     width: min(34rem, 80%);
@@ -147,7 +147,7 @@
     display: block;
     width: min(24rem, 100%);
     height: auto;
-    max-height: 12rem;
+    max-height: var(--palatina-spotlight-logo);
     object-fit: contain;
     object-position: left bottom;
 }
@@ -181,7 +181,7 @@
 
 .palatina-spotlight-pager {
     position: absolute;
-    bottom: calc(var(--palatina-spotlight-overlap) + 2.25rem);
+    bottom: var(--palatina-spotlight-base);
     inset-inline-end: 3.3%;
     z-index: 100;
     display: flex;
@@ -190,7 +190,6 @@
 
 @media (width <= 50em) {
     .palatina-spotlight-body {
-        bottom: calc(var(--palatina-spotlight-overlap) + 1rem);
         width: calc(50% - 3.3%);
         padding-top: 0.5rem;
     }
@@ -202,7 +201,6 @@
 
     .palatina-spotlight-logo {
         width: 70%;
-        max-height: 3.5rem;
     }
 
     .palatina-spotlight-meta {
@@ -227,14 +225,8 @@
 }
 
 @media (height <= 30em) {
-    .palatina-spotlight-body,
-    .palatina-spotlight-pager {
-        bottom: calc(var(--palatina-spotlight-overlap) + 1rem);
-    }
-
     .palatina-spotlight-logo {
         width: min(14rem, 70%);
-        max-height: 3.5rem;
     }
 
     .palatina-spotlight-overview {

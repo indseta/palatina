@@ -148,7 +148,7 @@
 
 .palatina-spotlight-lines {
     position: absolute;
-    bottom: calc(var(--palatina-spotlight-overlap) + 2.25rem);
+    bottom: var(--palatina-spotlight-base);
     inset-inline-start: 3.3%;
     width: min(34rem, 80%);
     padding-top: 1rem;
@@ -195,7 +195,6 @@
 
 @media (width <= 50em) {
     .palatina-spotlight-lines {
-        bottom: calc(var(--palatina-spotlight-overlap) + 1rem);
         width: calc(50% - 3.3%);
         padding-top: 0.5rem;
     }
