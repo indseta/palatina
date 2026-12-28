@@ -11,17 +11,10 @@
     overflow: hidden;
 }
 
-@property --palatina-spotlight-melt {
-    syntax: "<length>";
-    inherits: false;
-    initial-value: 0;
-}
-
 .palatina-spotlight-arts {
     position: absolute;
     inset: 0;
-    mask-image: linear-gradient(transparent calc(var(--palatina-spotlight-melt) - 7rem), #000 var(--palatina-spotlight-melt), #000 45%, rgb(0 0 0 / 35%) 78%, transparent);
-    transition: --palatina-spotlight-melt 0.25s ease-out;
+    mask-image: linear-gradient(#000 45%, rgb(0 0 0 / 35%) 78%, transparent);
 }
 
 .palatina-spotlight-art {
@@ -35,10 +28,10 @@
     html.palatina-spotlight-rest {
         background-color: var(--palatina-spotlight-edge, var(--palatina-color-background));
     }
-}
 
-.palatina-spotlight-bounce .palatina-spotlight-arts {
-    --palatina-spotlight-melt: 7rem;
+    .palatina-spotlight-arts {
+        mask-image: linear-gradient(transparent, rgb(0 0 0 / 16%) 1rem, rgb(0 0 0 / 50%) 2rem, rgb(0 0 0 / 84%) 3rem, #000 4rem, #000 45%, rgb(0 0 0 / 35%) 78%, transparent);
+    }
 }
 
 .palatina-spotlight-backing {
@@ -58,6 +51,10 @@
 
 .palatina-spotlight-rest .palatina-spotlight-backing {
     clip-path: inset(0 0 55% 0);
+}
+
+.palatina-spotlight-backing:empty {
+    background-color: var(--palatina-color-skeleton);
 }
 
 .palatina-spotlight-backing > canvas {
