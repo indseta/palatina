@@ -1,4 +1,3 @@
-import { number } from "./cards.js";
 import { lookup } from "./lookup.js";
 import { onView } from "./router.js";
 import { trimmed } from "./trim.js";
@@ -46,6 +45,7 @@ function framed(result, name) {
     const image = piece("img", "");
     const core = result.core;
     frame.style.setProperty("--palatina-logo-ratio", core.width / core.height);
+    frame.style.setProperty("--palatina-logo-balance", core.balance);
     image.alt = name;
     image.src = result.src;
     image.style.left = share(-core.left, core.width);
@@ -62,14 +62,9 @@ function clear(label) {
     return;
 }
 
-function place(label, item, frame) {
+function place(label, frame) {
     const title = piece("div", "palatina-title");
     title.append(frame);
-    if (item.Type === "Episode") {
-        const episode = piece("span", "palatina-title-episode");
-        episode.textContent = [number(item), item.Name].filter(Boolean).join(" - ");
-        title.append(episode);
-    }
     clear(label);
     label.classList.add("palatina-title-replaced");
     label.after(title);
@@ -90,7 +85,7 @@ function dress(label, item, ticket) {
         return framed(result, name);
     }).then((frame) => {
         if (ticket === state.ticket) {
-            place(label, item, frame);
+            place(label, frame);
         }
         return;
     }).catch(() => {

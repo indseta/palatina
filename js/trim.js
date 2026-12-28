@@ -29,6 +29,20 @@ function bounds(data, width, height, least) {
     };
 }
 
+function balance(data, width, box) {
+    let sum = 0;
+    let moment = 0;
+    for (let y = 0; y < box.height; y += 1) {
+        const row = (box.top + y) * width + box.left;
+        for (let x = 0; x < box.width; x += 1) {
+            const alpha = data[(row + x) * 4 + 3];
+            sum += alpha;
+            moment += alpha * (y + 0.5);
+        }
+    }
+    return sum ? moment / sum / box.height : 0.5;
+}
+
 function whole(src, width, height) {
     return {
         src: src,
@@ -38,7 +52,8 @@ function whole(src, width, height) {
             left: 0,
             top: 0,
             width: width,
-            height: height
+            height: height,
+            balance: 0.5
         }
     };
 }
@@ -70,7 +85,8 @@ function cut(image) {
                 left: core.left - box.left,
                 top: core.top - box.top,
                 width: core.width,
-                height: core.height
+                height: core.height,
+                balance: balance(data, width, core)
             }
         } : whole(image.src, width, height));
         return;

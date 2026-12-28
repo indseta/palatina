@@ -7,7 +7,6 @@
 
     display: flex;
     flex: 1000 1 0;
-    gap: 0.875rem;
     align-items: center;
     min-width: 0;
 }
@@ -18,23 +17,12 @@
     width: calc(var(--palatina-logo-height) * var(--palatina-logo-ratio));
     max-width: 100%;
     aspect-ratio: var(--palatina-logo-ratio);
-}
-
-.palatina-title-logo:not(:only-child) {
-    max-width: calc(100% - 4.75rem);
+    transform: translateY(calc((0.5 - var(--palatina-logo-balance)) * 100%));
 }
 
 .palatina-title-logo > img {
     position: absolute;
     max-width: none;
-}
-
-.palatina-title-episode {
-    flex: 0 1 auto;
-    min-width: 0;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
 }
 
 @media (width <= 30em) {

@@ -81,4 +81,10 @@ body:has(> .videoPlayerContainer-onTop) :is(.MuiAppBar-root, .skinHeader:not(.os
 .skip-button-container {
     bottom: var(--palatina-popup-bottom, 105px);
     padding-inline: var(--palatina-player-edge);
+    transition: opacity 0.3s, visibility 0.3s;
+}
+
+body:has(.upNextContainer.upNextDialog:not(.hide, .upNextDialog-hidden)) > .skip-button-container {
+    visibility: hidden;
+    opacity: 0;
 }
