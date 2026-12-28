@@ -15,26 +15,6 @@
     background: var(--palatina-color-background);
 }
 
-.layout-desktop .detailRibbon {
-    align-items: flex-start;
-    height: auto;
-    margin-top: 0;
-    padding-top: var(--palatina-gap);
-}
-
-.layout-desktop .detailRibbon .itemMiscInfo {
-    margin-bottom: 0 !important;
-}
-
-.layout-desktop .detailRibbon .itemMiscInfo + .itemMiscInfo {
-    margin-top: var(--palatina-gap-row);
-}
-
-.layout-desktop .mainDetailButtons {
-    margin-block: 0;
-    margin-inline-end: -0.85em;
-}
-
 .layout-desktop .itemBackdrop {
     height: var(--palatina-backdrop-height);
 }
@@ -65,23 +45,7 @@
     margin-top: -48px;
 }
 
-.layout-mobile :is([dir="ltr"], [dir="rtl"]) .infoWrapper {
-    padding-right: 0;
-    padding-left: 0;
-}
-
-:is(.layout-desktop, .layout-tv) :is([dir="ltr"], [dir="rtl"]) .detailRibbon,
-:is([dir="ltr"], [dir="rtl"]) .detailPagePrimaryContent {
-    padding-right: max(env(safe-area-inset-right), 3.3%);
-    padding-left: max(env(safe-area-inset-left), 3.3%);
-}
-
-.layout-mobile :is([dir="ltr"], [dir="rtl"]) .detailPagePrimaryContent {
-    padding-right: max(env(safe-area-inset-right), 3.3%) !important;
-    padding-left: max(env(safe-area-inset-left), 3.3%) !important;
-}
-
-.itemDetailPage :is(.detailPagePrimaryContent, .detailPageSecondaryContainer) {
+.itemDetailPage .detailPageSecondaryContainer {
     padding-top: 0;
 }
 
@@ -95,10 +59,6 @@
     padding-left: 0;
 }
 
-.itemDetailPage :is(.trackSelections, .detailSectionContent, .itemDetailsGroup) {
-    margin: var(--palatina-gap) 0 0;
-}
-
 .itemTags,
 .itemExternalLinks,
 #scenesCollapsible {
@@ -109,13 +69,9 @@
     margin: var(--palatina-gap-row) 0 0 !important;
 }
 
-.itemDetailPage .detailSectionContent > .overview {
-    margin: var(--palatina-gap) 0 0 !important;
-}
-
 .itemDetailPage .detailSectionContent > .overview-controls {
     display: block;
-    margin: var(--palatina-gap-row) 0 var(--palatina-gap) !important;
+    margin: var(--palatina-gap-row) 0 0 !important;
     text-align: start;
 }
 
@@ -125,10 +81,6 @@
 
 .overview > bdi > :last-child {
     margin-bottom: 0;
-}
-
-.itemDetailPage :is(.detailsGroupItem, .trackSelections .selectContainer) {
-    margin: var(--palatina-gap-row) 0 0 !important;
 }
 
 .itemDetailPage .detailVerticalSection {
@@ -157,25 +109,4 @@
 
 .itemDetailPage.palatina-children #listChildrenCollapsible {
     display: none;
-}
-
-.layout-mobile .itemDetailPage :is(.itemMiscInfo, .mainDetailButtons) {
-    justify-content: flex-start;
-    text-align: start;
-}
-
-.layout-mobile .itemDetailPage .detailRibbon .mainDetailButtons {
-    margin-block: var(--palatina-gap-row) 0;
-    margin-inline: -0.72em 0;
-    padding-inline: 0;
-}
-
-.layout-mobile .itemDetailPage :is(.nameContainer, .itemName) {
-    justify-content: flex-start;
-    align-items: flex-start;
-    text-align: start;
-}
-
-.layout-mobile .itemDetailPage .detailRibbon {
-    padding-bottom: 0;
 }
