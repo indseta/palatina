@@ -1,7 +1,7 @@
 const showAtSecondsLeft = 12;
 const minimumSecondsLeft = 5;
-const next = {
-    runtime: "1m",
+const runtime = {
+    text: "1m",
     seconds: 60
 };
 
@@ -22,7 +22,7 @@ function getHtml() {
         + "</div>";
 }
 
-export function startUpNext(video, view, osdVisible, finish, title) {
+export function startUpNext(video, view, osdVisible, finish, next) {
     const element = view.querySelector(".upNextContainer");
     const state = {
         displayed: false,
@@ -73,8 +73,8 @@ export function startUpNext(video, view, osdVisible, finish, title) {
     function show() {
         element.innerHTML = getHtml();
         element.classList.add("hide", "upNextDialog", "upNextDialog-hidden");
-        element.querySelector(".upNextDialog-mediainfo").innerHTML = "<div class=\"mediaInfoItem\">" + next.runtime + "</div><div class=\"endsAt mediaInfoItem\">" + endsAt(next.seconds) + "</div>";
-        element.querySelector(".upNextDialog-title").innerText = title;
+        element.querySelector(".upNextDialog-mediainfo").innerHTML = "<div class=\"mediaInfoItem\">" + runtime.text + "</div><div class=\"starRatingContainer mediaInfoItem\"><span class=\"material-icons starIcon star\" aria-hidden=\"true\"></span>9.0</div><div class=\"endsAt mediaInfoItem\">" + endsAt(runtime.seconds) + "</div>";
+        element.querySelector(".upNextDialog-title").innerText = next ? next.SeriesName + " - S" + next.ParentIndexNumber + ":E" + next.IndexNumber + " - " + next.Name : "";
         element.querySelector(".btnHide").addEventListener("click", hide);
         element.querySelector(".btnStartNow").addEventListener("click", () => hide().then(finish));
         clearHideListener();
@@ -91,7 +91,7 @@ export function startUpNext(video, view, osdVisible, finish, title) {
         const left = remaining();
         if (!state.displayed && !osdVisible() && video.duration && left <= showAtSecondsLeft && left >= minimumSecondsLeft) {
             state.displayed = true;
-            show();
+            Promise.resolve(next && window.ApiClient.getItem("sample", next.Id)).then(show);
         }
         return;
     }
