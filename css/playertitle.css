@@ -3,7 +3,7 @@
 }
 
 .palatina-title {
-    --palatina-logo-height: 2rem;
+    --palatina-logo-height: 1.375rem;
 
     display: flex;
     flex: 1000 1 0;
@@ -24,10 +24,4 @@
     position: absolute;
     max-width: none;
     filter: brightness(calc(179 / 255));
-}
-
-@media (width <= 30em) {
-    .palatina-title {
-        --palatina-logo-height: 1.75rem;
-    }
 }
