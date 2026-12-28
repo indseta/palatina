@@ -404,7 +404,7 @@ export function serveItems(screens) {
         getCurrentUser: () => Promise.resolve(structuredClone(users[0])),
         getUsers: () => later(() => structuredClone(users)),
         ajax: (request) => (request.url.startsWith("QuickConnect/Authorize") ? authorize(request.url) : later(() => ({}))),
-        getItem: (user, id) => Promise.resolve(id === nextEpisode(screens)?.Id ? structuredClone(nextEpisode(screens)) : item(screens, id)),
+        getItem: (user, id) => Promise.resolve(id === nextEpisode(screens)?.Id ? { ...item(screens, id), ...structuredClone(nextEpisode(screens)) } : item(screens, id)),
         getItems: (user, options) => later(() => answer("Items", options ?? {}, screens)),
         getUrl: (path, query) => path + "?" + new URLSearchParams(Object.entries(query ?? {}).map(([key, value]) => [key, String(value)])).toString(),
         getJSON: (url) => later(() => answer(url.split("?")[0], params(url), screens)),
