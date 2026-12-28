@@ -99,30 +99,6 @@ function flush() {
     return;
 }
 
-function linger() {
-    if (!leaving) {
-        return;
-    }
-    const gone = leaving;
-    const paper = side(gone.nodes);
-    document.body.append(...gone.nodes);
-    clearTimeout(gone.timer);
-    if (!paper) {
-        gone.timer = setTimeout(flush, 300);
-        return;
-    }
-    paper.style.opacity = "1";
-    requestAnimationFrame(() => {
-        if (leaving === gone) {
-            paper.getBoundingClientRect();
-            paper.style.opacity = "0";
-            gone.timer = setTimeout(flush, 300);
-        }
-        return;
-    });
-    return;
-}
-
 function closeLayer() {
     if (layer) {
         const paper = side(layer.nodes);
@@ -333,12 +309,11 @@ function show(name) {
     document.body.className = screen.bodyClass;
     document.body.setAttribute("style", screen.bodyStyle);
     theme.disabled = !screen.custom;
-    document.body.replaceChildren(...parse(screen.html).childNodes);
-    if (screen.custom) {
-        linger();
-    } else {
+    if (!screen.custom) {
         flush();
     }
+    [...document.body.childNodes].filter((node) => !leaving?.nodes.includes(node)).forEach((node) => node.remove());
+    document.body.prepend(...parse(screen.html).childNodes);
     panel.park(screen.kind, (hash) => data.screens[target(hash)] === screen);
     loadBackdrop(kept);
     loadImages(document.body);
