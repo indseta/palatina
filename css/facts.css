@@ -205,6 +205,10 @@
     line-height: 1.5;
 }
 
+.palatina-facts .detailsGroupItem a {
+    pointer-events: none;
+}
+
 .palatina-facts .trackSelections .selectContainer .detailTrackSelect {
     width: auto;
     min-width: 0;
