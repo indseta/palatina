@@ -17,11 +17,46 @@
     grid-column: 1 / -1;
 }
 
+.itemDetailPage .detailPageWrapperContainer {
+    background: var(--palatina-color-background);
+}
+
+.itemDetailPage:not(.palatina-bare) .detailPageWrapperContainer {
+    position: relative;
+    box-sizing: border-box;
+    min-height: calc(100vh - var(--palatina-backdrop-height) + var(--palatina-backdrop-overlap));
+    margin-top: calc(-1 * var(--palatina-backdrop-overlap));
+    background: linear-gradient(transparent, rgb(var(--palatina-color-background-channel) / 45%) calc(var(--palatina-backdrop-overlap) * 0.35), rgb(var(--palatina-color-background-channel) / 80%) calc(var(--palatina-backdrop-overlap) * 0.68), var(--palatina-color-background) var(--palatina-backdrop-overlap));
+}
+
 .itemDetailPage .detailPagePrimaryContainer > .detailRibbon {
-    display: block;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
     height: auto;
     margin: 0;
     padding: 1.25rem 0 0;
+}
+
+.itemDetailPage :is(.detailRibbon, .detailPagePrimaryContainer, .detailPagePrimaryContent) {
+    background: none;
+}
+
+.detailRibbon > .detailLogo {
+    position: static;
+    display: block;
+    width: min(24rem, 70%);
+    height: 5rem;
+    margin: 0 0 0.75rem;
+    background-position: left bottom;
+}
+
+[dir="rtl"] .detailRibbon > .detailLogo {
+    background-position: right bottom;
+}
+
+.detailRibbon > .detailLogo.hide {
+    display: none;
 }
 
 .itemDetailPage .detailPagePrimaryContainer .infoWrapper {
@@ -48,6 +83,10 @@
     font-size: 1.75rem;
     font-weight: 700;
     line-height: 1.15;
+}
+
+.itemDetailPage .detailRibbon:has(> .detailLogo:not(.hide)) .nameContainer > h1:is(.itemName, .parentName) {
+    display: none;
 }
 
 .itemDetailPage .nameContainer > * + :is(.itemName, .parentName) {
@@ -115,84 +154,165 @@
 }
 
 .itemDetailPage .detailSectionContent > .overview {
-    max-width: 45rem;
+    max-width: 34rem;
 }
 
-.itemDetailPage .trackSelections {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--palatina-gap-row) 1.5rem;
-    max-width: none;
-    margin: 1.25rem 0 0;
+.palatina-facts {
+    --palatina-fact-label: 5rem;
+    --palatina-fact-arrow: 1.5rem;
+
+    display: grid;
+    gap: var(--palatina-gap-row);
+    margin-top: 1.25rem;
     font-size: 0.875rem;
 }
 
-.itemDetailPage .trackSelections:is(.hide, :not(:has(.selectContainer:not(.hide) > select:enabled))),
-.itemDetailPage .trackSelections > .selectContainer:has(> select:disabled) {
+.palatina-facts:not(:has(.detailsGroupItem, .trackSelections:not(.hide) > .selectContainer:not(.hide) > select:enabled)) {
     display: none;
 }
 
-.itemDetailPage .trackSelections > .selectContainer:not(.hide, :has(> select:disabled)) {
-    display: flex;
-    gap: 0.625rem;
-    align-items: center;
-    max-width: 100%;
+.palatina-facts :is(.itemDetailsGroup, .trackSelections:not(.hide)) {
+    display: contents;
+}
+
+.palatina-facts .itemDetailsGroup > div:is(:not(:has(.detailsGroupItem)), :has(a[href*="studioId"])),
+.palatina-facts .trackSelections > .selectContainer:has(> select:disabled) {
+    display: none;
+}
+
+.palatina-facts :is(.detailsGroupItem, .trackSelections > .selectContainer:not(.hide, :has(> select:disabled))) {
+    display: grid;
+    grid-template-columns: var(--palatina-fact-label) minmax(0, 1fr);
+    align-items: baseline;
+    max-width: none;
     margin: 0 !important;
 }
 
-.itemDetailPage :is(.trackSelections .selectLabel, .palatina-credits .label) {
-    flex: none;
+.palatina-facts .trackSelections > .selectContainer:not(.hide, :has(> select:disabled)) {
+    justify-self: start;
+    grid-template-columns: var(--palatina-fact-label) minmax(0, auto);
+    max-width: 100%;
+}
+
+.palatina-facts :is(.label, .selectLabel) {
     margin: 0 !important;
     color: var(--palatina-color-muted);
     font-size: inherit;
     line-height: 1.5;
 }
 
-.itemDetailPage .trackSelections .detailTrackSelect {
+.palatina-facts .detailsGroupItem > :last-child {
+    line-height: 1.5;
+}
+
+.palatina-facts .trackSelections .selectContainer .detailTrackSelect {
     width: auto;
     min-width: 0;
-    max-width: 18rem;
+    max-width: 100%;
     height: auto;
     margin: 0;
+    padding-block: 0;
+    padding-inline: 0 var(--palatina-fact-arrow);
+    border: 0;
     overflow: hidden;
+    background: none;
     line-height: 1.5;
     text-overflow: ellipsis;
     white-space: nowrap;
+    justify-self: start;
+    field-sizing: content;
 }
 
-.palatina-credits .itemDetailsGroup {
-    display: grid;
-    gap: var(--palatina-gap-row);
-    max-width: none;
-    margin: 0;
-    font-size: 0.875rem;
-}
-
-.palatina-credits:not(:has(.detailsGroupItem)),
-.palatina-credits .itemDetailsGroup > div:empty {
-    display: none;
-}
-
-.palatina-credits .detailsGroupItem {
-    display: grid;
-    grid-template-columns: 6rem minmax(0, 1fr);
-    align-items: baseline;
-    max-width: none;
-    margin: 0 !important;
-}
-
-.palatina-credits .detailsGroupItem > :last-child {
-    line-height: 1.5;
+.palatina-facts .trackSelections .selectContainer .selectArrowContainer {
+    inset-inline-end: 0;
 }
 
 @media (width > 50em) {
     .itemDetailPage .nameContainer > h1:is(.itemName, .parentName) {
-        font-size: 2.25rem;
+        font-size: 3rem;
+        line-height: 1.05;
+    }
+
+    .itemDetailPage .detailPagePrimaryContainer > .detailRibbon {
+        grid-template-rows: auto auto auto 1fr;
+        grid-template-columns: minmax(0, 34rem) minmax(0, 26rem);
+        column-gap: 3rem;
+        justify-content: space-between;
+        padding-top: 3rem;
+    }
+
+    .itemDetailPage .detailRibbon > * {
+        grid-column: 1;
+    }
+
+    .detailRibbon > .detailLogo {
+        width: 100%;
+        max-width: 24rem;
+        height: 8rem;
+        margin-bottom: 1rem;
+    }
+
+    .itemDetailPage .detailRibbon > .palatina-facts {
+        grid-row: 3 / span 2;
+        grid-column: 2;
+        align-self: first baseline;
+        align-content: start;
+    }
+
+    .itemDetailPage .detailRibbon > .detailLogo {
+        grid-row: 1;
+    }
+
+    .itemDetailPage .detailRibbon > .infoWrapper {
+        grid-row: 2;
+    }
+
+    .itemDetailPage .detailRibbon > .detailSectionContent {
+        grid-row: 3;
+        align-self: first baseline;
+    }
+
+    .itemDetailPage .detailRibbon > .mainDetailButtons {
+        grid-row: 4;
+    }
+
+    .palatina-facts :is(.detailsGroupItem, .trackSelections > .selectContainer:not(.hide, :has(> select:disabled))) {
+        grid-template-columns: minmax(0, 1fr) var(--palatina-fact-arrow) var(--palatina-fact-label);
+        justify-self: stretch;
+        text-align: end;
+    }
+
+    .palatina-facts :is(.label, .selectLabel) {
+        grid-row: 1;
+        grid-column: 3;
+        text-align: end;
+    }
+
+    .palatina-facts .detailsGroupItem > :last-child {
+        grid-row: 1;
+        grid-column: 1;
+    }
+
+    .palatina-facts .trackSelections .selectContainer .detailTrackSelect {
+        grid-row: 1;
+        grid-column: 1 / span 2;
+        justify-self: end;
+        text-align: end;
+        text-align-last: end;
+    }
+
+    .palatina-facts .trackSelections .selectContainer .selectArrowContainer {
+        inset-inline-end: var(--palatina-fact-label);
     }
 }
 
-@media (width >= 62.5em) {
-    .itemDetailPage .detailPagePrimaryContainer > .detailRibbon {
-        padding-top: var(--palatina-gap);
+@media (height <= 30em) {
+    .itemDetailPage:not(.palatina-bare) .detailPagePrimaryContainer > .detailRibbon {
+        padding-top: 0.75rem;
+    }
+
+    .detailRibbon > .detailLogo {
+        height: 3.5rem;
+        margin-bottom: 0.5rem;
     }
 }

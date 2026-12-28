@@ -1,3 +1,4 @@
+import { tight, tighten } from "./logo.js";
 import { lookup } from "./lookup.js";
 import { onShow } from "./router.js";
 import { cancel, kept, reveal, sweep } from "./skeleton.js";
@@ -47,7 +48,7 @@ function uncover(backdrop) {
         return;
     }
     const logo = backdrop.closest(".itemDetailPage")?.querySelector(".detailLogo");
-    const contents = logo && ready(logo) && !settled(logo) ? [logo] : [];
+    const contents = logo && ready(logo) && tight(logo) && !settled(logo) ? [logo] : [];
     joins.set(backdrop, contents);
     reveal(backdrop, "::before", contents, () => {
         joins.delete(backdrop);
@@ -108,7 +109,7 @@ function started(event) {
     }
     if (event.animationName === "palatina-ready") {
         if (target.classList.contains("detailLogo")) {
-            arrived(target);
+            tighten(target).then(() => arrived(target));
             return;
         }
         uncover(target);

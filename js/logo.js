@@ -1,23 +1,27 @@
-import { onShow } from "./router.js";
+import { trimmed } from "./trim.js";
 
-const state = {
-    logo: null
-};
-
-function update() {
-    state.logo?.style.setProperty("--palatina-scroll", window.scrollY + "px");
-    return;
+function source(logo) {
+    return logo.style.backgroundImage.match(/url\(["']?(.*?)["']?\)/)?.[1] ?? "";
 }
 
-function show(page) {
-    const follows = page.classList.contains("itemDetailPage") && !document.documentElement.classList.contains("layout-mobile");
-    state.logo = follows ? page.querySelector(".detailLogo") : null;
-    update();
-    return;
+export function tight(logo) {
+    return source(logo).startsWith("blob:") || logo.getAttribute("data-palatina-whole") === source(logo);
 }
 
-export function start() {
-    onShow(show);
-    window.addEventListener("scroll", update, { passive: true });
-    return;
+export function tighten(logo) {
+    const url = source(logo);
+    if (!url || tight(logo)) {
+        return Promise.resolve();
+    }
+    return trimmed(url).then((result) => {
+        if (source(logo) !== url) {
+            return;
+        }
+        if (result.src === url) {
+            logo.setAttribute("data-palatina-whole", url);
+            return;
+        }
+        logo.style.backgroundImage = "url(\"" + result.src + "\")";
+        return;
+    });
 }

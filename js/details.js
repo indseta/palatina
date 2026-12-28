@@ -1,19 +1,16 @@
 import { onShow } from "./router.js";
 
 function gather(page) {
-    const content = page.querySelector(".detailSectionContent");
-    const rows = page.querySelector(".detailPageSecondaryContainer");
-    if (!content || !rows || page.querySelector(".palatina-credits")) {
+    const ribbon = page.querySelector(".detailRibbon");
+    if (!ribbon || page.querySelector(".palatina-facts")) {
         return;
     }
-    const credits = document.createElement("div");
-    const title = document.createElement("h2");
-    credits.className = "verticalSection detailVerticalSection palatina-credits";
-    title.className = "sectionTitle sectionTitle-cards";
-    title.textContent = "Details";
-    credits.append(title, page.querySelector(".itemDetailsGroup"));
-    content.after(page.querySelector(".trackSelections"));
-    rows.append(credits);
+    const facts = document.createElement("div");
+    facts.className = "palatina-facts";
+    facts.append(page.querySelector(".itemDetailsGroup"), page.querySelector(".trackSelections"));
+    ribbon.prepend(page.querySelector(".detailLogo"));
+    ribbon.querySelector(".mainDetailButtons").before(page.querySelector(".detailSectionContent"));
+    ribbon.append(facts);
     return;
 }
 
