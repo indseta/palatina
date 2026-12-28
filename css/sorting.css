@@ -1,0 +1,5 @@
+#sort-popover [role="menuitem"][hidden],
+.radio-label-block:has(> .menuSortBy:is([value^="CriticRating"], [value^="DatePlayed"], [value^="OfficialRating"], [value^="PlayCount"], [value^="SeriesDatePlayed"])),
+#fldCriticRating {
+    display: none !important;
+}
