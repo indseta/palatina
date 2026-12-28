@@ -259,7 +259,7 @@
     .itemDetailPage .detailRibbon > .palatina-facts {
         grid-row: 3 / span 2;
         grid-column: 2;
-        align-self: first baseline;
+        place-self: first baseline end;
         align-content: start;
     }
 
@@ -278,35 +278,6 @@
 
     .itemDetailPage .detailRibbon > .mainDetailButtons {
         grid-row: 4;
-    }
-
-    .palatina-facts :is(.detailsGroupItem, .trackSelections > .selectContainer:not(.hide, :has(> select:is(:disabled, .selectAudio, .selectSubtitles)))) {
-        grid-template-columns: minmax(0, 1fr) var(--palatina-fact-arrow) var(--palatina-fact-label);
-        justify-self: stretch;
-        text-align: end;
-    }
-
-    .palatina-facts :is(.label, .selectLabel) {
-        grid-row: 1;
-        grid-column: 3;
-        text-align: end;
-    }
-
-    .palatina-facts .detailsGroupItem > :last-child {
-        grid-row: 1;
-        grid-column: 1;
-    }
-
-    .palatina-facts .trackSelections .selectContainer .detailTrackSelect {
-        grid-row: 1;
-        grid-column: 1 / span 2;
-        justify-self: end;
-        text-align: end;
-        text-align-last: end;
-    }
-
-    .palatina-facts .trackSelections .selectContainer .selectArrowContainer {
-        inset-inline-end: var(--palatina-fact-label);
     }
 }
 
