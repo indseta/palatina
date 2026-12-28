@@ -186,7 +186,54 @@
 
 @media (width >= 62.5em) {
     .itemDetailPage .detailPagePrimaryContainer > .detailRibbon {
+        display: grid;
+        grid-template-rows: repeat(5, auto) 1fr;
+        grid-template-columns: minmax(0, 1fr) fit-content(50%);
+        align-items: baseline;
+        column-gap: 4rem;
         padding-top: var(--palatina-gap);
+    }
+
+    .itemDetailPage .detailRibbon :is(.infoWrapper, .nameContainer) {
+        display: contents;
+    }
+
+    .itemDetailPage .infoWrapper :is(.itemName, .parentName, .itemMiscInfo) {
+        grid-column: 2;
+        text-align: end;
+    }
+
+    .itemDetailPage .nameContainer > h1:is(.itemName, .parentName) {
+        grid-row: 1;
+        grid-column: 1;
+        text-align: start;
+    }
+
+    .itemDetailPage .detailRibbon > .mainDetailButtons {
+        grid-row: 2 / span 5;
+        grid-column: 1;
+        align-self: start;
+    }
+
+    .itemDetailPage .infoWrapper > .itemMiscInfo {
+        flex-direction: row-reverse;
+    }
+
+    .itemDetailPage .itemMiscInfo > .mediaInfoItem + .mediaInfoItem {
+        margin-inline: 0 0.55rem;
+    }
+
+    .itemDetailPage .itemMiscInfo > .mediaInfoItem + .mediaInfoItem:not(.starRatingContainer)::before {
+        display: none;
+    }
+
+    .itemDetailPage .itemMiscInfo > .mediaInfoItem + .mediaInfoItem:not(.starRatingContainer)::after {
+        margin-inline-start: 0.55rem;
+        content: "·";
+    }
+
+    .itemDetailPage .itemMiscInfo > .mediaInfoItem + .starRatingContainer {
+        margin-inline: 0 0.875rem;
     }
 
     .itemDetailPage .detailSectionContent > :is(.tagline, .overview) {
