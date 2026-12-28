@@ -1,6 +1,5 @@
 .itemDetailPage .detailPagePrimaryContainer {
     display: grid;
-    grid-template-rows: auto 1fr;
     grid-template-columns: minmax(0, 1fr);
     padding-right: max(env(safe-area-inset-right), 3.3%);
     padding-left: max(env(safe-area-inset-left), 3.3%);
@@ -20,7 +19,6 @@
 
 .itemDetailPage .detailPagePrimaryContainer > .detailRibbon {
     display: block;
-    grid-row: 1;
     height: auto;
     margin: 0;
     padding: 1.25rem 0 0;
@@ -98,7 +96,6 @@
 }
 
 .itemDetailPage .detailSectionContent {
-    grid-row: 2;
     margin: 0;
     padding-top: 1.25rem;
 }
@@ -126,10 +123,12 @@
     gap: 0.875rem;
     min-width: 0;
     padding-top: 1.75rem;
+    font-size: 0.8125rem;
 }
 
 .palatina-facts :is(.trackSelections, .itemDetailsGroup) {
     display: grid;
+    align-content: start;
     gap: var(--palatina-gap-row);
     max-width: none;
     margin: 0;
@@ -186,24 +185,17 @@
 }
 
 @media (width >= 62.5em) {
-    .itemDetailPage .detailPagePrimaryContainer {
-        grid-template-columns: minmax(0, 40rem) minmax(0, 1fr);
-        column-gap: 5rem;
-    }
-
     .itemDetailPage .detailPagePrimaryContainer > .detailRibbon {
         padding-top: var(--palatina-gap);
     }
 
-    .itemDetailPage .detailPagePrimaryContainer .detailSection > .detailSectionContent {
-        grid-column: 1;
+    .itemDetailPage .detailSectionContent > :is(.tagline, .overview) {
+        max-width: 45rem;
     }
 
-    .itemDetailPage .detailPagePrimaryContainer .detailSection > .palatina-facts {
-        --palatina-fact-label: 6.5rem;
-
-        grid-row: 1 / span 2;
-        grid-column: 2;
-        padding-top: calc(var(--palatina-gap) + 0.5rem);
+    .palatina-facts {
+        grid-template-columns: repeat(2, minmax(0, 34rem));
+        column-gap: 4rem;
+        padding-top: var(--palatina-gap);
     }
 }
