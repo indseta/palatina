@@ -189,7 +189,9 @@
 
 .palatina-facts .trackSelections > .selectContainer:not(.hide, :has(> select:is(:disabled, .selectAudio, .selectSubtitles))) {
     justify-self: start;
+    grid-template-rows: 1.5em;
     grid-template-columns: var(--palatina-fact-label) minmax(0, auto);
+    align-items: center;
     max-width: 100%;
 }
 
