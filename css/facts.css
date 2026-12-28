@@ -26,7 +26,7 @@
     box-sizing: border-box;
     min-height: calc(100vh - var(--palatina-backdrop-height) + var(--palatina-backdrop-overlap));
     margin-top: calc(-1 * var(--palatina-backdrop-overlap));
-    background: linear-gradient(transparent, rgb(var(--palatina-color-background-channel) / 45%) calc(var(--palatina-backdrop-overlap) * 0.35), rgb(var(--palatina-color-background-channel) / 80%) calc(var(--palatina-backdrop-overlap) * 0.68), var(--palatina-color-background) var(--palatina-backdrop-overlap));
+    background: linear-gradient(transparent var(--palatina-backdrop-lead), rgb(var(--palatina-color-background-channel) / 45%) calc(var(--palatina-backdrop-lead) + var(--palatina-backdrop-fade) * 0.35), rgb(var(--palatina-color-background-channel) / 80%) calc(var(--palatina-backdrop-lead) + var(--palatina-backdrop-fade) * 0.68), var(--palatina-color-background) calc(var(--palatina-backdrop-lead) + var(--palatina-backdrop-fade)));
 }
 
 .itemDetailPage .detailPagePrimaryContainer > .detailRibbon {
@@ -257,6 +257,15 @@
 
     .itemDetailPage .detailRibbon > .mainDetailButtons {
         order: 1;
+    }
+}
+
+@media (width > 50em) and (height > 30em) {
+    .layout-desktop .itemDetailPage:not(.palatina-bare) .detailPagePrimaryContainer > .detailRibbon {
+        box-sizing: border-box;
+        align-content: end;
+        min-height: var(--palatina-backdrop-overlap);
+        padding-bottom: 3.3vw;
     }
 }
 

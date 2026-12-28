@@ -95,6 +95,8 @@
     --palatina-gap-label: 0.375rem;
     --palatina-backdrop-height: max(22rem, min(100vh, 56.25vw));
     --palatina-backdrop-overlap: min(36rem, calc(var(--palatina-backdrop-height) * 0.66));
+    --palatina-backdrop-fade: var(--palatina-backdrop-overlap);
+    --palatina-backdrop-lead: 0px;
     --palatina-gap-row: 0.5rem;
     --palatina-gap-section: 1.75rem;
     --palatina-gap-shelf: 0.875rem;
@@ -124,6 +126,15 @@
 
 .layout-mobile {
     --palatina-backdrop-height: var(--palatina-spotlight-height);
+}
+
+@media (width > 50em) and (height > 30em) {
+    .layout-desktop {
+        --palatina-backdrop-height: calc(100vh - var(--palatina-header-height, 48px));
+        --palatina-backdrop-overlap: calc(var(--palatina-backdrop-height) - var(--palatina-header-height, 48px));
+        --palatina-backdrop-fade: min(36rem, 66vh);
+        --palatina-backdrop-lead: calc(100vh - var(--palatina-backdrop-fade) - var(--palatina-header-height, 48px));
+    }
 }
 
 @media (width <= 50em) {
