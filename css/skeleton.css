@@ -87,7 +87,8 @@
 }
 
 .layout-desktop .itemDetailPage:not(.palatina-bare) .itemBackdrop:not(.palatina-shown)::before {
-    top: calc(-1 * var(--palatina-header-height, 48px));
+    position: fixed;
+    z-index: -1;
 }
 
 .cardImageContainer > div.palatina-cached > img {
