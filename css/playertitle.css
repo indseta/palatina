@@ -23,6 +23,7 @@
 .palatina-title-logo > img {
     position: absolute;
     max-width: none;
+    filter: brightness(calc(179 / 255));
 }
 
 @media (width <= 30em) {
