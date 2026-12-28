@@ -230,15 +230,7 @@
     }
 
     .itemDetailPage .detailPagePrimaryContainer > .detailRibbon {
-        grid-template-rows: auto auto auto 1fr;
-        grid-template-columns: minmax(0, 34rem) minmax(0, 26rem);
-        column-gap: 4rem;
-        justify-content: space-between;
         padding-top: 3rem;
-    }
-
-    .itemDetailPage .detailRibbon > * {
-        grid-column: 1;
     }
 
     .detailRibbon > .detailLogo {
@@ -249,63 +241,27 @@
     }
 
     .itemDetailPage .detailRibbon > .palatina-facts {
-        grid-row: 3 / span 2;
+        --palatina-fact-label: 4.25rem;
+
+        grid-template-rows: auto 1fr;
+        grid-template-columns: repeat(2, minmax(0, max-content));
+        gap: 0 3rem;
+        max-width: 34rem;
+        margin-top: 0.75rem;
+    }
+
+    .palatina-facts .itemDetailsGroup > div:nth-child(4) {
+        grid-row: 1 / span 2;
         grid-column: 2;
-        align-self: first baseline;
-        align-content: start;
-        row-gap: 0;
-    }
-
-    .itemDetailPage .detailRibbon > .detailLogo {
-        grid-row: 1;
-    }
-
-    .itemDetailPage .detailRibbon > .infoWrapper {
-        grid-row: 2;
-    }
-
-    .itemDetailPage .detailRibbon > .detailSectionContent {
-        grid-row: 3;
-        align-self: first baseline;
     }
 
     .itemDetailPage .detailRibbon > .mainDetailButtons {
-        grid-row: 4;
-    }
-
-    .palatina-facts :is(.detailsGroupItem, .trackSelections > .selectContainer:not(.hide, :has(> select:is(:disabled, .selectAudio, .selectSubtitles)))) {
-        grid-template-columns: minmax(0, 1fr) var(--palatina-fact-arrow) var(--palatina-fact-label);
-        justify-self: stretch;
-        text-align: end;
-    }
-
-    .palatina-facts :is(.label, .selectLabel) {
-        grid-row: 1;
-        grid-column: 3;
-        text-align: end;
-    }
-
-    .palatina-facts .detailsGroupItem > :last-child {
-        grid-row: 1;
-        grid-column: 1;
-    }
-
-    .palatina-facts .trackSelections .selectContainer .detailTrackSelect {
-        grid-row: 1;
-        grid-column: 1 / span 2;
-        justify-self: end;
-        text-align: end;
-        text-align-last: end;
-    }
-
-    .palatina-facts .trackSelections .selectContainer .selectArrowContainer {
-        inset-inline-end: var(--palatina-fact-label);
+        order: 1;
     }
 }
 
 @media (height <= 30em) {
     .itemDetailPage:not(.palatina-bare) .detailPagePrimaryContainer > .detailRibbon {
-        column-gap: 3rem;
         padding-top: 0.75rem;
     }
 
