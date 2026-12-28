@@ -1,0 +1,14 @@
+.palatina-rotation,
+.palatina-rotation > div {
+    position: absolute;
+    inset: 0;
+    background-repeat: inherit;
+    background-attachment: inherit;
+    background-position: inherit;
+    background-size: inherit;
+    pointer-events: none;
+}
+
+.palatina-rotation > div {
+    animation: palatina-spotlight-over 0.8s ease;
+}
