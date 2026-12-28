@@ -2,13 +2,18 @@ import { onShow } from "./router.js";
 
 function gather(page) {
     const content = page.querySelector(".detailSectionContent");
-    if (!content || page.querySelector(".palatina-facts")) {
+    const rows = page.querySelector(".detailPageSecondaryContainer");
+    if (!content || !rows || page.querySelector(".palatina-credits")) {
         return;
     }
-    const facts = document.createElement("div");
-    facts.className = "palatina-facts";
-    facts.append(...[page.querySelector(".trackSelections"), page.querySelector(".itemDetailsGroup")].filter(Boolean));
-    content.after(facts);
+    const credits = document.createElement("div");
+    const title = document.createElement("h2");
+    credits.className = "verticalSection detailVerticalSection palatina-credits";
+    title.className = "sectionTitle sectionTitle-cards";
+    title.textContent = "Details";
+    credits.append(title, page.querySelector(".itemDetailsGroup"));
+    content.after(page.querySelector(".trackSelections"));
+    rows.append(credits);
     return;
 }
 
