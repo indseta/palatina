@@ -164,7 +164,6 @@
     display: grid;
     gap: var(--palatina-gap-row);
     margin-top: 1.25rem;
-    font-size: 0.875rem;
 }
 
 .palatina-facts:not(:has(.detailsGroupItem, .trackSelections:not(.hide) > .selectContainer:not(.hide) > select:is(.selectSource, .selectVideo):enabled)) {
@@ -213,7 +212,7 @@
     width: auto;
     min-width: 0;
     max-width: 100%;
-    height: auto;
+    height: 1.5em;
     margin: 0;
     padding-block: 0;
     padding-inline: 0 var(--palatina-fact-arrow);
@@ -260,6 +259,7 @@
         grid-column: 2;
         align-self: first baseline;
         align-content: start;
+        row-gap: 0;
     }
 
     .itemDetailPage .detailRibbon > .detailLogo {
