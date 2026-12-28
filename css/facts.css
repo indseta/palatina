@@ -209,14 +209,14 @@
     }
 
     .itemDetailPage .detailRibbon > .mainDetailButtons {
-        flex-direction: row-reverse;
         grid-row: 5;
         grid-column: 2;
+        justify-content: flex-end;
         margin-inline: 0 -0.75rem;
     }
 
-    .itemDetailPage .mainDetailButtons > .btnPlay.detailButton {
-        margin-inline: 0.5rem 0.75rem !important;
+    .itemDetailPage .mainDetailButtons > .btnMoreCommands {
+        margin-inline-end: -0.5rem !important;
     }
 
     .itemDetailPage .infoWrapper > .itemMiscInfo {
