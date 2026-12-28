@@ -113,15 +113,6 @@
 }
 
 .itemDetailPage .itemMiscInfo > .mediaInfoItem + .mediaInfoItem {
-    margin-inline-start: 0.55rem;
-}
-
-.itemDetailPage .itemMiscInfo > .mediaInfoItem + .mediaInfoItem:not(.starRatingContainer)::before {
-    margin-inline-end: 0.55rem;
-    content: "·";
-}
-
-.itemDetailPage .itemMiscInfo > .mediaInfoItem + .starRatingContainer {
     margin-inline-start: 0.875rem;
 }
 
