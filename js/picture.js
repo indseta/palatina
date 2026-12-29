@@ -1,3 +1,3 @@
 export function picture(element) {
-    return element.style.backgroundImage.match(/url\(["']?(.*?)["']?\)/)?.[1] ?? "";
+    return element.getAttribute("data-url") || (element.style.backgroundImage.match(/url\(["']?(.*?)["']?\)/)?.[1] ?? "");
 }

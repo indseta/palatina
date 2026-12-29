@@ -19,9 +19,11 @@ function resting(host) {
 
 function turn(host, image, url) {
     const layer = document.createElement("div");
-    layer.style.backgroundImage = "url(\"" + url + "\")";
+    image.alt = "";
+    layer.setAttribute("data-url", url);
+    layer.append(image);
     layer.addEventListener("animationend", () => {
-        host.style.backgroundImage = layer.style.backgroundImage;
+        host.style.backgroundImage = "url(\"" + url + "\")";
         return;
     });
     if (!layers(host)) {
