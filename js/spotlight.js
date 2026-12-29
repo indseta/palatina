@@ -48,7 +48,7 @@ function runtime(ticks) {
 }
 
 function facts(item) {
-    const parts = [item.ProductionYear, (item.Genres ?? []).slice(0, 2).join(", "), item.Type === "Movie" && item.RunTimeTicks ? runtime(item.RunTimeTicks) : "", item.OfficialRating];
+    const parts = [item.ProductionYear, (item.Genres ?? []).slice(0, 2).join(", "), item.Type === "Movie" && item.RunTimeTicks ? runtime(item.RunTimeTicks) : ""];
     return parts.filter(Boolean).map(String);
 }
 
