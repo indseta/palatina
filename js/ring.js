@@ -37,8 +37,8 @@ function changed(element) {
 
 export function raise() {
     const element = ring();
+    state.loud = true;
     if (element) {
-        state.loud = true;
         mark(element);
     }
     return;

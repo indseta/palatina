@@ -1,3 +1,4 @@
+import { draw } from "./curtain.js";
 import { deal } from "./deck.js";
 import { element } from "./element.js";
 import { onView } from "./router.js";
@@ -302,6 +303,7 @@ function resume(button) {
         return;
     }
     state.starting = true;
+    draw();
     client.getItem(client.getCurrentUserId(), button.dataset.id).then((item) => {
         button.dataset.positionticks = String(item.UserData?.PlaybackPositionTicks ?? 0);
         return;
