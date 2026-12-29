@@ -35,6 +35,7 @@ function framed(result, name) {
     const frame = element("span", "palatina-title-logo");
     const image = element("img", "");
     frame.classList.toggle("palatina-title-dimmed", !result.stamped);
+    frame.style.setProperty("--palatina-logo-ratio", result.width / result.height);
     image.alt = name;
     image.src = result.src;
     frame.append(image);
