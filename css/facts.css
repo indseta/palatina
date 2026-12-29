@@ -210,12 +210,6 @@
     line-height: 1.5;
 }
 
-.palatina-facts .detailsGroupItem a {
-    display: inline;
-    text-align: inherit;
-    pointer-events: none;
-}
-
 .palatina-facts .trackSelections .selectContainer .detailTrackSelect {
     width: auto;
     min-width: 0;

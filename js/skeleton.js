@@ -105,6 +105,11 @@ function vanish(cover, part) {
     return cover.animate([{ opacity: 1 }, { opacity: 0 }], options);
 }
 
+export function seen(cover) {
+    requestAnimationFrame(() => requestAnimationFrame(() => cover.setAttribute("data-palatina-seen", "")));
+    return;
+}
+
 export function cancel(element) {
     bump(element);
     moving(element).forEach((animation) => animation.cancel());
@@ -135,7 +140,7 @@ export function reveal(cover, part, contents, done) {
     const ticket = bump(cover);
     contents.forEach((element) => element.classList.add("palatina-incoming"));
     const own = shines(cover, !part).filter((animation) => animation.startTime !== null);
-    if (!own.length) {
+    if (!own.length && !cover.hasAttribute("data-palatina-seen")) {
         contents.forEach((element) => element.classList.remove("palatina-incoming"));
         done();
         return;

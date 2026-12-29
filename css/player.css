@@ -89,6 +89,10 @@ body:has(.upNextContainer.upNextDialog:not(.hide, .upNextDialog-hidden)) > .skip
     opacity: 0;
 }
 
+.videoPlayerContainer[style*="zoomin"] {
+    animation-name: palatina-crossfade !important;
+}
+
 .htmlvideoplayer {
     transition: opacity 0.4s cubic-bezier(0.33, 0, 0.2, 1);
 }
