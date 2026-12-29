@@ -397,6 +397,14 @@ function authorize(url) {
     return later(() => /^[0-9]{6,}$/.test(code)).then((valid) => (valid ? true : Promise.reject(new Error("Unknown Quick Connect code"))));
 }
 
+function ancestors(screens, id) {
+    const screen = item(screens, id)?.Type === "Movie" ? screens.movies : screens.tvshows;
+    return [{
+        Id: params(screen?.hash ?? "").topParentId ?? "",
+        Type: "CollectionFolder"
+    }];
+}
+
 export function serveItems(screens) {
     const users = accounts(screens);
     window.ApiClient = {
@@ -405,6 +413,7 @@ export function serveItems(screens) {
         getUsers: () => later(() => structuredClone(users)),
         ajax: (request) => (request.url.startsWith("QuickConnect/Authorize") ? authorize(request.url) : later(() => ({}))),
         getItem: (user, id) => Promise.resolve(id === nextEpisode(screens)?.Id ? { ...item(screens, id), ...structuredClone(nextEpisode(screens)) } : item(screens, id)),
+        getAncestorItems: (id) => Promise.resolve(ancestors(screens, id)),
         getItems: (user, options) => later(() => answer("Items", options ?? {}, screens)),
         getUrl: (path, query) => path + "?" + new URLSearchParams(Object.entries(query ?? {}).map(([key, value]) => [key, String(value)])).toString(),
         getJSON: (url) => later(() => answer(url.split("?")[0], params(url), screens)),
