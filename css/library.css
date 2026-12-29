@@ -10,3 +10,9 @@
 [dir="rtl"] .padded-right-withalphapicker {
     padding-left: max(env(safe-area-inset-left), 3.3%);
 }
+
+.palatina-library-skeleton {
+    box-sizing: border-box;
+    overflow: hidden;
+    pointer-events: none;
+}
