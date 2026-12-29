@@ -4,7 +4,8 @@ const running = new Set();
 const methods = new WeakMap();
 const handlers = [];
 const state = {
-    ended: 0
+    ended: 0,
+    wrote: 0
 };
 
 function begin(method, url) {
@@ -13,9 +14,7 @@ function begin(method, url) {
         writes: !reading.includes(method.toUpperCase()) && !background.test(url)
     };
     running.add(request);
-    if (request.writes) {
-        handlers.forEach((handler) => handler());
-    }
+    handlers.forEach((handler) => handler());
     return request;
 }
 
@@ -23,8 +22,9 @@ function finish(request) {
     if (running.delete(request)) {
         state.ended = performance.now();
         if (request.writes) {
-            setTimeout(() => handlers.forEach((handler) => handler()));
+            state.wrote = state.ended;
         }
+        setTimeout(() => handlers.forEach((handler) => handler()));
     }
     return;
 }
@@ -33,14 +33,22 @@ export function writing(since) {
     return [...running].some((request) => request.writes && request.started >= since);
 }
 
+export function asking(since) {
+    return [...running].some((request) => request.started >= since);
+}
+
+export function written(since) {
+    return performance.now() - Math.max(since, state.wrote);
+}
+
 export function quiet(since) {
-    if ([...running].some((request) => request.started >= since)) {
+    if (asking(since)) {
         return 0;
     }
     return performance.now() - Math.max(since, state.ended);
 }
 
-export function onWrite(handler) {
+export function onRequest(handler) {
     handlers.push(handler);
     return;
 }

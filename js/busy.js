@@ -1,14 +1,14 @@
-import { onWrite, quiet, start as startRequests, writing } from "./requests.js";
+import { asking, onRequest, quiet, start as startRequests, writing, written } from "./requests.js";
 
 const spinning = "mdlSpinnerActive";
 const locked = "palatina-busy";
 const mark = "data-palatina-busy";
-const searches = ".popupIdentifyForm, .subtitleSearchForm";
-const direct = ".btnDownloadRemoteImage";
-const answers = ".dialog .btnOption";
+const pressable = "button, a, select, [role='button'], [role='menuitem'], [role='option']";
+const choices = "input, label, [role='checkbox'], [role='switch']";
 const reach = 1000;
 const patience = 3000;
 const calm = 300;
+const rest = 200;
 const blocked = ["pointerdown", "mousedown", "touchstart", "touchmove", "wheel", "click", "auxclick", "dblclick", "contextmenu", "submit", "dragover", "drop", "pointermove", "mousemove", "pointerover", "mouseover"];
 const look = `
 html.${locked} {
@@ -19,15 +19,15 @@ html.${locked} * {
     pointer-events: none !important;
     caret-color: transparent !important;
 }
-[${mark}] {
+[${mark}]:not(:disabled, .Mui-disabled) {
     opacity: 0.4 !important;
-    pointer-events: none !important;
 }
 `;
 const state = {
     press: null,
     lock: null,
-    timer: 0
+    timer: 0,
+    lit: 0
 };
 
 function active() {
@@ -38,8 +38,8 @@ function visible(element) {
     return element.isConnected && element.getClientRects().length > 0;
 }
 
-function dialog() {
-    return [...document.querySelectorAll(".dialog.opened")].filter(visible).at(-1) ?? null;
+function playing() {
+    return location.hash.startsWith("#/video");
 }
 
 function block(event) {
@@ -82,27 +82,22 @@ function release() {
     if (lock.spinner) {
         window.Loading?.hide();
     }
-    if (!lock.button) {
-        return;
-    }
-    lock.button.removeAttribute(mark);
-    if (lock.disabled) {
-        lock.button.disabled = false;
-    }
-    if (lock.focused && visible(lock.button) && document.activeElement === document.body) {
-        lock.button.focus({ preventScroll: true });
-    }
+    lock.button?.removeAttribute(mark);
     return;
 }
 
 function finished(lock) {
-    if (lock.full && writing(lock.time)) {
+    if (writing(lock.time)) {
         return false;
     }
-    if (lock.spinner || !active()) {
+    if (lock.page !== location.hash || (lock.form && !visible(lock.form))) {
         return true;
     }
-    return (lock.host && !visible(lock.host)) || quiet(lock.time) > patience;
+    if (active() && !lock.spinner) {
+        lock.seen = true;
+        return quiet(lock.time) > patience;
+    }
+    return (!active() && (lock.seen || lock.spinner)) || quiet(lock.time) > rest || written(lock.time) > patience;
 }
 
 function check() {
@@ -112,61 +107,56 @@ function check() {
     }
     if (finished(lock)) {
         release();
-    } else if (lock.full && !active() && performance.now() - lock.begun > calm) {
+    } else if (!active() && performance.now() - lock.begun > calm) {
         lock.spinner = true;
         window.Loading?.show();
     }
     return;
 }
 
-function engage(host) {
-    const press = state.press;
-    if (state.lock?.full) {
-        return;
-    }
-    release();
+function engage(press) {
     const button = press.button && !press.button.disabled && visible(press.button) ? press.button : null;
-    const native = button !== null && !button.matches(".MuiButtonBase-root");
     state.press = null;
     state.lock = {
         time: press.time,
         begun: performance.now(),
-        host: host,
+        page: press.page,
+        form: press.form,
         button: button,
-        disabled: native,
-        focused: native && document.activeElement === button,
-        full: press.full,
+        seen: active(),
         spinner: false
     };
     button?.setAttribute(mark, "");
-    if (native) {
-        button.disabled = true;
-    }
-    hold(press.full);
+    hold(true);
     state.timer = setInterval(check, 100);
     return;
 }
 
+function wanted(press) {
+    if (writing(press.time)) {
+        return true;
+    }
+    if (press.page !== location.hash || playing()) {
+        return false;
+    }
+    return (press.form && asking(press.time)) || (press.waits && active() && state.lit >= press.time);
+}
+
 function changed() {
     const press = state.press;
-    if (press && performance.now() - press.time <= reach) {
-        const host = press.host ?? dialog();
-        if (writing(press.time)) {
-            engage(null);
-        } else if (press.waits && active() && host && visible(host)) {
-            engage(host);
-        }
+    if (press && !state.lock && performance.now() - press.time <= reach && wanted(press)) {
+        engage(press);
     }
     check();
     return;
 }
 
-function remember(host, button, full, waits) {
+function remember(form, button, waits) {
     state.press = {
         time: performance.now(),
-        host: host,
+        page: location.hash,
+        form: form,
         button: button,
-        full: full,
         waits: waits
     };
     setTimeout(changed);
@@ -175,32 +165,35 @@ function remember(host, button, full, waits) {
 
 function submitted(event) {
     const form = event.target;
-    if (state.lock?.full) {
-        return;
+    if (!state.lock) {
+        remember(form, event.submitter ?? form.querySelector("[type='submit']"), true);
     }
-    remember(form, event.submitter ?? form.querySelector("[type='submit']"), !form.matches(searches), true);
     return;
 }
 
-function clicked(event) {
-    const button = event.target.closest?.("button, [role='button'], [role='menuitem']");
-    if (!button || state.lock?.full || !event.isTrusted || button.closest(searches)) {
+function pressed(event) {
+    if (state.lock || !event.isTrusted) {
         return;
     }
-    if (button.matches(direct)) {
-        remember(button.closest(".dialog"), button, true, true);
-    } else {
-        remember(null, button, true, button.matches(answers));
+    const button = event.target.closest?.(pressable) ?? null;
+    if (button?.matches("select") && event.type === "click") {
+        return;
     }
+    remember(null, button, !event.target.closest?.(choices));
     return;
 }
 
 function watch(spinner) {
-    new MutationObserver(changed).observe(spinner, {
+    const lit = () => {
+        state.lit = active() ? state.lit || performance.now() : 0;
+        changed();
+        return;
+    };
+    new MutationObserver(lit).observe(spinner, {
         attributes: true,
         attributeFilter: ["class"]
     });
-    changed();
+    lit();
     return;
 }
 
@@ -229,9 +222,10 @@ export function start() {
     style.textContent = look;
     document.head.append(style);
     startRequests();
-    onWrite(changed);
+    onRequest(changed);
     window.addEventListener("submit", submitted, true);
-    window.addEventListener("click", clicked, true);
+    window.addEventListener("click", pressed, true);
+    window.addEventListener("change", pressed, true);
     find();
     return;
 }
