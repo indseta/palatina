@@ -38,16 +38,17 @@ function share(part, total) {
 function framed(result, name) {
     const frame = element("span", "palatina-title-logo");
     const image = element("img", "");
-    const core = result.core;
-    frame.style.setProperty("--palatina-logo-ratio", core.width / core.height);
-    frame.style.setProperty("--palatina-logo-balance", core.balance);
+    const { core, main } = result;
+    frame.style.setProperty("--palatina-logo-ratio", core.width / main.height);
+    frame.style.setProperty("--palatina-logo-balance", main.balance);
+    frame.style.setProperty("--palatina-logo-rise", main.balance + (main.top - core.top) / main.height);
     frame.classList.toggle("palatina-title-dimmed", !result.stamped);
     image.alt = name;
     image.src = result.src;
     image.style.left = share(-core.left, core.width);
-    image.style.top = share(-core.top, core.height);
+    image.style.top = share(-main.top, main.height);
     image.style.width = share(result.width, core.width);
-    image.style.height = share(result.height, core.height);
+    image.style.height = share(result.height, main.height);
     frame.append(image);
     return image.decode().then(() => frame);
 }

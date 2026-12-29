@@ -14,7 +14,7 @@
 .palatina-title-logo {
     position: relative;
     flex: none;
-    width: calc(var(--palatina-logo-height) * var(--palatina-logo-ratio));
+    width: calc(min(var(--palatina-logo-height), (var(--palatina-player-edge) + 4px) / var(--palatina-logo-rise)) * var(--palatina-logo-ratio));
     max-width: 100%;
     aspect-ratio: var(--palatina-logo-ratio);
     transform: translateY(calc((0.5 - var(--palatina-logo-balance)) * 100%));

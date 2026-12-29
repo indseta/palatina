@@ -1,3 +1,4 @@
+import { lettering } from "./lettering.js";
 import { stamp } from "./stamp.js";
 
 const threshold = 10;
@@ -54,6 +55,10 @@ function whole(src, width, height) {
             left: 0,
             top: 0,
             width: width,
+            height: height
+        },
+        main: {
+            top: 0,
             height: height,
             balance: 0.5
         }
@@ -79,6 +84,12 @@ function cut(image, color) {
         return Promise.resolve(whole(image.src, width, height));
     }
     const core = bounds(data, width, height, solid) ?? box;
+    const rows = (color ? lettering(data, width, height) : null) ?? core;
+    const main = {
+        ...core,
+        top: rows.top,
+        height: rows.height
+    };
     const out = document.createElement("canvas");
     out.width = box.width;
     out.height = box.height;
@@ -93,8 +104,12 @@ function cut(image, color) {
                 left: core.left - box.left,
                 top: core.top - box.top,
                 width: core.width,
-                height: core.height,
-                balance: balance(data, width, core)
+                height: core.height
+            },
+            main: {
+                top: main.top - box.top,
+                height: main.height,
+                balance: balance(data, width, main)
             }
         } : whole(image.src, width, height));
         return;
