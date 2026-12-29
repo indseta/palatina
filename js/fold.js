@@ -21,7 +21,6 @@ function measure(section) {
         return;
     }
     write("--palatina-fold-row", box.bottom - host.getBoundingClientRect().top);
-    write("--palatina-fold-rest", section.getBoundingClientRect().bottom - box.bottom);
     return;
 }
 
