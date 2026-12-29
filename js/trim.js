@@ -1,3 +1,5 @@
+import { stamp } from "./stamp.js";
+
 const threshold = 10;
 const solid = 128;
 const cache = new Map();
@@ -58,7 +60,7 @@ function whole(src, width, height) {
     };
 }
 
-function cut(image) {
+function cut(image, color) {
     const width = image.naturalWidth;
     const height = image.naturalHeight;
     const canvas = document.createElement("canvas");
@@ -66,7 +68,12 @@ function cut(image) {
     canvas.height = height;
     const context = canvas.getContext("2d", { willReadFrequently: true });
     context.drawImage(image, 0, 0);
-    const data = context.getImageData(0, 0, width, height).data;
+    const pixels = context.getImageData(0, 0, width, height);
+    const data = pixels.data;
+    if (color) {
+        stamp(data, color);
+        context.putImageData(pixels, 0, 0);
+    }
     const box = bounds(data, width, height, threshold);
     if (!box) {
         return Promise.resolve(whole(image.src, width, height));
@@ -81,6 +88,7 @@ function cut(image) {
             src: URL.createObjectURL(blob),
             width: box.width,
             height: box.height,
+            stamped: Boolean(color),
             core: {
                 left: core.left - box.left,
                 top: core.top - box.top,
@@ -93,12 +101,12 @@ function cut(image) {
     }));
 }
 
-function load(url) {
+function load(url, color) {
     return new Promise((resolve) => {
         const image = new Image();
         image.onload = () => {
             try {
-                resolve(cut(image));
+                resolve(cut(image, color));
             } catch {
                 resolve(whole(url, image.naturalWidth, image.naturalHeight));
             }
@@ -113,9 +121,10 @@ function load(url) {
     });
 }
 
-export function trimmed(url) {
-    if (!cache.has(url)) {
-        cache.set(url, load(url));
+export function trimmed(url, color = "") {
+    const key = color + url;
+    if (!cache.has(key)) {
+        cache.set(key, load(url, color));
     }
-    return cache.get(url);
+    return cache.get(key);
 }

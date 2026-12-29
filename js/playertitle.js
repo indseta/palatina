@@ -41,6 +41,7 @@ function framed(result, name) {
     const core = result.core;
     frame.style.setProperty("--palatina-logo-ratio", core.width / core.height);
     frame.style.setProperty("--palatina-logo-balance", core.balance);
+    frame.classList.toggle("palatina-title-dimmed", !result.stamped);
     image.alt = name;
     image.src = result.src;
     image.style.left = share(-core.left, core.width);
@@ -73,7 +74,7 @@ function dress(label, item, ticket) {
         clear(label);
         return;
     }
-    trimmed(url).then((result) => {
+    trimmed(url, getComputedStyle(label).color).then((result) => {
         if (!result.width || !result.height) {
             throw new Error("logo");
         }
