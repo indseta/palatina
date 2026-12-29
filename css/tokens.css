@@ -153,6 +153,12 @@
     }
 }
 
+@media (width <= 50em) and (height > 30em) {
+    .layout-mobile {
+        --palatina-backdrop-overlap: calc(var(--palatina-backdrop-height) * 0.42);
+    }
+}
+
 @media (pointer: coarse) {
     :root {
         --palatina-menu-padding: 12px 16px;
