@@ -9,6 +9,6 @@
 
     .layout-desktop #homeTab.palatina-spotlight-alone {
         --palatina-spotlight-overlap: 0px;
-        --palatina-spotlight-base: 3.3vw;
+        --palatina-spotlight-base: var(--palatina-side-gutter);
     }
 }

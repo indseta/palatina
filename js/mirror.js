@@ -1,3 +1,4 @@
+import { element } from "./element.js";
 import { horizon, under } from "./horizon.js";
 
 const mouse = window.matchMedia("(hover: hover) and (pointer: fine)");
@@ -21,18 +22,12 @@ function layer(host, name) {
     return host.querySelector(":scope > .palatina-mirror" + (name ? " > .palatina-mirror-" + name : ""));
 }
 
-function piece(name) {
-    const element = document.createElement("div");
-    element.className = name;
-    return element;
-}
-
 function build(host) {
     if (!layer(host)) {
-        const element = piece("palatina-mirror");
-        element.append(piece("palatina-mirror-art"));
-        host.prepend(element);
-        host.append(piece("palatina-mirror-shade"));
+        const frame = element("div", "palatina-mirror");
+        frame.append(element("div", "palatina-mirror-art"));
+        host.prepend(frame);
+        host.append(element("div", "palatina-mirror-shade"));
     }
     return layer(host);
 }
@@ -53,7 +48,7 @@ function tile(host) {
         return;
     }
     const count = Math.ceil(fit(host) / host.clientHeight);
-    cover.replaceChildren(...Array.from({ length: count }, () => piece("palatina-skeleton")));
+    cover.replaceChildren(...Array.from({ length: count }, () => element("div", "palatina-skeleton")));
     return;
 }
 
@@ -97,9 +92,9 @@ export function cover(host) {
         return;
     }
     drawn.delete(host);
-    host.querySelectorAll(":scope > :is(.palatina-mirror, .palatina-mirror-shade)").forEach((element) => element.remove());
+    host.querySelectorAll(":scope > :is(.palatina-mirror, .palatina-mirror-shade)").forEach((node) => node.remove());
     host.setAttribute("data-palatina-clock", "");
-    build(host).append(piece("palatina-mirror-cover"));
+    build(host).append(element("div", "palatina-mirror-cover"));
     tile(host);
     return;
 }
@@ -111,9 +106,9 @@ function all() {
 function resize() {
     clearTimeout(state.resize);
     state.resize = setTimeout(() => {
-        all().forEach((element) => {
-            tile(element.parentElement);
-            draw(element.parentElement);
+        all().forEach((frame) => {
+            tile(frame.parentElement);
+            draw(frame.parentElement);
             return;
         });
         return;
@@ -122,7 +117,7 @@ function resize() {
 }
 
 function pull() {
-    document.documentElement.classList.toggle("palatina-pulled", window.scrollY < 0 && all().some((element) => element.offsetParent));
+    document.documentElement.classList.toggle("palatina-pulled", window.scrollY < 0 && all().some((frame) => frame.offsetParent));
     return;
 }
 

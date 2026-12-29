@@ -1,4 +1,5 @@
 import { deal } from "./deck.js";
+import { element } from "./element.js";
 import { onView } from "./router.js";
 import { released } from "./queries.js";
 import { shuffle } from "./shuffle.js";
@@ -77,15 +78,6 @@ function renew(entry) {
     art.order.push(art.order.shift());
     art.backdrop = scene(window.ApiClient, entry.item, art.order[0]);
     return;
-}
-
-function element(tag, className, text) {
-    const node = document.createElement(tag);
-    node.className = className;
-    if (text) {
-        node.textContent = text;
-    }
-    return node;
 }
 
 function icon(name) {

@@ -1,3 +1,4 @@
+import { element } from "./element.js";
 import { lookup } from "./lookup.js";
 import { onView } from "./router.js";
 import { trimmed } from "./trim.js";
@@ -14,12 +15,6 @@ const state = {
     ticket: 0,
     timer: 0
 };
-
-function piece(tag, name) {
-    const element = document.createElement(tag);
-    element.className = name;
-    return element;
-}
 
 function address(item) {
     const own = item.Type === "Episode" ? null : item.ImageTags?.Logo;
@@ -41,8 +36,8 @@ function share(part, total) {
 }
 
 function framed(result, name) {
-    const frame = piece("span", "palatina-title-logo");
-    const image = piece("img", "");
+    const frame = element("span", "palatina-title-logo");
+    const image = element("img", "");
     const core = result.core;
     frame.style.setProperty("--palatina-logo-ratio", core.width / core.height);
     frame.style.setProperty("--palatina-logo-balance", core.balance);
@@ -57,13 +52,13 @@ function framed(result, name) {
 }
 
 function clear(label) {
-    label.parentElement?.querySelectorAll(".palatina-title").forEach((element) => element.remove());
+    label.parentElement?.querySelectorAll(".palatina-title").forEach((node) => node.remove());
     label.classList.remove("palatina-title-waiting", "palatina-title-replaced");
     return;
 }
 
 function place(label, frame) {
-    const title = piece("div", "palatina-title");
+    const title = element("div", "palatina-title");
     title.append(frame);
     clear(label);
     label.classList.add("palatina-title-replaced");

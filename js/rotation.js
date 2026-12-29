@@ -1,5 +1,6 @@
 import { following, reopened } from "./backgrounds.js";
 import { mirror, stack } from "./mirror.js";
+import { picture } from "./picture.js";
 import { onShow } from "./router.js";
 
 const pause = 10000;
@@ -7,10 +8,6 @@ const state = {
     page: null,
     timer: 0
 };
-
-function source(host) {
-    return host.style.backgroundImage.match(/url\(["']?(.*?)["']?\)/)?.[1] ?? "";
-}
 
 function layers(host) {
     return host.querySelector(":scope > .palatina-rotation");
@@ -45,14 +42,14 @@ function wait() {
 
 function change(host, url) {
     const page = state.page;
-    const before = source(host);
+    const before = picture(host);
     if (!url) {
         return;
     }
     const image = new Image();
     image.src = url;
     image.decode().then(() => {
-        if (state.page === page && resting(host) && source(host) === before) {
+        if (state.page === page && resting(host) && picture(host) === before) {
             turn(host, image, url);
         }
         return;
@@ -64,7 +61,7 @@ function advance() {
     const host = state.page.querySelector(".itemBackdrop");
     wait();
     if (resting(host)) {
-        change(host, following(source(host)));
+        change(host, following(picture(host)));
     }
     return;
 }
@@ -82,8 +79,8 @@ function show(page) {
     layers(host)?.remove();
     state.page = page;
     wait();
-    if (host.classList.contains("palatina-shown") && source(host)) {
-        change(host, reopened(source(host)));
+    if (host.classList.contains("palatina-shown") && picture(host)) {
+        change(host, reopened(picture(host)));
     }
     return;
 }

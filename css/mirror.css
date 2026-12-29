@@ -47,7 +47,7 @@
 }
 
 .palatina-mirror-art > * + * {
-    animation: palatina-spotlight-over 0.8s ease;
+    animation: palatina-crossfade 0.8s ease;
 }
 
 .layout-mobile .itemBackdrop.palatina-shown::before {

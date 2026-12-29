@@ -140,7 +140,7 @@
         --palatina-backdrop-overlap: calc(var(--palatina-backdrop-height) - var(--palatina-header-height, 48px));
         --palatina-backdrop-fade: min(36rem, 66vh);
         --palatina-backdrop-lead: calc(100vh - var(--palatina-backdrop-fade) - var(--palatina-header-height, 48px));
-        --palatina-spotlight-overlap: calc(var(--palatina-fold-row, 14rem) + 3.3vw);
+        --palatina-spotlight-overlap: calc(var(--palatina-fold-row, 14rem) + var(--palatina-side-gutter));
         --palatina-spotlight-text: calc(var(--palatina-spotlight-base) + var(--palatina-header-height, 48px) + 14rem);
         --palatina-spotlight-height: max(100vh, calc(var(--palatina-spotlight-text) + 3.5rem));
         --palatina-spotlight-logo: clamp(3.5rem, calc(100vh - var(--palatina-spotlight-text)), 12rem);

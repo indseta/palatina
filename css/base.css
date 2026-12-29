@@ -133,3 +133,9 @@ html {
 .endsAt {
     display: none;
 }
+
+@keyframes palatina-crossfade {
+    from {
+        opacity: 0;
+    }
+}
