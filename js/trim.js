@@ -1,11 +1,9 @@
-import { lettering } from "./lettering.js";
 import { stamp } from "./stamp.js";
 
 const threshold = 10;
-const solid = 128;
 const cache = new Map();
 
-function bounds(data, width, height, least) {
+function bounds(data, width, height) {
     let top = height;
     let bottom = -1;
     let left = width;
@@ -13,7 +11,7 @@ function bounds(data, width, height, least) {
     for (let y = 0; y < height; y += 1) {
         const row = y * width * 4;
         for (let x = 0; x < width; x += 1) {
-            if (data[row + x * 4 + 3] > least) {
+            if (data[row + x * 4 + 3] > threshold) {
                 top = Math.min(top, y);
                 bottom = y;
                 left = Math.min(left, x);
@@ -32,36 +30,11 @@ function bounds(data, width, height, least) {
     };
 }
 
-function balance(data, width, box) {
-    let sum = 0;
-    let moment = 0;
-    for (let y = 0; y < box.height; y += 1) {
-        const row = (box.top + y) * width + box.left;
-        for (let x = 0; x < box.width; x += 1) {
-            const alpha = data[(row + x) * 4 + 3];
-            sum += alpha;
-            moment += alpha * (y + 0.5);
-        }
-    }
-    return sum ? moment / sum / box.height : 0.5;
-}
-
 function whole(src, width, height) {
     return {
         src: src,
         width: width,
-        height: height,
-        core: {
-            left: 0,
-            top: 0,
-            width: width,
-            height: height
-        },
-        main: {
-            top: 0,
-            height: height,
-            balance: 0.5
-        }
+        height: height
     };
 }
 
@@ -79,17 +52,10 @@ function cut(image, color) {
         stamp(data, color);
         context.putImageData(pixels, 0, 0);
     }
-    const box = bounds(data, width, height, threshold);
+    const box = bounds(data, width, height);
     if (!box) {
         return Promise.resolve(whole(image.src, width, height));
     }
-    const core = bounds(data, width, height, solid) ?? box;
-    const rows = (color ? lettering(data, width, height) : null) ?? core;
-    const main = {
-        ...core,
-        top: rows.top,
-        height: rows.height
-    };
     const out = document.createElement("canvas");
     out.width = box.width;
     out.height = box.height;
@@ -99,18 +65,7 @@ function cut(image, color) {
             src: URL.createObjectURL(blob),
             width: box.width,
             height: box.height,
-            stamped: Boolean(color),
-            core: {
-                left: core.left - box.left,
-                top: core.top - box.top,
-                width: core.width,
-                height: core.height
-            },
-            main: {
-                top: main.top - box.top,
-                height: main.height,
-                balance: balance(data, width, main)
-            }
+            stamped: Boolean(color)
         } : whole(image.src, width, height));
         return;
     }));

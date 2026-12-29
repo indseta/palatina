@@ -3,8 +3,6 @@
 }
 
 .palatina-title {
-    --palatina-logo-height: 1.375rem;
-
     display: flex;
     flex: 1000 1 0;
     align-items: center;
@@ -12,17 +10,15 @@
 }
 
 .palatina-title-logo {
-    position: relative;
-    flex: none;
-    width: calc(min(var(--palatina-logo-height), (var(--palatina-player-edge) + 4px) / var(--palatina-logo-rise)) * var(--palatina-logo-ratio));
-    max-width: 100%;
-    aspect-ratio: var(--palatina-logo-ratio);
-    transform: translateY(calc((0.5 - var(--palatina-logo-balance)) * 100%));
+    display: flex;
+    min-width: 0;
 }
 
 .palatina-title-logo > img {
-    position: absolute;
-    max-width: none;
+    height: 1.375rem;
+    max-width: 100%;
+    object-fit: contain;
+    object-position: left;
 }
 
 .palatina-title-dimmed > img {
