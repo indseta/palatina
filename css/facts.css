@@ -119,6 +119,7 @@
 .itemDetailPage .detailRibbon > .mainDetailButtons {
     flex-wrap: wrap;
     justify-content: flex-start;
+    order: 1;
     margin: 1.25rem 0 0;
     margin-inline-start: -0.75rem;
     padding: 0;
@@ -146,12 +147,11 @@
 }
 
 .palatina-facts {
-    --palatina-fact-label: 5rem;
+    --palatina-fact-label: 4.25rem;
     --palatina-fact-arrow: 1.5rem;
 
     display: grid;
-    gap: var(--palatina-gap-row);
-    margin-top: 1.25rem;
+    margin-top: 0.75rem;
 }
 
 .palatina-facts:not(:has(.detailsGroupItem, .trackSelections:not(.hide) > .selectContainer:not(.hide) > select:is(.selectSource, .selectVideo):enabled)) {
@@ -197,6 +197,8 @@
 }
 
 .palatina-facts .detailsGroupItem a {
+    display: inline;
+    text-align: inherit;
     pointer-events: none;
 }
 
@@ -222,6 +224,12 @@
     inset-inline-end: 0;
 }
 
+@media (width <= 50em) {
+    .itemDetailPage .detailSectionContent > .overview.detail-clamp-text {
+        -webkit-line-clamp: 5;
+    }
+}
+
 @media (width > 50em) {
     .itemDetailPage .nameContainer > h1:is(.itemName, .parentName) {
         font-size: 3rem;
@@ -240,22 +248,15 @@
     }
 
     .itemDetailPage .detailRibbon > .palatina-facts {
-        --palatina-fact-label: 4.25rem;
-
         grid-template-rows: auto 1fr;
         grid-template-columns: repeat(2, minmax(0, max-content));
         gap: 0 3rem;
         max-width: 34rem;
-        margin-top: 0.75rem;
     }
 
     .palatina-facts .itemDetailsGroup > div:nth-child(4) {
         grid-row: 1 / span 2;
         grid-column: 2;
-    }
-
-    .itemDetailPage .detailRibbon > .mainDetailButtons {
-        order: 1;
     }
 }
 
@@ -269,6 +270,10 @@
 }
 
 @media (height <= 30em) {
+    .itemDetailPage .detailSectionContent > .overview.detail-clamp-text {
+        -webkit-line-clamp: 3;
+    }
+
     .itemDetailPage:not(.palatina-bare) .detailPagePrimaryContainer > .detailRibbon {
         padding-top: 0.75rem;
     }

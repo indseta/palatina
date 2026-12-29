@@ -2,6 +2,7 @@ import { nextEpisode, serveItems, viewParams } from "./api.js";
 import { hasBackdrop, loadBackdrop } from "./backdrop.js";
 import { loadImages } from "./images.js";
 import { bindScrollers } from "./scroller.js";
+import { bindOverview } from "./overview.js";
 import { bindSliders } from "./slider.js";
 import { createPanel } from "./panel.js";
 import { startPlayer } from "./player.js";
@@ -343,6 +344,7 @@ function show(name) {
     }
     focus(screen.focus);
     document.querySelector(".page:not(.hide)")?.dispatchEvent(new CustomEvent("viewshow", { bubbles: true, detail: { params: viewParams(screen) } }));
+    bindOverview(document.body);
     return;
 }
 
@@ -476,7 +478,7 @@ function overlayFor(element) {
 function click(event) {
     const element = event.target;
     const prevented = event.defaultPrevented;
-    if (element.closest(".palatina-menu")) {
+    if (element.closest(".palatina-menu, .overview-expand")) {
         return;
     }
     if (panel.click(event)) {

@@ -834,7 +834,7 @@ body:has(#indexPage:not(.hide) #homeTab.is-active) .MuiToolbar-root.palatina-hea
 }
 
 @media (width <= 50em) {
-    :is(.palatina-spotlight-actions > .palatina-spotlight-play, .mainDetailButtons > .btnPlay) {
+    .palatina-spotlight-actions > .palatina-spotlight-play {
         --palatina-icon-size: 1rem;
 
         gap: 0.4rem;
