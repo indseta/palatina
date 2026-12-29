@@ -7,6 +7,7 @@ const libraries = new Map();
 const state = {
     nav: null,
     key: "",
+    hash: "",
     page: null,
     params: {}
 };
@@ -69,6 +70,15 @@ function show(page, params) {
     return;
 }
 
+function switched() {
+    const hash = location.hash;
+    if (hash !== state.hash && state.page?.id === "indexPage" && hash.startsWith("#/home")) {
+        show(state.page, Object.fromEntries(new URLSearchParams(hash.split("?")[1])));
+    }
+    state.hash = hash;
+    return;
+}
+
 function item(source) {
     const link = element("a", "", source.textContent.trim());
     link.href = source.getAttribute("href");
@@ -76,6 +86,7 @@ function item(source) {
 }
 
 function sync() {
+    switched();
     const toolbar = document.querySelector(bar);
     const sources = toolbar ? [...document.querySelectorAll(links)] : [];
     const key = sources.map((source) => source.getAttribute("href") + source.textContent).join("|");
@@ -102,5 +113,6 @@ export function start() {
         subtree: true
     });
     onShow(show);
+    window.addEventListener("hashchange", switched);
     return;
 }
