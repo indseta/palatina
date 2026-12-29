@@ -2,6 +2,9 @@ const spinning = "mdlSpinnerActive";
 const quiet = "palatina-quiet";
 const drawn = /^#\/(details|home|mypreferences(?!display))/;
 const handlers = [];
+const state = {
+    loud: false
+};
 
 function ring() {
     return document.querySelector("body > .docspinner");
@@ -15,11 +18,28 @@ export function covered() {
     return Boolean(document.querySelector(".page:not(.hide) .palatina-library-skeleton"));
 }
 
-function changed(element) {
-    handlers.forEach((handler) => handler());
-    const wanted = active() && (drawn.test(location.hash) || covered());
+function mark(element) {
+    const wanted = active() && !state.loud && (drawn.test(location.hash) || covered());
     if (element.classList.contains(quiet) !== wanted) {
         element.classList.toggle(quiet, wanted);
+    }
+    return;
+}
+
+function changed(element) {
+    if (!active()) {
+        state.loud = false;
+    }
+    handlers.forEach((handler) => handler());
+    mark(element);
+    return;
+}
+
+export function raise() {
+    const element = ring();
+    if (element) {
+        state.loud = true;
+        mark(element);
     }
     return;
 }

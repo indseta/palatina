@@ -1,4 +1,4 @@
-import { active, covered, onRing } from "./ring.js";
+import { active, covered, onRing, raise } from "./ring.js";
 import { asking, onRequest, quiet, start as startRequests, writing, written } from "./requests.js";
 
 const locked = "palatina-busy";
@@ -106,6 +106,7 @@ function check() {
     } else if (!active() && performance.now() - lock.begun > calm) {
         lock.spinner = true;
         window.Loading?.show();
+        raise();
     }
     return;
 }
@@ -124,6 +125,7 @@ function engage(press) {
     };
     button?.setAttribute(mark, "");
     hold(true);
+    raise();
     state.timer = setInterval(check, 100);
     return;
 }

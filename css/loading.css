@@ -35,6 +35,6 @@
     }
 }
 
-html:not(.palatina-busy) .docspinner.palatina-quiet {
+.docspinner.palatina-quiet {
     visibility: hidden;
 }
