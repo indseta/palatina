@@ -2,6 +2,11 @@
 
 A Jellyfin 12.4 theme.
 
+> [!NOTE]
+> This theme is not for everyone. I made it for my own preferences, so it changes and hides things that Jellyfin normally shows, without settings to turn them back on.
+>
+> It does not support music. Music libraries and the music player are not styled or tested.
+
 ## Install
 
 Dashboard > General > Custom CSS, as the first line:
