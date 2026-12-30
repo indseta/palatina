@@ -47,6 +47,13 @@ a.button-link[style]:active {
     color: inherit;
 }
 
+.emby-button:disabled,
+.paper-icon-button-light:disabled:not(.emby-scrollbuttons-button),
+.MuiButton-root.Mui-disabled:not(.MuiButton-contained) {
+    opacity: 0.4;
+    pointer-events: none;
+}
+
 .paper-icon-button-light:not(:disabled):is(:hover, :active),
 .selectionCommandsPanel .paper-icon-button-light:not(:disabled):is(:hover, :focus),
 .MuiButtonBase-root:is(.MuiIconButton-root, .MuiButton-text):is(:hover, .Mui-focusVisible) {
