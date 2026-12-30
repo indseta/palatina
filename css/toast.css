@@ -35,8 +35,12 @@
     opacity: 0;
 }
 
+body:has(#loginPage:not(.hide)) > .toastContainer {
+    top: max(env(safe-area-inset-top), 1rem);
+}
+
 @media (width > 50em) {
-    body:has(#videoOsdPage:not(.hide)) > .toastContainer {
+    body:has(#videoOsdPage:not(.hide), > .videoPlayerContainer-onTop, > .palatina-curtain) > .toastContainer {
         top: max(env(safe-area-inset-top), 1rem);
     }
 }
