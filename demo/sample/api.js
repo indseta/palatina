@@ -210,7 +210,8 @@ function children(path, query, screens) {
     if (kind === "Episodes") {
         return episodes(screens, query.seasonId);
     }
-    return null;
+    const [, source] = path.match(/^Items\/([^/]+)\/Similar$/) ?? [];
+    return source ? similar(source) : null;
 }
 
 function build(screens) {
@@ -291,12 +292,16 @@ function items(query) {
     if (query.Ids) {
         return query.Ids.split(",").map((id) => catalog.all.get(id)).filter(Boolean);
     }
+    if (query.Filters === "IsPlayed" && types.includes("Movie")) {
+        return shuffle([...catalog.movies, ...catalog.series]);
+    }
     if (types.includes("Episode")) {
         const latest = [...catalog.seasons].sort((a, b) => (b.ProductionYear ?? 0) - (a.ProductionYear ?? 0) || b.IndexNumber - a.IndexNumber);
         return query.Filters === "IsPlayed" ? [] : latest.map((entry) => ({ Id: "episode-" + entry.Id, SeriesId: entry.SeriesId, SeasonId: entry.Id, Type: "Episode" }));
     }
     if (types.includes("Series") && !types.includes("Movie")) {
-        return sort.startsWith("DateLastContentAdded") ? catalog.shows : catalog.series;
+        const series = query.GenreIds ? catalog.series.filter((entry) => entry.Genres.includes(query.GenreIds)) : catalog.series;
+        return sort.startsWith("DateLastContentAdded") ? catalog.shows : series;
     }
     const movies = query.GenreIds ? catalog.movies.filter((entry) => entry.Genres.includes(query.GenreIds)) : catalog.movies;
     const backdrop = query.ImageTypes === "Backdrop" ? movies.filter((entry) => entry.BackdropImageTags.length) : movies;
@@ -309,10 +314,18 @@ function items(query) {
     return sort === "Random" ? shuffle(backdrop) : backdrop;
 }
 
-function genres() {
+function genres(query) {
+    const shows = query.IncludeItemTypes === "Series";
     const counts = new Map();
-    catalog.movies.forEach((entry) => entry.Genres.forEach((name) => counts.set(name, (counts.get(name) ?? 0) + 1)));
-    return [...counts].map(([name, count]) => ({ Id: name, Name: name, Type: "Genre", MovieCount: count }));
+    (shows ? catalog.series : catalog.movies).forEach((entry) => entry.Genres.forEach((name) => counts.set(name, (counts.get(name) ?? 0) + 1)));
+    return [...counts].map(([name, count]) => ({ Id: name, Name: name, Type: "Genre", [shows ? "SeriesCount" : "MovieCount"]: count }));
+}
+
+function similar(id) {
+    const source = catalog.all.get(id);
+    const list = source?.Type === "Series" ? catalog.series : catalog.movies;
+    const shared = (entry) => entry.Genres.filter((name) => source?.Genres?.includes(name)).length;
+    return shuffle(list).filter((entry) => entry.Id !== id && shared(entry)).sort((a, b) => shared(b) - shared(a));
 }
 
 function answer(path, query, screens) {
@@ -322,7 +335,7 @@ function answer(path, query, screens) {
         "Shows/NextUp": () => [],
         "Items": () => items(query),
         "Persons": () => (query.Filters === "IsFavorite" ? [] : searched(catalog.persons, query)),
-        "Genres": genres
+        "Genres": () => genres(query)
     };
     const found = children(path, query, screens) ?? (routes[path] ?? (() => []))();
     const limited = query.Limit ? found.slice(0, Number(query.Limit)) : found;
