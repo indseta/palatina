@@ -1,0 +1,33 @@
+.videoOsd-appBar > :is(.palatina-title-replaced, .palatina-title-waiting) {
+    display: none;
+}
+
+.palatina-title {
+    --palatina-logo-height: 2rem;
+
+    display: flex;
+    flex: 1000 1 0;
+    align-items: center;
+    min-width: 0;
+}
+
+.palatina-title-logo {
+    position: relative;
+    flex: none;
+    width: calc(var(--palatina-logo-height) * var(--palatina-logo-ratio));
+    max-width: 100%;
+    aspect-ratio: var(--palatina-logo-ratio);
+    transform: translateY(calc((0.5 - var(--palatina-logo-balance)) * 100%));
+}
+
+.palatina-title-logo > img {
+    position: absolute;
+    max-width: none;
+    filter: brightness(calc(179 / 255));
+}
+
+@media (width <= 30em) {
+    .palatina-title {
+        --palatina-logo-height: 1.75rem;
+    }
+}

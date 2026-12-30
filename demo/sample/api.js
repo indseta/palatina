@@ -24,15 +24,20 @@ function ticks(value) {
 }
 
 function item(screens, id) {
+    catalog ??= build(screens);
     const screen = Object.values(screens).find((entry) => params(entry.hash).id === id);
     const backdrop = match(screen?.html ?? "", /class="backdropImage displayingBackdropImage" style="background-image: url\(&quot;([^&]+)&quot;\)/);
     const primary = /<div[^>]*itemBackdrop[^>]*url\(/.test(screen?.html ?? "");
     return {
         Id: id,
+        Name: catalog.all.get(id)?.Name,
         Type: screen?.kind,
         SeriesId: match(screen?.html ?? "", /class="parentName[^"]*"><bdi><a [^>]*data-id="([^"]+)"/) || undefined,
         BackdropImageTags: backdrop ? [backdropTag(backdrop)] : [],
-        ImageTags: primary ? { Primary: "sample" } : {}
+        ImageTags: {
+            ...(primary ? { Primary: "sample" } : {}),
+            ...(art.get(id)?.Logo ? { Logo: "sample" } : {})
+        }
     };
 }
 
@@ -345,13 +350,18 @@ function answer(path, query, screens) {
     };
 }
 
-export function nextTitle(screens) {
+export function nextEpisode(screens) {
     catalog ??= build(screens);
-    const episode = catalog.resume.find((entry) => entry.Type === "Episode" && entry.SeriesName);
+    const resumed = catalog.resume.find((entry) => entry.Type === "Episode" && entry.SeriesName);
+    const episode = catalog.episodes.find((entry) => entry.Id === resumed?.Id) ?? catalog.episodes.find((entry) => entry.SeriesId === resumed?.SeriesId && entry.ImageTags.Primary) ?? resumed;
     if (!episode) {
-        return "";
+        return null;
     }
-    return episode.SeriesName + " - S" + episode.ParentIndexNumber + " E" + episode.IndexNumber + " - " + episode.Name;
+    return {
+        ...episode,
+        ParentLogoItemId: episode.SeriesId,
+        ParentLogoImageTag: art.get(episode.SeriesId)?.Logo ? "sample" : undefined
+    };
 }
 
 export function viewParams(screen) {
@@ -394,7 +404,7 @@ export function serveItems(screens) {
         getCurrentUser: () => Promise.resolve(structuredClone(users[0])),
         getUsers: () => later(() => structuredClone(users)),
         ajax: (request) => (request.url.startsWith("QuickConnect/Authorize") ? authorize(request.url) : later(() => ({}))),
-        getItem: (user, id) => Promise.resolve(item(screens, id)),
+        getItem: (user, id) => Promise.resolve(id === nextEpisode(screens)?.Id ? structuredClone(nextEpisode(screens)) : item(screens, id)),
         getItems: (user, options) => later(() => answer("Items", options ?? {}, screens)),
         getUrl: (path, query) => path + "?" + new URLSearchParams(Object.entries(query ?? {}).map(([key, value]) => [key, String(value)])).toString(),
         getJSON: (url) => later(() => answer(url.split("?")[0], params(url), screens)),

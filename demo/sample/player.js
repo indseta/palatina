@@ -33,7 +33,7 @@ function fullscreenElement() {
     return document.fullscreenElement ?? document.webkitFullscreenElement ?? null;
 }
 
-export function startPlayer(back, title) {
+export function startPlayer(back, upcoming) {
     const view = document.querySelector("#videoOsdPage");
     const video = document.querySelector("video");
     if (!view || !video) {
@@ -57,7 +57,22 @@ export function startPlayer(back, title) {
     const timers = { hide: 0, click: 0, fade: 0 };
     const state = { visible: true, mouseDown: false, lastMove: null, lastTouch: 0 };
     const skip = startSkip(video, seek);
-    const upNext = startUpNext(video, view, () => state.visible, back, title);
+    const upNext = startUpNext(video, view, () => state.visible, advance, upcoming);
+    let next = upcoming;
+
+    function advance() {
+        if (!next) {
+            back();
+            return;
+        }
+        const year = next.ProductionYear ? " (" + next.ProductionYear + ")" : "";
+        view.querySelector(".btnUserRating").setAttribute("data-id", next.Id);
+        appHeader.querySelector(".videoOsd-appBar > .MuiTypography-root").textContent = next.SeriesName + " - S" + next.ParentIndexNumber + ":E" + next.IndexNumber + " - " + next.Name + year;
+        next = null;
+        video.currentTime = 0;
+        video.play().catch(() => null);
+        return;
+    }
 
     function listen(target, type, handler, settings) {
         target.addEventListener(type, handler, settings);
@@ -398,7 +413,7 @@ export function startPlayer(back, title) {
     listen(video, "timeupdate", updateTime);
     listen(video, "progress", updateTime);
     listen(video, "volumechange", updateVolume);
-    listen(video, "ended", back);
+    listen(video, "ended", advance);
     listen(document, "fullscreenchange", updateFullscreen);
     listen(document, "webkitfullscreenchange", updateFullscreen);
     listen(document, "keydown", keydown);

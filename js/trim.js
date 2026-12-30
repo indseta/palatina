@@ -1,7 +1,8 @@
 const threshold = 10;
+const solid = 128;
 const cache = new Map();
 
-function bounds(data, width, height) {
+function bounds(data, width, height, least) {
     let top = height;
     let bottom = -1;
     let left = width;
@@ -9,7 +10,7 @@ function bounds(data, width, height) {
     for (let y = 0; y < height; y += 1) {
         const row = y * width * 4;
         for (let x = 0; x < width; x += 1) {
-            if (data[row + x * 4 + 3] > threshold) {
+            if (data[row + x * 4 + 3] > least) {
                 top = Math.min(top, y);
                 bottom = y;
                 left = Math.min(left, x);
@@ -28,6 +29,35 @@ function bounds(data, width, height) {
     };
 }
 
+function balance(data, width, box) {
+    let sum = 0;
+    let moment = 0;
+    for (let y = 0; y < box.height; y += 1) {
+        const row = (box.top + y) * width + box.left;
+        for (let x = 0; x < box.width; x += 1) {
+            const alpha = data[(row + x) * 4 + 3];
+            sum += alpha;
+            moment += alpha * (y + 0.5);
+        }
+    }
+    return sum ? moment / sum / box.height : 0.5;
+}
+
+function whole(src, width, height) {
+    return {
+        src: src,
+        width: width,
+        height: height,
+        core: {
+            left: 0,
+            top: 0,
+            width: width,
+            height: height,
+            balance: 0.5
+        }
+    };
+}
+
 function cut(image) {
     const width = image.naturalWidth;
     const height = image.naturalHeight;
@@ -36,24 +66,29 @@ function cut(image) {
     canvas.height = height;
     const context = canvas.getContext("2d", { willReadFrequently: true });
     context.drawImage(image, 0, 0);
-    const box = bounds(context.getImageData(0, 0, width, height).data, width, height);
-    if (!box || (box.width === width && box.height === height)) {
-        return Promise.resolve({
-            src: image.src,
-            width: width,
-            height: height
-        });
+    const data = context.getImageData(0, 0, width, height).data;
+    const box = bounds(data, width, height, threshold);
+    if (!box) {
+        return Promise.resolve(whole(image.src, width, height));
     }
+    const core = bounds(data, width, height, solid) ?? box;
     const out = document.createElement("canvas");
     out.width = box.width;
     out.height = box.height;
     out.getContext("2d").drawImage(canvas, box.left, box.top, box.width, box.height, 0, 0, box.width, box.height);
     return new Promise((resolve) => out.toBlob((blob) => {
-        resolve({
-            src: blob ? URL.createObjectURL(blob) : image.src,
-            width: blob ? box.width : width,
-            height: blob ? box.height : height
-        });
+        resolve(blob ? {
+            src: URL.createObjectURL(blob),
+            width: box.width,
+            height: box.height,
+            core: {
+                left: core.left - box.left,
+                top: core.top - box.top,
+                width: core.width,
+                height: core.height,
+                balance: balance(data, width, core)
+            }
+        } : whole(image.src, width, height));
         return;
     }));
 }
@@ -65,20 +100,12 @@ function load(url) {
             try {
                 resolve(cut(image));
             } catch {
-                resolve({
-                    src: url,
-                    width: image.naturalWidth,
-                    height: image.naturalHeight
-                });
+                resolve(whole(url, image.naturalWidth, image.naturalHeight));
             }
             return;
         };
         image.onerror = () => {
-            resolve({
-                src: url,
-                width: 0,
-                height: 0
-            });
+            resolve(whole(url, 0, 0));
             return;
         };
         image.src = url;

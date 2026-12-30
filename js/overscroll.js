@@ -2,15 +2,12 @@ import { glow, tone } from "./horizon.js";
 import { mirror, stack } from "./mirror.js";
 import { onShow } from "./router.js";
 
-const bounce = "palatina-spotlight-bounce";
-const settled = 600;
 const anchor = 0.25;
 const state = {
     hero: null,
     image: null,
     size: "",
-    resize: 0,
-    wheeled: 0
+    resize: 0
 };
 
 function active() {
@@ -38,27 +35,7 @@ function update() {
         align();
     }
     root.toggle("palatina-spotlight-rest", rests);
-    if (!rests) {
-        root.remove(bounce);
-    }
     root.toggle("palatina-spotlight-top", shown && offset < state.hero.clientHeight / 4);
-    return;
-}
-
-function wheel(event) {
-    const root = document.documentElement.classList;
-    const precise = event.deltaMode === WheelEvent.DOM_DELTA_PIXEL && Math.abs(event.deltaY) < 50;
-    if (precise && event.deltaY < 0 && root.contains("palatina-spotlight-rest")) {
-        root.add(bounce);
-    }
-    state.wheeled = event.timeStamp;
-    return;
-}
-
-function settle(event) {
-    if (event.timeStamp - state.wheeled > settled) {
-        document.documentElement.classList.remove(bounce);
-    }
     return;
 }
 
@@ -122,8 +99,6 @@ export function track(hero) {
 export function start() {
     onShow(update);
     window.addEventListener("scroll", update, { passive: true });
-    window.addEventListener("wheel", wheel, { passive: true });
-    window.addEventListener("pointermove", settle, { passive: true });
     window.addEventListener("resize", resize, { passive: true });
     return;
 }
