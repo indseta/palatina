@@ -1,3 +1,4 @@
+import { listen, onItem } from "./answers.js";
 import { number, source } from "./cards.js";
 import { onView } from "./router.js";
 import { reveal } from "./skeleton.js";
@@ -7,21 +8,9 @@ const kept = 10;
 const watched = new WeakSet();
 const recent = [];
 
-function remember(client) {
-    if (!client || watched.has(client)) {
-        return;
-    }
-    watched.add(client);
-    const ask = client.getItem;
-    client.getItem = function (...details) {
-        const answer = ask.apply(this, details);
-        answer.then((item) => {
-            recent.unshift(item);
-            recent.length = Math.min(recent.length, kept);
-            return;
-        }).catch(() => null);
-        return answer;
-    };
+function remember(item) {
+    recent.unshift(item);
+    recent.length = Math.min(recent.length, kept);
     return;
 }
 
@@ -85,7 +74,7 @@ function arrange(panel) {
 }
 
 function watch(view) {
-    remember(window.ApiClient);
+    listen(window.ApiClient);
     const panel = view.querySelector(".upNextContainer");
     if (!panel || watched.has(panel)) {
         return;
@@ -96,6 +85,7 @@ function watch(view) {
 }
 
 export function start() {
+    onItem(remember);
     onView("videoOsdPage", watch);
     return;
 }

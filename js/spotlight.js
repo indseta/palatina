@@ -1,3 +1,4 @@
+import { deal } from "./deck.js";
 import { onView } from "./router.js";
 import { released } from "./queries.js";
 import { shuffle } from "./shuffle.js";
@@ -43,16 +44,21 @@ function facts(item) {
     return parts.filter(Boolean).map(String);
 }
 
+function scene(client, item, index) {
+    return client.getScaledImageUrl(item.Id, {
+        type: "Backdrop",
+        index: index,
+        tag: item.BackdropImageTags[index],
+        maxWidth: 1920,
+        quality: 90
+    });
+}
+
 function art(client, item) {
-    const index = Math.floor(Math.random() * item.BackdropImageTags.length);
+    const order = deal(item.BackdropImageTags.length);
     return {
-        backdrop: client.getScaledImageUrl(item.Id, {
-            type: "Backdrop",
-            index: index,
-            tag: item.BackdropImageTags[index],
-            maxWidth: 1920,
-            quality: 90
-        }),
+        order: order,
+        backdrop: scene(client, item, order[0]),
         logo: item.ImageTags?.Logo ? client.getScaledImageUrl(item.Id, {
             type: "Logo",
             tag: item.ImageTags.Logo,
@@ -60,6 +66,17 @@ function art(client, item) {
             quality: 90
         }) : ""
     };
+}
+
+function renew(entry) {
+    const art = entry.art;
+    if (art.order.length < 2) {
+        return;
+    }
+    backdrops.delete(art.backdrop);
+    art.order.push(art.order.shift());
+    art.backdrop = scene(window.ApiClient, entry.item, art.order[0]);
+    return;
 }
 
 function element(tag, className, text) {
@@ -151,9 +168,7 @@ function reveal(hero, index) {
         layer.classList.remove("is-shown");
         getComputedStyle(layer).opacity;
     }
-    if (!layer.style.backgroundImage) {
-        layer.style.backgroundImage = "url(\"" + state.items[index].art.backdrop + "\")";
-    }
+    layer.style.backgroundImage = "url(\"" + state.items[index].art.backdrop + "\")";
     state.depth += 1;
     layer.style.zIndex = String(state.depth);
     layer.classList.add("is-shown");
@@ -194,6 +209,9 @@ function lift(hero, node) {
 }
 
 function swap(hero, index, node) {
+    if (state.layer && state.index !== index) {
+        renew(state.items[state.index]);
+    }
     state.index = index;
     const cold = Boolean(hero.querySelector(":scope > .palatina-spotlight-veil:not([data-leaving])"));
     hero.classList.toggle("palatina-spotlight-cold", cold);
