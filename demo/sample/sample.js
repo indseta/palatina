@@ -8,6 +8,7 @@ import { createPanel } from "./panel.js";
 import { startPlayer } from "./player.js";
 import { bindDialogs, closesDialog, isFormDialog } from "./dialogs.js";
 import { watchElements } from "./elements.js";
+import { glide } from "./js/transitions.js";
 import { translate } from "./js/wording.js";
 
 document.head.append(...document.body.querySelectorAll("meta"));
@@ -379,9 +380,18 @@ function guard() {
     return;
 }
 
+function turn(name) {
+    if (data.screens[name]?.kind === "player" || current === data.screens[name]) {
+        show(name);
+    } else {
+        glide(() => show(name));
+    }
+    return;
+}
+
 function go(name) {
     if (location.hash.slice(1) === name) {
-        show(name);
+        turn(name);
         return;
     }
     trail.push(name);
@@ -399,7 +409,7 @@ function changed() {
     } else {
         trail.push(name);
     }
-    show(name);
+    turn(name);
     return;
 }
 
@@ -410,7 +420,7 @@ function back() {
     }
     const previous = trail.at(-1);
     if (location.hash.slice(1) === previous) {
-        show(previous);
+        turn(previous);
         return;
     }
     pending = previous;

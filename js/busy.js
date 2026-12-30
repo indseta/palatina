@@ -1,6 +1,6 @@
+import { active, covered, onRing, raise } from "./ring.js";
 import { asking, onRequest, quiet, start as startRequests, writing, written } from "./requests.js";
 
-const spinning = "mdlSpinnerActive";
 const locked = "palatina-busy";
 const mark = "data-palatina-busy";
 const pressable = "button, a, select, [role='button'], [role='menuitem'], [role='option']";
@@ -29,10 +29,6 @@ const state = {
     timer: 0,
     lit: 0
 };
-
-function active() {
-    return Boolean(document.querySelector(".docspinner." + spinning));
-}
 
 function visible(element) {
     return element.isConnected && element.getClientRects().length > 0;
@@ -110,6 +106,7 @@ function check() {
     } else if (!active() && performance.now() - lock.begun > calm) {
         lock.spinner = true;
         window.Loading?.show();
+        raise();
     }
     return;
 }
@@ -128,6 +125,7 @@ function engage(press) {
     };
     button?.setAttribute(mark, "");
     hold(true);
+    raise();
     state.timer = setInterval(check, 100);
     return;
 }
@@ -139,7 +137,7 @@ function wanted(press) {
     if (press.page !== location.hash || playing()) {
         return false;
     }
-    return (press.form && asking(press.time)) || (press.waits && active() && state.lit >= press.time);
+    return (press.form && asking(press.time)) || (press.waits && active() && !covered() && state.lit >= press.time);
 }
 
 function changed() {
@@ -183,37 +181,9 @@ function pressed(event) {
     return;
 }
 
-function watch(spinner) {
-    const lit = () => {
-        state.lit = active() ? state.lit || performance.now() : 0;
-        changed();
-        return;
-    };
-    new MutationObserver(lit).observe(spinner, {
-        attributes: true,
-        attributeFilter: ["class"]
-    });
-    lit();
-    return;
-}
-
-function find() {
-    const spinner = document.querySelector("body > .docspinner");
-    if (spinner) {
-        watch(spinner);
-        return;
-    }
-    const observer = new MutationObserver(() => {
-        const added = document.querySelector("body > .docspinner");
-        if (added) {
-            observer.disconnect();
-            watch(added);
-        }
-        return;
-    });
-    observer.observe(document.body, {
-        childList: true
-    });
+function lit() {
+    state.lit = active() ? state.lit || performance.now() : 0;
+    changed();
     return;
 }
 
@@ -226,6 +196,7 @@ export function start() {
     window.addEventListener("submit", submitted, true);
     window.addEventListener("click", pressed, true);
     window.addEventListener("change", pressed, true);
-    find();
+    onRing(lit);
+    lit();
     return;
 }

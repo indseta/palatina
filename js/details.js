@@ -7,10 +7,26 @@ function gather(page) {
     }
     const facts = document.createElement("div");
     facts.className = "palatina-facts";
-    facts.append(page.querySelector(".itemDetailsGroup"), page.querySelector(".trackSelections"));
+    const group = page.querySelector(".itemDetailsGroup");
+    facts.append(group, page.querySelector(".trackSelections"));
     ribbon.prepend(page.querySelector(".detailLogo"));
     ribbon.querySelector(".mainDetailButtons").before(page.querySelector(".detailSectionContent"));
     ribbon.append(facts);
+    plain(group);
+    new MutationObserver(() => plain(group)).observe(group, {
+        childList: true,
+        subtree: true
+    });
+    return;
+}
+
+function plain(group) {
+    group.querySelectorAll(".detailsGroupItem a:not([href*='studioId'])").forEach((link) => {
+        const parent = link.parentNode;
+        link.replaceWith(link.textContent);
+        parent.normalize();
+        return;
+    });
     return;
 }
 

@@ -34,3 +34,7 @@
         transform: rotate(360deg);
     }
 }
+
+.docspinner.palatina-quiet {
+    visibility: hidden;
+}

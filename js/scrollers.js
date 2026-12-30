@@ -3,6 +3,8 @@ const slack = 20;
 const threshold = 3;
 const lock = 10;
 const reach = 2.5;
+const settling = 400;
+const spacing = 50;
 const pending = new Set();
 const watched = new WeakSet();
 const dragging = new WeakSet();
@@ -80,15 +82,14 @@ function locate(scroller) {
     return null;
 }
 
-function sync(scroller) {
+function sync(scroller, position) {
     const instance = instances.get(scroller);
     if (!instance?.initialized) {
         return;
     }
-    const slider = instance.getScrollSlider();
-    instance._pos.cur = offset(slider);
+    instance._pos.cur = position ?? offset(instance.getScrollSlider());
     instance._pos.dest = instance._pos.cur;
-    if (instance.getScrollEventName() === "scrollanimate") {
+    if (position === undefined && instance.getScrollEventName() === "scrollanimate") {
         scroller.dispatchEvent(new CustomEvent("scrollanimate", {
             bubbles: true,
             cancelable: false
@@ -163,10 +164,9 @@ function drag(event) {
     return;
 }
 
-function patch(scroller, instance) {
+function patch(scroller, instance, current) {
     const slider = instance.getScrollSlider();
     const transform = instance.getScrollEventName() === "scrollanimate";
-    const current = instance.getScrollPosition();
     Object.assign(instance.options, {
         scrollBy: 0,
         mouseDragging: 0,
@@ -180,25 +180,26 @@ function patch(scroller, instance) {
     });
     ["transform", "transition", "will-change"].forEach((name) => slider.style.removeProperty(name));
     scroller.classList.add("palatina-scroll-native");
-    slider.scrollLeft = current;
+    if (current) {
+        slider.scrollLeft = current;
+    }
     if (transform && !dragging.has(scroller)) {
         dragging.add(scroller);
         scroller.addEventListener("mousedown", drag);
     }
     instances.set(scroller, instance);
-    sync(scroller);
     return;
 }
 
 function native(scroller) {
     if (instances.get(scroller)?.initialized) {
-        return;
+        return null;
     }
     const instance = locate(scroller);
     if (instance?.initialized && instance.options?.horizontal && instance.getScrollSlider?.()) {
-        patch(scroller, instance);
+        return [scroller, instance, instance.getScrollPosition()];
     }
-    return;
+    return null;
 }
 
 function align(scroller, slider) {
@@ -206,24 +207,24 @@ function align(scroller, slider) {
     const frame = buttons?.offsetParent;
     const image = slider.querySelector(".cardScalable");
     if (!buttons?.classList.contains("emby-scrollbuttons") || !frame || !image) {
-        return;
+        return null;
     }
     const outer = frame.getBoundingClientRect();
     const inner = slider.getBoundingClientRect();
     const art = image.getBoundingClientRect();
-    buttons.style.setProperty("--palatina-arrows-bottom", outer.bottom - art.bottom + "px");
-    buttons.style.setProperty("--palatina-arrows-height", art.height + "px");
-    buttons.style.setProperty("--palatina-arrows-left", inner.left - outer.left + "px");
-    buttons.style.setProperty("--palatina-arrows-right", inner.right - outer.left + "px");
-    return;
+    return {
+        "--palatina-arrows-bottom": outer.bottom - art.bottom + "px",
+        "--palatina-arrows-height": art.height + "px",
+        "--palatina-arrows-left": inner.left - outer.left + "px",
+        "--palatina-arrows-right": inner.right - outer.left + "px"
+    };
 }
 
 function measure(scroller) {
     const slider = scroller.querySelector(":scope > .scrollSlider");
     if (!slider || !scroller.isConnected) {
-        return;
+        return null;
     }
-    native(scroller);
     const visible = slider.clientWidth;
     const size = slider.scrollWidth;
     const position = Math.abs(offset(slider)) + travel(scroller) + shift(slider);
@@ -231,19 +232,39 @@ function measure(scroller) {
     const start = scrolls && position > 0.5;
     const end = scrolls && position + visible < size - 0.5;
     const buttons = scroller.previousElementSibling?.classList.contains("emby-scrollbuttons") ? scroller.previousElementSibling : null;
-    [scroller, buttons].filter(Boolean).forEach((element) => {
-        element.classList.toggle("palatina-scroll-start", start);
-        element.classList.toggle("palatina-scroll-end", end);
+    return {
+        elements: [scroller, buttons].filter(Boolean),
+        buttons: buttons,
+        start: start,
+        end: end,
+        arrows: align(scroller, slider)
+    };
+}
+
+function mark(shape) {
+    shape.elements.forEach((element) => {
+        element.classList.toggle("palatina-scroll-start", shape.start);
+        element.classList.toggle("palatina-scroll-end", shape.end);
         return;
     });
-    align(scroller, slider);
+    Object.entries(shape.arrows ?? {}).forEach(([name, value]) => shape.buttons.style.setProperty(name, value));
     return;
 }
 
 function flush() {
+    const list = [...pending].filter((scroller) => scroller.isConnected && scroller.querySelector(":scope > .scrollSlider"));
     scheduled = 0;
-    pending.forEach(measure);
     pending.clear();
+    const fresh = list.map(native).filter(Boolean);
+    fresh.forEach((entry) => patch(...entry));
+    const places = fresh.map(([scroller, instance]) => [scroller, offset(instance.getScrollSlider())]);
+    const shapes = list.map(measure).filter(Boolean);
+    places.forEach(([scroller, position], index) => {
+        sync(scroller, position);
+        setTimeout(sync, settling + index * spacing, scroller);
+        return;
+    });
+    shapes.forEach(mark);
     return;
 }
 

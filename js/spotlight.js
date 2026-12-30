@@ -1,3 +1,4 @@
+import { draw } from "./curtain.js";
 import { deal } from "./deck.js";
 import { element } from "./element.js";
 import { onView } from "./router.js";
@@ -6,7 +7,7 @@ import { shuffle } from "./shuffle.js";
 import { trimmed } from "./trim.js";
 import { cover as shroud } from "./mirror.js";
 import { paint, track } from "./overscroll.js";
-import { reveal as unveil } from "./skeleton.js";
+import { reveal as unveil, seen } from "./skeleton.js";
 
 const pool = 20;
 const count = 6;
@@ -302,6 +303,7 @@ function resume(button) {
         return;
     }
     state.starting = true;
+    draw();
     client.getItem(client.getCurrentUserId(), button.dataset.id).then((item) => {
         button.dataset.positionticks = String(item.UserData?.PlaybackPositionTicks ?? 0);
         return;
@@ -362,7 +364,9 @@ function placeholder(page) {
     }
     const hero = element("section", "palatina-spotlight is-waiting");
     hero.setAttribute("data-palatina-clock", "");
-    hero.append(veil());
+    const cover = veil();
+    hero.append(cover);
+    seen(cover);
     tab.prepend(hero);
     tab.classList.add("palatina-spotlight-home");
     state.hero = hero;
