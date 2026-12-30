@@ -1,0 +1,36 @@
+.toastContainer {
+    inset: calc(max(env(safe-area-inset-top), var(--palatina-header-height, 48px)) + 0.5rem) 0 auto;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0 max(env(safe-area-inset-right), 1rem) 0 max(env(safe-area-inset-left), 1rem);
+}
+
+.toastContainer > .toast {
+    min-width: 0;
+    max-width: min(100%, 30rem);
+    margin: 0;
+    padding: 0.5rem 1rem;
+    border: 1px solid var(--palatina-color-divider);
+    border-radius: var(--palatina-radius);
+    background-color: var(--palatina-color-glass);
+    box-shadow: none;
+    color: var(--palatina-color-text);
+    font-size: 0.875rem;
+    line-height: 1.5;
+    text-align: center;
+    overflow-wrap: anywhere;
+    pointer-events: none;
+    opacity: 0;
+    transform: translateY(-0.5rem);
+    backdrop-filter: var(--palatina-glass-blur);
+    transition: opacity 0.3s, transform 0.3s;
+}
+
+.toastContainer > .toast.toastVisible {
+    opacity: 1;
+    transform: none;
+}
+
+.toastContainer > .toast.toastHide {
+    opacity: 0;
+}
