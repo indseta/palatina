@@ -34,3 +34,9 @@
 .toastContainer > .toast.toastHide {
     opacity: 0;
 }
+
+@media (width > 50em) {
+    body:has(#videoOsdPage:not(.hide)) > .toastContainer {
+        top: max(env(safe-area-inset-top), 1rem);
+    }
+}
