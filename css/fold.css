@@ -1,0 +1,14 @@
+@media (width > 50em) and (height > 30em) {
+    .layout-desktop #homeTab.palatina-spotlight-home:not(.palatina-spotlight-alone) > .palatina-sections > .section0 ~ .verticalSection {
+        transition: opacity 0.2s ease;
+    }
+
+    .layout-desktop.palatina-spotlight-rest #homeTab.palatina-spotlight-home:not(.palatina-spotlight-alone) > .palatina-sections > .section0 ~ .verticalSection {
+        opacity: 0;
+    }
+
+    .layout-desktop #homeTab.palatina-spotlight-alone {
+        --palatina-spotlight-overlap: 0px;
+        --palatina-spotlight-base: var(--palatina-side-gutter);
+    }
+}

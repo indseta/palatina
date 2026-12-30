@@ -15,6 +15,7 @@
 @import url("mirror.css");
 @import url("rotation.css");
 @import url("spotlight.css");
+@import url("fold.css");
 @import url("library.css");
 @import url("details.css");
 @import url("facts.css");
@@ -26,6 +27,7 @@
 @import url("connect.css");
 @import url("fields.css");
 @import url("ratings.css");
+@import url("sorting.css");
 @import url("rows.css");
 @import url("forms.css");
 @import url("editor.css");

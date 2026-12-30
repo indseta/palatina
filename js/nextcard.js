@@ -1,5 +1,6 @@
 import { listen, onItem } from "./answers.js";
 import { number, source } from "./cards.js";
+import { element } from "./element.js";
 import { onView } from "./router.js";
 import { reveal } from "./skeleton.js";
 
@@ -18,12 +19,6 @@ function named(title) {
     return recent.find((item) => item?.Name && title.endsWith(item.Name) && title.startsWith(item.SeriesName ?? item.Name));
 }
 
-function piece(tag, name) {
-    const element = document.createElement(tag);
-    element.className = name;
-    return element;
-}
-
 function picture(item) {
     const still = item.Type === "Episode" && item.ImageTags?.Primary;
     return still ? source(item, false) : source(item, true);
@@ -36,9 +31,9 @@ function thumb(item) {
         return null;
     }
     const ratio = window.devicePixelRatio || 1;
-    const frame = piece("div", "palatina-next-thumb");
-    const cover = piece("div", "palatina-skeleton");
-    const image = piece("img", "palatina-incoming");
+    const frame = element("div", "palatina-next-thumb");
+    const cover = element("div", "palatina-skeleton");
+    const image = element("img", "palatina-incoming");
     image.alt = "";
     image.src = client.getImageUrl(picked.id, {
         type: picked.type,
@@ -59,12 +54,12 @@ function arrange(panel) {
     if (!item) {
         return;
     }
-    const card = piece("div", "palatina-next");
-    const text = piece("div", "palatina-next-text");
+    const card = element("div", "palatina-next");
+    const text = element("div", "palatina-next-text");
     title.before(card);
     text.append(title, info);
     if (item.Type === "Episode" && item.SeriesName) {
-        const episode = piece("div", "palatina-next-episode");
+        const episode = element("div", "palatina-next-episode");
         title.textContent = item.SeriesName;
         episode.textContent = [number(item), item.Name].filter(Boolean).join(" - ");
         title.after(episode);

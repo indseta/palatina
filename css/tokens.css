@@ -104,6 +104,8 @@
     --palatina-scroll-fade: 4rem;
     --palatina-spotlight-height: max(22rem, min(70vh, 56.25vw));
     --palatina-spotlight-overlap: 5.5rem;
+    --palatina-spotlight-base: calc(var(--palatina-spotlight-overlap) + 2.25rem);
+    --palatina-spotlight-logo: 12rem;
 }
 
 @media (width <= 50em) {
@@ -114,6 +116,8 @@
         --palatina-gap-shelf: calc(var(--palatina-side-gutter) * 1.5 - 1.2rem);
         --palatina-spotlight-height: max(20rem, 85vw);
         --palatina-spotlight-overlap: 3.5rem;
+        --palatina-spotlight-base: calc(var(--palatina-spotlight-overlap) + 1rem);
+        --palatina-spotlight-logo: 3.5rem;
     }
 }
 
@@ -121,6 +125,8 @@
     :root {
         --palatina-backdrop-overlap: calc(var(--palatina-backdrop-height) * 0.7);
         --palatina-spotlight-overlap: 3.5rem;
+        --palatina-spotlight-base: calc(var(--palatina-spotlight-overlap) + 1rem);
+        --palatina-spotlight-logo: 3.5rem;
     }
 }
 
@@ -134,6 +140,10 @@
         --palatina-backdrop-overlap: calc(var(--palatina-backdrop-height) - var(--palatina-header-height, 48px));
         --palatina-backdrop-fade: min(36rem, 66vh);
         --palatina-backdrop-lead: calc(100vh - var(--palatina-backdrop-fade) - var(--palatina-header-height, 48px));
+        --palatina-spotlight-overlap: calc(var(--palatina-fold-row, 14rem) + var(--palatina-side-gutter));
+        --palatina-spotlight-text: calc(var(--palatina-spotlight-base) + var(--palatina-header-height, 48px) + 14rem);
+        --palatina-spotlight-height: max(100vh, calc(var(--palatina-spotlight-text) + 3.5rem));
+        --palatina-spotlight-logo: clamp(3.5rem, calc(100vh - var(--palatina-spotlight-text)), 12rem);
     }
 }
 

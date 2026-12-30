@@ -7,16 +7,12 @@
     display: none;
 }
 
-.layout-desktop .itemBackdrop {
+:is(.layout-desktop, .layout-mobile) .itemBackdrop {
     height: var(--palatina-backdrop-height);
 }
 
 .palatina-bare :is(.itemBackdrop:not([data-src], [style*="url("], .lazy-hidden)) {
     display: none;
-}
-
-.layout-mobile .itemBackdrop {
-    height: var(--palatina-backdrop-height);
 }
 
 .itemDetailPage .detailPageSecondaryContainer {
@@ -46,7 +42,6 @@
 
 .itemDetailPage .detailSectionContent > .overview-controls {
     display: block;
-    margin: var(--palatina-gap-row) 0 0 !important;
     text-align: start;
 }
 
@@ -61,10 +56,6 @@
 .itemDetailPage .detailVerticalSection {
     margin-top: var(--palatina-gap-section);
     margin-bottom: calc(var(--palatina-gap-section) * -1);
-}
-
-.itemDetailsGroup:not(:has(.detailsGroupItem)) {
-    display: none;
 }
 
 .itemDetailPage .sectionTitleContainer-cards {

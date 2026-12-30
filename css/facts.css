@@ -134,7 +134,8 @@
     padding-top: 0;
 }
 
-.itemDetailPage .detailSectionContent > :is(.tagline, .overview) {
+.itemDetailPage .detailSectionContent > .overview {
+    max-width: 34rem;
     margin: 0 !important;
     font-size: inherit;
     line-height: 1.5;
@@ -142,10 +143,6 @@
 
 .itemDetailPage .detailSectionContent > .tagline {
     display: none;
-}
-
-.itemDetailPage .detailSectionContent > .overview {
-    max-width: 34rem;
 }
 
 .palatina-facts {
@@ -170,7 +167,7 @@
     display: none;
 }
 
-.palatina-facts :is(.detailsGroupItem, .trackSelections > .selectContainer:not(.hide, :has(> select:is(:disabled, .selectAudio, .selectSubtitles)))) {
+.palatina-facts .detailsGroupItem {
     display: grid;
     grid-template-columns: var(--palatina-fact-label) minmax(0, 1fr);
     align-items: baseline;
@@ -179,11 +176,13 @@
 }
 
 .palatina-facts .trackSelections > .selectContainer:not(.hide, :has(> select:is(:disabled, .selectAudio, .selectSubtitles))) {
+    display: grid;
     justify-self: start;
     grid-template-rows: 1.5em;
     grid-template-columns: var(--palatina-fact-label) minmax(0, auto);
     align-items: center;
     max-width: 100%;
+    margin: 0 !important;
 }
 
 .palatina-facts :is(.label, .selectLabel) {
@@ -265,7 +264,7 @@
         box-sizing: border-box;
         align-content: end;
         min-height: var(--palatina-backdrop-overlap);
-        padding-bottom: 3.3vw;
+        padding-bottom: var(--palatina-side-gutter);
     }
 }
 
