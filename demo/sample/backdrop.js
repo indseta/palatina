@@ -46,6 +46,15 @@ export function loadBackdrop(kept) {
     if (!background || !image) {
         return;
     }
+    if (window.innerWidth < 1000) {
+        background.classList.remove("withBackdrop");
+        document.querySelectorAll(".backdropImage").forEach((layer) => {
+            layer.classList.remove("displayingBackdropImage");
+            layer.style.backgroundImage = "none";
+            return;
+        });
+        return;
+    }
     if (kept && url === last) {
         mark(image, url);
         return;

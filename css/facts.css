@@ -1,0 +1,281 @@
+.itemDetailPage .detailPagePrimaryContainer {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    padding-right: max(env(safe-area-inset-right), 3.3%);
+    padding-left: max(env(safe-area-inset-left), 3.3%);
+}
+
+.itemDetailPage :is(.detailPagePrimaryContent, .detailPagePrimaryContent > .detailSection) {
+    display: contents;
+}
+
+.itemDetailPage .detailPagePrimaryContent::after {
+    display: none;
+}
+
+.itemDetailPage .detailPagePrimaryContainer .detailSection > * {
+    grid-column: 1 / -1;
+}
+
+.itemDetailPage .detailPageWrapperContainer {
+    background: var(--palatina-color-background);
+}
+
+.itemDetailPage:not(.palatina-bare) .detailPageWrapperContainer {
+    position: relative;
+    box-sizing: border-box;
+    min-height: calc(100vh - var(--palatina-backdrop-height) + var(--palatina-backdrop-overlap));
+    margin-top: calc(-1 * var(--palatina-backdrop-overlap));
+    background: linear-gradient(transparent var(--palatina-backdrop-lead), rgb(var(--palatina-color-background-channel) / 45%) calc(var(--palatina-backdrop-lead) + var(--palatina-backdrop-fade) * 0.35), rgb(var(--palatina-color-background-channel) / 80%) calc(var(--palatina-backdrop-lead) + var(--palatina-backdrop-fade) * 0.68), var(--palatina-color-background) calc(var(--palatina-backdrop-lead) + var(--palatina-backdrop-fade)));
+}
+
+.itemDetailPage .detailPagePrimaryContainer > .detailRibbon {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+    height: auto;
+    margin: 0;
+    padding: 1.25rem 0 0;
+}
+
+.itemDetailPage :is(.detailRibbon, .detailPagePrimaryContainer, .detailPagePrimaryContent) {
+    background: none;
+}
+
+.detailRibbon > .detailLogo {
+    position: static;
+    display: block;
+    width: min(24rem, 70%);
+    height: 5rem;
+    margin: 0 0 0.75rem;
+    background-position: left bottom;
+}
+
+[dir="rtl"] .detailRibbon > .detailLogo {
+    background-position: right bottom;
+}
+
+.detailRibbon > .detailLogo.hide {
+    display: none;
+}
+
+.itemDetailPage .detailPagePrimaryContainer .infoWrapper {
+    padding: 0;
+}
+
+.itemDetailPage .nameContainer {
+    flex-direction: column;
+    align-items: stretch;
+}
+
+.itemDetailPage .nameContainer > :is(.itemName, .parentName) {
+    margin: 0;
+    padding: 0;
+    overflow: visible;
+    font-size: var(--palatina-subtitle-size);
+    font-weight: 600;
+    line-height: 1.25;
+    text-align: start;
+    white-space: normal;
+}
+
+.itemDetailPage .nameContainer > h1:is(.itemName, .parentName) {
+    font-size: 1.75rem;
+    font-weight: 700;
+    line-height: 1.15;
+}
+
+.itemDetailPage .detailRibbon:has(> .detailLogo:not(.hide)) .nameContainer > h1:is(.itemName, .parentName) {
+    display: none;
+}
+
+.itemDetailPage .nameContainer > * + :is(.itemName, .parentName) {
+    margin-top: 0.375rem;
+}
+
+.itemDetailPage .nameContainer > .itemName.originalTitle {
+    color: var(--palatina-color-muted);
+    font-size: inherit;
+    font-weight: 400;
+}
+
+.itemDetailPage .itemMiscInfo {
+    justify-content: flex-start;
+    margin: var(--palatina-gap-row) 0 0 !important;
+    text-align: start;
+}
+
+.itemDetailPage .itemMiscInfo > .mediaInfoItem {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    font-size: inherit;
+}
+
+.itemDetailPage .itemMiscInfo > .mediaInfoItem + .mediaInfoItem {
+    margin-inline-start: 0.875rem;
+}
+
+.itemDetailPage .detailRibbon > .mainDetailButtons {
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    margin: 1.25rem 0 0;
+    margin-inline-start: -0.75rem;
+    padding: 0;
+    font-size: inherit;
+}
+
+.itemDetailPage .detailSectionContent {
+    margin: 0;
+    padding-top: 1.25rem;
+}
+
+.itemDetailPage .detailSectionContent:not(:has(> :is(p, h3):not(.hide, :empty))) {
+    padding-top: 0;
+}
+
+.itemDetailPage .detailSectionContent > :is(.tagline, .overview) {
+    margin: 0 !important;
+    font-size: inherit;
+    line-height: 1.5;
+}
+
+.itemDetailPage .detailSectionContent > .tagline {
+    display: none;
+}
+
+.itemDetailPage .detailSectionContent > .overview {
+    max-width: 34rem;
+}
+
+.palatina-facts {
+    --palatina-fact-label: 5rem;
+    --palatina-fact-arrow: 1.5rem;
+
+    display: grid;
+    gap: var(--palatina-gap-row);
+    margin-top: 1.25rem;
+}
+
+.palatina-facts:not(:has(.detailsGroupItem, .trackSelections:not(.hide) > .selectContainer:not(.hide) > select:is(.selectSource, .selectVideo):enabled)) {
+    display: none;
+}
+
+.palatina-facts :is(.itemDetailsGroup, .trackSelections:not(.hide)) {
+    display: contents;
+}
+
+.palatina-facts .itemDetailsGroup > div:is(:not(:has(.detailsGroupItem)), :has(a[href*="studioId"])),
+.palatina-facts .trackSelections > .selectContainer:has(> select:is(:disabled, .selectAudio, .selectSubtitles)) {
+    display: none;
+}
+
+.palatina-facts :is(.detailsGroupItem, .trackSelections > .selectContainer:not(.hide, :has(> select:is(:disabled, .selectAudio, .selectSubtitles)))) {
+    display: grid;
+    grid-template-columns: var(--palatina-fact-label) minmax(0, 1fr);
+    align-items: baseline;
+    max-width: none;
+    margin: 0 !important;
+}
+
+.palatina-facts .trackSelections > .selectContainer:not(.hide, :has(> select:is(:disabled, .selectAudio, .selectSubtitles))) {
+    justify-self: start;
+    grid-template-rows: 1.5em;
+    grid-template-columns: var(--palatina-fact-label) minmax(0, auto);
+    align-items: center;
+    max-width: 100%;
+}
+
+.palatina-facts :is(.label, .selectLabel) {
+    margin: 0 !important;
+    color: var(--palatina-color-muted);
+    font-size: inherit;
+    line-height: 1.5;
+}
+
+.palatina-facts .detailsGroupItem > :last-child {
+    line-height: 1.5;
+}
+
+.palatina-facts .detailsGroupItem a {
+    pointer-events: none;
+}
+
+.palatina-facts .trackSelections .selectContainer .detailTrackSelect {
+    width: auto;
+    min-width: 0;
+    max-width: 100%;
+    height: 1.5em;
+    margin: 0;
+    padding-block: 0;
+    padding-inline: 0 var(--palatina-fact-arrow);
+    border: 0;
+    overflow: hidden;
+    background: none;
+    line-height: 1.5;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    justify-self: start;
+    field-sizing: content;
+}
+
+.palatina-facts .trackSelections .selectContainer .selectArrowContainer {
+    inset-inline-end: 0;
+}
+
+@media (width > 50em) {
+    .itemDetailPage .nameContainer > h1:is(.itemName, .parentName) {
+        font-size: 3rem;
+        line-height: 1.05;
+    }
+
+    .itemDetailPage .detailPagePrimaryContainer > .detailRibbon {
+        padding-top: 3rem;
+    }
+
+    .detailRibbon > .detailLogo {
+        width: 100%;
+        max-width: 24rem;
+        height: 8rem;
+        margin-bottom: 1rem;
+    }
+
+    .itemDetailPage .detailRibbon > .palatina-facts {
+        --palatina-fact-label: 4.25rem;
+
+        grid-template-rows: auto 1fr;
+        grid-template-columns: repeat(2, minmax(0, max-content));
+        gap: 0 3rem;
+        max-width: 34rem;
+        margin-top: 0.75rem;
+    }
+
+    .palatina-facts .itemDetailsGroup > div:nth-child(4) {
+        grid-row: 1 / span 2;
+        grid-column: 2;
+    }
+
+    .itemDetailPage .detailRibbon > .mainDetailButtons {
+        order: 1;
+    }
+}
+
+@media (width > 50em) and (height > 30em) {
+    .layout-desktop .itemDetailPage:not(.palatina-bare) .detailPagePrimaryContainer > .detailRibbon {
+        box-sizing: border-box;
+        align-content: end;
+        min-height: var(--palatina-backdrop-overlap);
+        padding-bottom: 3.3vw;
+    }
+}
+
+@media (height <= 30em) {
+    .itemDetailPage:not(.palatina-bare) .detailPagePrimaryContainer > .detailRibbon {
+        padding-top: 0.75rem;
+    }
+
+    .detailRibbon > .detailLogo {
+        height: 3.5rem;
+        margin-bottom: 0.5rem;
+    }
+}

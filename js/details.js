@@ -1,11 +1,16 @@
 import { onShow } from "./router.js";
 
-function reorder(page) {
-    const content = page.querySelector(".detailSectionContent");
-    const tracks = page.querySelector(".trackSelections");
-    if (content && tracks && content.nextElementSibling !== tracks) {
-        content.after(tracks);
+function gather(page) {
+    const ribbon = page.querySelector(".detailRibbon");
+    if (!ribbon || page.querySelector(".palatina-facts")) {
+        return;
     }
+    const facts = document.createElement("div");
+    facts.className = "palatina-facts";
+    facts.append(page.querySelector(".itemDetailsGroup"), page.querySelector(".trackSelections"));
+    ribbon.prepend(page.querySelector(".detailLogo"));
+    ribbon.querySelector(".mainDetailButtons").before(page.querySelector(".detailSectionContent"));
+    ribbon.append(facts);
     return;
 }
 
@@ -22,7 +27,7 @@ export function start() {
         const details = page.classList.contains("itemDetailPage");
         document.documentElement.classList.toggle("palatina-details", details);
         if (details) {
-            reorder(page);
+            gather(page);
             rename(page);
         }
         return;

@@ -249,6 +249,10 @@ input[type="number"]::-webkit-inner-spin-button {
 }
 
 @media (hover: hover) and (pointer: fine) {
+    label[for] {
+        pointer-events: none;
+    }
+
     .emby-select:not(:disabled):hover ~ .selectArrowContainer {
         color: var(--palatina-color-highlight);
     }
