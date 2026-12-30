@@ -51,6 +51,7 @@ export function loadBackdrop(kept) {
         document.querySelectorAll(".backdropImage").forEach((layer) => {
             layer.classList.remove("displayingBackdropImage");
             layer.style.backgroundImage = "none";
+            layer.removeAttribute("data-url");
             return;
         });
         return;

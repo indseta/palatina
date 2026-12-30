@@ -31,23 +31,13 @@ function address(item) {
     });
 }
 
-function share(part, total) {
-    return part / total * 100 + "%";
-}
-
 function framed(result, name) {
     const frame = element("span", "palatina-title-logo");
     const image = element("img", "");
-    const core = result.core;
-    frame.style.setProperty("--palatina-logo-ratio", core.width / core.height);
-    frame.style.setProperty("--palatina-logo-balance", core.balance);
     frame.classList.toggle("palatina-title-dimmed", !result.stamped);
+    frame.style.setProperty("--palatina-logo-ratio", result.width / result.height);
     image.alt = name;
     image.src = result.src;
-    image.style.left = share(-core.left, core.width);
-    image.style.top = share(-core.top, core.height);
-    image.style.width = share(result.width, core.width);
-    image.style.height = share(result.height, core.height);
     frame.append(image);
     return image.decode().then(() => frame);
 }

@@ -2,6 +2,14 @@
     display: none;
 }
 
+.mediaInfoOfficialRating,
+.officialRatingFilters,
+.MuiAccordion-root:has(#filtersOfficialRatings-header),
+.providerSettingsContainer > label:has(> .selectLockedField[data-value="OfficialRating"]),
+#fldOfficialRating {
+    display: none !important;
+}
+
 .starRatingContainer.palatina-rating {
     position: relative;
     display: block;

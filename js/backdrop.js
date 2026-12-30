@@ -3,14 +3,6 @@ import { onShow } from "./router.js";
 
 const shown = new WeakMap();
 
-function facts(item) {
-    return {
-        type: item.Type,
-        backdrop: item.BackdropImageTags?.length > 0 || (Boolean(item.ParentBackdropItemId) && item.ParentBackdropImageTags?.length > 0),
-        primary: Boolean(item.ImageTags?.Primary)
-    };
-}
-
 function setting(name) {
     try {
         return localStorage.getItem(window.ApiClient?.getCurrentUserId() + "-" + name);
@@ -19,12 +11,14 @@ function setting(name) {
     }
 }
 
-function expected(item) {
+export function expected(item) {
+    const type = item.Type;
+    const backdrop = item.BackdropImageTags?.length > 0 || (Boolean(item.ParentBackdropItemId) && item.ParentBackdropImageTags?.length > 0);
     const banner = setting("detailsBanner") !== "false";
     if (document.documentElement.classList.contains("layout-mobile")) {
-        return banner && item.type !== "Person" && item.type !== "Book" && (item.backdrop || item.primary);
+        return banner && type !== "Person" && type !== "Book" && (backdrop || Boolean(item.ImageTags?.Primary));
     }
-    return (banner || setting("enableBackdrops") === "true") && window.innerWidth >= 1000 && item.backdrop;
+    return (banner || setting("enableBackdrops") === "true") && backdrop;
 }
 
 function apply(page, item) {
@@ -45,7 +39,7 @@ function show(page, params) {
     }
     lookup(client, id, (item) => {
         if (shown.get(page) === id) {
-            apply(page, facts(item));
+            apply(page, item);
         }
         return;
     });

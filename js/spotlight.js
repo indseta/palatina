@@ -10,6 +10,7 @@ import { reveal as unveil } from "./skeleton.js";
 
 const pool = 20;
 const count = 6;
+const patience = 10000;
 const backdrops = new Map();
 const state = {
     hero: null,
@@ -19,16 +20,22 @@ const state = {
     turn: 0,
     depth: 1,
     layer: null,
+    missed: 0,
+    retry: 0,
     starting: false
 };
 
 function decode(url) {
     if (!backdrops.has(url)) {
         const image = new Image();
+        image.alt = "";
         image.src = url;
         backdrops.set(url, image);
     }
-    return backdrops.get(url).decode().catch(() => null);
+    return backdrops.get(url).decode().catch((error) => {
+        backdrops.delete(url);
+        throw error;
+    });
 }
 
 function runtime(ticks) {
@@ -41,7 +48,7 @@ function runtime(ticks) {
 }
 
 function facts(item) {
-    const parts = [item.ProductionYear, (item.Genres ?? []).slice(0, 2).join(", "), item.Type === "Movie" && item.RunTimeTicks ? runtime(item.RunTimeTicks) : "", item.OfficialRating];
+    const parts = [item.ProductionYear, (item.Genres ?? []).slice(0, 2).join(", "), item.Type === "Movie" && item.RunTimeTicks ? runtime(item.RunTimeTicks) : ""];
     return parts.filter(Boolean).map(String);
 }
 
@@ -160,7 +167,9 @@ function reveal(hero, index) {
         layer.classList.remove("is-shown");
         getComputedStyle(layer).opacity;
     }
-    layer.style.backgroundImage = "url(\"" + state.items[index].art.backdrop + "\")";
+    const url = state.items[index].art.backdrop;
+    layer.setAttribute("data-url", url);
+    layer.replaceChildren(backdrops.get(url));
     state.depth += 1;
     layer.style.zIndex = String(state.depth);
     layer.classList.add("is-shown");
@@ -169,7 +178,7 @@ function reveal(hero, index) {
 }
 
 function ahead(entry) {
-    decode(entry.art.backdrop);
+    decode(entry.art.backdrop).catch(() => null);
     if (entry.art.logo) {
         trimmed(entry.art.logo);
     }
@@ -222,15 +231,29 @@ function swap(hero, index, node) {
     return;
 }
 
+function skip(index) {
+    state.missed += 1;
+    const pause = state.missed % state.items.length ? 0 : patience;
+    state.retry = setTimeout(show, pause, (index + 1) % state.items.length);
+    return;
+}
+
 function show(index) {
     const hero = state.hero;
     const entry = state.items[index];
     const next = body(entry);
+    clearTimeout(state.retry);
     state.turn += 1;
     const turn = state.turn;
     Promise.all([decode(entry.art.backdrop), next.ready]).then(() => {
         if (turn === state.turn && hero.isConnected) {
+            state.missed = 0;
             swap(hero, index, next.node);
+        }
+        return;
+    }).catch(() => {
+        if (turn === state.turn && hero.isConnected) {
+            skip(index);
         }
         return;
     });

@@ -29,6 +29,10 @@
     background: linear-gradient(transparent var(--palatina-backdrop-lead), rgb(var(--palatina-color-background-channel) / 45%) calc(var(--palatina-backdrop-lead) + var(--palatina-backdrop-fade) * 0.35), rgb(var(--palatina-color-background-channel) / 80%) calc(var(--palatina-backdrop-lead) + var(--palatina-backdrop-fade) * 0.68), var(--palatina-color-background) calc(var(--palatina-backdrop-lead) + var(--palatina-backdrop-fade)));
 }
 
+.layout-mobile .itemDetailPage:not(.palatina-bare) .detailPageWrapperContainer {
+    z-index: 2;
+}
+
 .itemDetailPage .detailPagePrimaryContainer > .detailRibbon {
     display: grid;
     grid-template-columns: minmax(0, 1fr);

@@ -2,13 +2,16 @@
 .palatina-rotation > div {
     position: absolute;
     inset: 0;
-    background-repeat: inherit;
-    background-attachment: inherit;
-    background-position: inherit;
-    background-size: inherit;
     pointer-events: none;
 }
 
 .palatina-rotation > div {
     animation: palatina-crossfade 0.8s ease;
+}
+
+.palatina-rotation > div > img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
 }

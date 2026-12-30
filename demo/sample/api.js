@@ -27,6 +27,9 @@ function item(screens, id) {
     catalog ??= build(screens);
     const screen = Object.values(screens).find((entry) => params(entry.hash).id === id);
     const backdrop = match(screen?.html ?? "", /class="backdropImage displayingBackdropImage" style="background-image: url\(&quot;([^&]+)&quot;\)/);
+    if (backdrop && !art.has(id)) {
+        art.set(id, { Backdrop: backdrop });
+    }
     const primary = /<div[^>]*itemBackdrop[^>]*url\(/.test(screen?.html ?? "");
     return {
         Id: id,
@@ -397,6 +400,10 @@ function authorize(url) {
     return later(() => /^[0-9]{6,}$/.test(code)).then((valid) => (valid ? true : Promise.reject(new Error("Unknown Quick Connect code"))));
 }
 
+function scaled(url, tag) {
+    return url && tag ? url + "#tag=" + tag : url;
+}
+
 function ancestors(screens, id) {
     const screen = item(screens, id)?.Type === "Movie" ? screens.movies : screens.tvshows;
     return [{
@@ -418,7 +425,7 @@ export function serveItems(screens) {
         getUrl: (path, query) => path + "?" + new URLSearchParams(Object.entries(query ?? {}).map(([key, value]) => [key, String(value)])).toString(),
         getJSON: (url) => later(() => answer(url.split("?")[0], params(url), screens)),
         getImageUrl: (id, options) => (options.type === "Primary" ? posters.get(id) : thumbs.get(id) ?? art.get(id)?.Backdrop) ?? "",
-        getScaledImageUrl: (id, options) => art.get(id)?.[options.type] ?? ""
+        getScaledImageUrl: (id, options) => scaled(art.get(id)?.[options.type] ?? "", options.tag)
     };
     return;
 }
