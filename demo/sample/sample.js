@@ -8,6 +8,7 @@ import { createPanel } from "./panel.js";
 import { startPlayer } from "./player.js";
 import { bindDialogs, closesDialog, isFormDialog } from "./dialogs.js";
 import { watchElements } from "./elements.js";
+import { bindToasts } from "./toast.js";
 import { glide } from "./js/transitions.js";
 import { translate } from "./js/wording.js";
 
@@ -590,6 +591,7 @@ function keydown(event) {
 new MutationObserver(guard).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
 document.addEventListener("click", click, true);
 bindDialogs();
+bindToasts();
 document.addEventListener("keydown", keydown);
 window.addEventListener("scroll", scrolled, { passive: true });
 window.addEventListener("resize", resized);
