@@ -1,5 +1,6 @@
 import { listen, onItem } from "./answers.js";
 import { deal } from "./deck.js";
+import { onscreen, unsized } from "./onscreen.js";
 
 const patched = new WeakSet();
 const decks = new Map();
@@ -67,7 +68,8 @@ function patch(client) {
     patched.add(client);
     const address = client.getScaledImageUrl;
     client.getScaledImageUrl = function (owner, options) {
-        return address.call(this, owner, picked(owner, options));
+        const shown = unsized(options) ? onscreen(owner) : "";
+        return shown || address.call(this, owner, picked(owner, options));
     };
     return;
 }

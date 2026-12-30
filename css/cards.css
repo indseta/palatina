@@ -158,6 +158,14 @@
     :is(.overflowBackdropCard, .overflowSmallBackdropCard) {
         width: 45.5vw;
     }
+
+    .detailPageSecondaryContainer .vertical-wrap {
+        margin-inline-end: max(-1.2em, -3.3vw);
+    }
+
+    .vertical-wrap > .overflowPortraitCard {
+        width: calc(100% / 3);
+    }
 }
 
 @media (width < 25em) and (orientation: portrait) {

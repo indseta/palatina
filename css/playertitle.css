@@ -23,5 +23,8 @@
 .palatina-title-logo > img {
     position: absolute;
     max-width: none;
+}
+
+.palatina-title-dimmed > img {
     filter: brightness(calc(179 / 255));
 }
