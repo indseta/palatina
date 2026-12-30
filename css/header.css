@@ -17,6 +17,10 @@
     content: "";
 }
 
+.palatina-pulled .MuiAppBar-root.MuiAppBar-positionFixed > .MuiToolbar-root:first-child::before {
+    visibility: hidden;
+}
+
 .palatina-header-pill #app-user-menu::before,
 .palatina-drawer-mounted .MuiDrawer-modal::before {
     position: absolute;

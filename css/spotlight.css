@@ -11,10 +11,17 @@
     overflow: hidden;
 }
 
+@property --palatina-spotlight-melt {
+    syntax: "<length>";
+    inherits: false;
+    initial-value: 0;
+}
+
 .palatina-spotlight-arts {
     position: absolute;
     inset: 0;
-    mask-image: linear-gradient(#000 45%, rgb(0 0 0 / 35%) 78%, transparent);
+    mask-image: linear-gradient(transparent calc(var(--palatina-spotlight-melt) - 7rem), #000 var(--palatina-spotlight-melt), #000 45%, rgb(0 0 0 / 35%) 78%, transparent);
+    transition: --palatina-spotlight-melt 0.25s ease-out;
 }
 
 .palatina-spotlight-art {
@@ -24,26 +31,60 @@
     opacity: 0;
 }
 
-.palatina-spotlight-glow {
+@media (hover: hover) and (pointer: fine) {
+    html.palatina-spotlight-rest {
+        background-color: var(--palatina-spotlight-edge, var(--palatina-color-background));
+    }
+}
+
+.palatina-spotlight-bounce .palatina-spotlight-arts {
+    --palatina-spotlight-melt: 7rem;
+}
+
+.palatina-spotlight-backing {
     position: fixed;
     top: 0;
     inset-inline: 0;
-    height: calc(var(--palatina-spotlight-height) * 0.45);
-    background: center / 100% 100% no-repeat;
+    height: var(--palatina-spotlight-height);
+    z-index: -2;
+    clip-path: inset(0 0 80% 0);
     visibility: hidden;
     pointer-events: none;
 }
 
-.palatina-spotlight-top .palatina-spotlight-glow {
+.palatina-spotlight-top .palatina-spotlight-backing {
     visibility: visible;
 }
 
-html.palatina-spotlight-top {
-    background-color: var(--palatina-spotlight-edge, var(--palatina-color-background));
+.palatina-spotlight-rest .palatina-spotlight-backing {
+    clip-path: inset(0 0 55% 0);
+}
+
+.palatina-spotlight-backing > canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.palatina-spotlight-backing > * + * {
+    animation: palatina-spotlight-over 0.8s ease;
+}
+
+@keyframes palatina-spotlight-over {
+    from {
+        opacity: 0;
+    }
+}
+
+@media not ((hover: hover) and (pointer: fine)) {
+    .palatina-spotlight {
+        overflow: visible;
+    }
 }
 
 @media (width > 50em) {
-    .palatina-spotlight-arts::after {
+    :is(.palatina-spotlight-arts, .palatina-spotlight > .palatina-mirror, .palatina-spotlight-backing)::after {
         position: absolute;
         inset: 0;
         z-index: 99;
@@ -51,7 +92,7 @@ html.palatina-spotlight-top {
         background: linear-gradient(to var(--palatina-spotlight-side, right), rgb(var(--palatina-color-background-channel) / 85%), rgb(var(--palatina-color-background-channel) / 55%) 32%, transparent 62%);
     }
 
-    [dir="rtl"] .palatina-spotlight-arts::after {
+    [dir="rtl"] :is(.palatina-spotlight-arts, .palatina-spotlight > .palatina-mirror, .palatina-spotlight-backing)::after {
         --palatina-spotlight-side: left;
     }
 }

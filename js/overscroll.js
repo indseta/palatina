@@ -1,110 +1,129 @@
+import { glow, tone } from "./horizon.js";
+import { mirror, stack } from "./mirror.js";
 import { onShow } from "./router.js";
 
-const wide = window.matchMedia("(width > 50em)");
-const samples = 256;
-const rows = 4;
-const columns = 32;
+const bounce = "palatina-spotlight-bounce";
+const settled = 600;
+const anchor = 0.25;
 const state = {
-    hero: null
+    hero: null,
+    image: null,
+    size: "",
+    resize: 0,
+    wheeled: 0
 };
 
-function sample(context, hero, width) {
-    if (!wide.matches) {
+function active() {
+    return Boolean(state.hero?.isConnected && state.hero.offsetParent);
+}
+
+function layer(name) {
+    return state.hero?.querySelector(":scope > .palatina-spotlight-" + name);
+}
+
+function align() {
+    const backing = layer("backing");
+    if (backing) {
+        backing.style.top = state.hero.getBoundingClientRect().top + window.scrollY + "px";
+    }
+    return;
+}
+
+function update() {
+    const shown = active();
+    const offset = window.scrollY;
+    const root = document.documentElement.classList;
+    const rests = shown && offset <= 0;
+    if (rests && !root.contains("palatina-spotlight-rest")) {
+        align();
+    }
+    root.toggle("palatina-spotlight-rest", rests);
+    if (!rests) {
+        root.remove(bounce);
+    }
+    root.toggle("palatina-spotlight-top", shown && offset < state.hero.clientHeight / 4);
+    return;
+}
+
+function wheel(event) {
+    const root = document.documentElement.classList;
+    const precise = event.deltaMode === WheelEvent.DOM_DELTA_PIXEL && Math.abs(event.deltaY) < 50;
+    if (precise && event.deltaY < 0 && root.contains("palatina-spotlight-rest")) {
+        root.add(bounce);
+    }
+    state.wheeled = event.timeStamp;
+    return;
+}
+
+function settle(event) {
+    if (event.timeStamp - state.wheeled > settled) {
+        document.documentElement.classList.remove(bounce);
+    }
+    return;
+}
+
+function draw() {
+    const hero = state.hero;
+    const width = hero?.clientWidth;
+    const height = hero?.clientHeight;
+    if (!layer("backing") || !state.image?.naturalWidth || !width || !height) {
         return;
     }
-    const channel = getComputedStyle(document.documentElement).getPropertyValue("--palatina-color-background-channel").trim();
-    const rtl = getComputedStyle(hero).direction === "rtl";
-    const gradient = context.createLinearGradient(rtl ? width : 0, 0, rtl ? 0 : width, 0);
-    gradient.addColorStop(0, "rgb(" + channel + " / 85%)");
-    gradient.addColorStop(0.32, "rgb(" + channel + " / 55%)");
-    gradient.addColorStop(0.62, "rgb(" + channel + " / 0%)");
-    context.fillStyle = gradient;
-    context.fillRect(0, 0, width, rows);
+    state.size = width + "x" + height;
+    stack(layer("backing"), glow(state.image, width, height, anchor));
     return;
 }
 
-function blend(data, from, to) {
-    const sum = [0, 0, 0];
-    for (let row = 0; row < rows; row += 1) {
-        for (let column = from; column < to; column += 1) {
-            const offset = (row * samples + column) * 4;
-            sum[0] += data[offset];
-            sum[1] += data[offset + 1];
-            sum[2] += data[offset + 2];
+function resize() {
+    clearTimeout(state.resize);
+    state.resize = setTimeout(() => {
+        if (!active()) {
+            return;
         }
-    }
-    return sum.map((value) => Math.round(value / ((to - from) * rows)));
-}
-
-function shade(image, hero) {
-    const width = hero.clientWidth;
-    const height = hero.clientHeight;
-    if (!image?.naturalWidth || !width || !height) {
-        return null;
-    }
-    const scale = Math.max(width / image.naturalWidth, height / image.naturalHeight);
-    const canvas = document.createElement("canvas");
-    canvas.width = samples;
-    canvas.height = rows;
-    const context = canvas.getContext("2d", { willReadFrequently: true });
-    context.imageSmoothingQuality = "high";
-    context.drawImage(image, (image.naturalWidth * scale - width) / 2 / scale, (image.naturalHeight * scale - height) / 4 / scale, width / scale, 8 / scale, 0, 0, samples, rows);
-    sample(context, hero, samples);
-    try {
-        const data = context.getImageData(0, 0, samples, rows).data;
-        const strip = new ImageData(columns, 1);
-        const step = samples / columns;
-        for (let column = 0; column < columns; column += 1) {
-            strip.data.set([...blend(data, column * step, (column + 1) * step), 255], column * 4);
+        align();
+        if (state.size !== state.hero.clientWidth + "x" + state.hero.clientHeight) {
+            draw();
         }
-        canvas.width = columns;
-        canvas.height = 1;
-        context.putImageData(strip, 0, 0);
-        return {
-            color: "rgb(" + blend(data, 0, samples).join(" ") + ")",
-            strip: canvas.toDataURL()
-        };
-    } catch {
-        return null;
-    }
-}
-
-function top() {
-    const hero = state.hero;
-    document.documentElement.classList.toggle("palatina-spotlight-top", Boolean(hero?.isConnected && hero.offsetParent && window.scrollY <= 0));
+        return;
+    }, 200);
     return;
 }
 
-export function paint(hero, image) {
-    const root = document.documentElement;
-    const result = shade(image, hero);
-    const glow = hero.querySelector(":scope > .palatina-spotlight-glow");
-    if (glow) {
-        glow.style.backgroundImage = result ? "url(\"" + result.strip + "\")" : "";
-    }
-    if (result) {
-        root.style.setProperty("--palatina-spotlight-edge", result.color);
+export function paint(image) {
+    const color = tone(image);
+    state.image = image;
+    if (color) {
+        document.documentElement.style.setProperty("--palatina-spotlight-edge", color);
     } else {
-        root.style.removeProperty("--palatina-spotlight-edge");
+        document.documentElement.style.removeProperty("--palatina-spotlight-edge");
+    }
+    align();
+    draw();
+    if (state.hero) {
+        mirror(state.hero, image, anchor);
     }
     return;
 }
 
 export function track(hero) {
-    state.hero = hero;
-    if (hero && !hero.querySelector(":scope > .palatina-spotlight-glow")) {
-        const glow = document.createElement("div");
-        glow.className = "palatina-spotlight-glow";
-        hero.prepend(glow);
+    if (state.hero !== hero) {
+        state.hero = hero;
+        state.image = null;
     }
-    top();
+    if (hero && !layer("backing")) {
+        const host = document.createElement("div");
+        host.className = "palatina-spotlight-backing";
+        hero.prepend(host);
+    }
+    update();
     return;
 }
 
 export function start() {
-    onShow(top);
-    ["scroll", "wheel", "touchstart"].forEach((type) => window.addEventListener(type, top, {
-        passive: true
-    }));
+    onShow(update);
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("wheel", wheel, { passive: true });
+    window.addEventListener("pointermove", settle, { passive: true });
+    window.addEventListener("resize", resize, { passive: true });
     return;
 }
