@@ -30,6 +30,17 @@ Every push to `main` raises `version` in `package.json` (`0.1.0`, `0.1.1`, ...),
 
 The theme builds the home page itself. A spotlight of six recent movies sits on top. Below it are Continue Watching, Latest Movies, Latest Seasons, three random genre rows, Recently Added Movies and Recently Added Shows. The Home Screen Sections plugin is not needed. Jellyfin's own home sections stay hidden, and so does the Home entry in user settings.
 
+## Web app
+
+Add the site to the home screen from the browser's share or install menu. The theme sets the name and icon the browser offers:
+
+- Name: the server name (Dashboard > General).
+- Icon: the site's own `icon` or `apple-touch-icon` link when it is not Jellyfin's, otherwise Jellyfin's icon.
+
+The home screen keeps the name and icon from the moment you add it, so remove it and add it again after a change.
+
+On phones and tablets the video player is always landscape. Where the browser cannot lock the rotation, as on iPhone and iPad, the theme turns the player itself.
+
 ## Layout
 
 - `css/palatina.css` imports one file per section. All button styling lives in `css/buttons.css`.
