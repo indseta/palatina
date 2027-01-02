@@ -12,6 +12,7 @@
 
 .MuiToolbar-root.videoOsd-appBar {
     min-height: 0;
+    margin-inline: 0;
     padding: calc(var(--palatina-player-edge) - 12px) calc(var(--palatina-player-edge) - 12px) 0;
 }
 
@@ -25,6 +26,24 @@
 
 .videoOsdBottom .buttons {
     margin: 0 calc(-0.29em - 0.556em);
+}
+
+.videoOsdBottom .buttons > [dir="ltr"] {
+    display: flex;
+}
+
+.videoOsdBottom .volumeButtons {
+    margin: 0;
+}
+
+.videoOsdBottom .osdVolumeSliderContainer {
+    margin-inline: 0.29em 1em;
+}
+
+@media (width <= 33.75em) {
+    .videoOsdBottom .buttons {
+        margin-inline: -0.556em;
+    }
 }
 
 .videoOsdBottom .sliderContainer:has(> .osdPositionSlider) {
@@ -80,7 +99,8 @@ body:has(> .videoPlayerContainer-onTop) :is(.MuiAppBar-root, .skinHeader:not(.os
 
 .skip-button-container {
     bottom: var(--palatina-popup-bottom, 105px);
-    padding-inline: var(--palatina-player-edge);
+    padding-right: calc(env(safe-area-inset-right) + var(--palatina-player-edge));
+    padding-left: calc(env(safe-area-inset-left) + var(--palatina-player-edge));
     transition: opacity 0.3s, visibility 0.3s;
 }
 
