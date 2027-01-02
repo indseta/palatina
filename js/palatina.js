@@ -49,6 +49,7 @@ import { start as startTooltips } from "./tooltips.js";
 import { start as startTouch } from "./touch.js";
 import { start as startTransitions } from "./transitions.js";
 import { start as startUpNext } from "./upnext.js";
+import { start as startUpward } from "./upward.js";
 import { start as startWheel } from "./wheel.js";
 import { start as startWording } from "./wording.js";
 
@@ -104,5 +105,6 @@ startTooltips();
 startTouch();
 startTransitions();
 startUpNext();
+startUpward();
 startWheel();
 replay();

@@ -1,0 +1,7 @@
+.palatina-upward :is(.detailLogo, .nameContainer, .itemMiscInfo, .overview) {
+    cursor: pointer;
+}
+
+.palatina-upward :is(.nameContainer, .itemMiscInfo) {
+    width: fit-content;
+}

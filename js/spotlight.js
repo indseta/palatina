@@ -8,6 +8,7 @@ import { trimmed } from "./trim.js";
 import { cover as shroud } from "./mirror.js";
 import { paint, track } from "./overscroll.js";
 import { reveal as unveil, seen } from "./skeleton.js";
+import { visit } from "./visit.js";
 
 const pool = 20;
 const count = 6;
@@ -315,16 +316,6 @@ function resume(button) {
     return;
 }
 
-function open(entry) {
-    const link = element("a", "");
-    link.href = "#/details?id=" + entry.item.Id + "&serverId=" + entry.item.ServerId;
-    link.hidden = true;
-    document.body.append(link);
-    link.click();
-    link.remove();
-    return;
-}
-
 function click(event) {
     const dot = event.target.closest(".palatina-spotlight-pager > button");
     if (dot) {
@@ -339,7 +330,7 @@ function click(event) {
     }
     const entry = state.items[state.index];
     if (entry && event.target.closest(".palatina-spotlight-body")) {
-        open(entry);
+        visit(entry.item.Id, entry.item.ServerId);
     }
     return;
 }
