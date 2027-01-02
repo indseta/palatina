@@ -1,3 +1,4 @@
+import { drop, fill } from "./landscape.js";
 import { raise } from "./ring.js";
 
 const name = "palatina-curtain";
@@ -45,6 +46,7 @@ function lift(curtain) {
         remove(curtain);
         return;
     }
+    drop();
     curtain.classList.add(leaving);
     Promise.allSettled(curtain.getAnimations().map((animation) => animation.finished)).then(() => remove(curtain));
     return;
@@ -73,6 +75,7 @@ export function draw() {
     curtain.className = name;
     curtain.setAttribute("aria-hidden", "true");
     document.body.append(curtain);
+    fill();
     state.curtain = curtain;
     state.timer = setTimeout(() => lift(curtain), patience);
     raise();
