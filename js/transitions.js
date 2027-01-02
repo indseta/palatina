@@ -1,3 +1,5 @@
+import { turned } from "./landscape.js";
+
 const look = `
 ::view-transition {
     pointer-events: none;
@@ -76,10 +78,11 @@ function apply(render, next, options) {
     const { pathname, search } = next.location;
     const same = pathname === state.path;
     const still = same && (search === state.search || next.historyAction === "REPLACE");
+    const sharp = state.path === player && turned();
     state.wanted = next;
     state.path = pathname;
     state.search = search;
-    if (still || pathname === player) {
+    if (still || sharp || pathname === player) {
         render(next, options);
         return;
     }

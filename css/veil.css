@@ -1,0 +1,23 @@
+.palatina-veiled.palatina-veiled {
+    background: #000 !important;
+}
+
+.palatina-veil {
+    position: fixed;
+    inset: -100vmax;
+    z-index: 2147483647;
+    background: #000;
+    transform: translateZ(0);
+}
+
+.palatina-veil-leaving {
+    opacity: 0;
+    animation: palatina-veil-out 0.24s cubic-bezier(0.33, 0, 0.2, 1);
+    pointer-events: none;
+}
+
+@keyframes palatina-veil-out {
+    from {
+        opacity: 1;
+    }
+}
