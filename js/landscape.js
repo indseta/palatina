@@ -2,6 +2,7 @@ import { turn } from "./sideways.js";
 
 const container = ".videoPlayerContainer";
 const upright = window.matchMedia("(hover: none) and (pointer: coarse) and (orientation: portrait)");
+const veiled = "palatina-turning";
 const wait = 500;
 const patience = 1000;
 const state = {
@@ -16,6 +17,29 @@ function has(nodes, selector) {
 
 function update() {
     turn(state.open && state.settled && upright.matches);
+    return;
+}
+
+function veil() {
+    const root = document.documentElement;
+    root.classList.remove(veiled);
+    document.body.getBoundingClientRect();
+    root.classList.add(veiled);
+    return;
+}
+
+function unveil(event) {
+    if (event.target === document.body) {
+        document.documentElement.classList.remove(veiled);
+    }
+    return;
+}
+
+function rotate() {
+    if (state.open) {
+        veil();
+    }
+    update();
     return;
 }
 
@@ -53,6 +77,7 @@ function close() {
     clearTimeout(state.timer);
     if (state.open) {
         state.open = false;
+        document.documentElement.classList.remove(veiled);
         update();
         window.NativeShell?.disableFullscreen?.();
         screen.orientation?.unlock?.();
@@ -89,7 +114,8 @@ export function start() {
     new MutationObserver((records) => records.forEach(change)).observe(document.body, {
         childList: true
     });
-    upright.addEventListener("change", update);
+    upright.addEventListener("change", rotate);
+    document.body.addEventListener("animationend", unveil);
     document.addEventListener("viewbeforeshow", leave);
     document.addEventListener("fullscreenchange", retry);
     return;

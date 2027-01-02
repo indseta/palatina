@@ -21,6 +21,14 @@
     overflow: hidden;
 }
 
+.palatina-turning {
+    background: #000;
+}
+
+.palatina-turning > body {
+    animation: palatina-turning 0.7s linear;
+}
+
 .palatina-sideways .chapterThumb {
     height: 30vw;
     min-width: 30vw;
@@ -71,5 +79,12 @@
 @media (width >= 1000px) {
     .palatina-sideways {
         font-size: 27px;
+    }
+}
+
+@keyframes palatina-turning {
+    0%,
+    70% {
+        opacity: 0;
     }
 }
