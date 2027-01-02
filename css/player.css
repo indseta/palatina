@@ -1,17 +1,10 @@
 .skinHeader-withBackground.osdHeader {
-    padding: var(--palatina-inset-top) var(--palatina-inset-right) 0 var(--palatina-inset-left);
     background: linear-gradient(180deg, rgb(var(--palatina-color-background-channel) / 75%), rgb(var(--palatina-color-background-channel) / 0%));
     color: var(--palatina-color-text);
 }
 
-.videoSubtitles {
-    padding: 0 var(--palatina-inset-right) var(--palatina-inset-bottom) var(--palatina-inset-left);
-}
-
 .videoOsdBottom {
-    padding-right: var(--palatina-inset-right);
-    padding-bottom: max(var(--palatina-inset-bottom), calc(var(--palatina-player-edge) - 0.556em));
-    padding-left: var(--palatina-inset-left);
+    padding-bottom: max(env(safe-area-inset-bottom), calc(var(--palatina-player-edge) - 0.556em));
     background: linear-gradient(0deg, rgb(var(--palatina-color-background-channel) / 75%), rgb(var(--palatina-color-background-channel) / 0%));
     color: var(--palatina-color-text);
     will-change: auto;
@@ -110,8 +103,8 @@ body:has(> .videoPlayerContainer-onTop) :is(.MuiAppBar-root, .skinHeader:not(.os
 
 .skip-button-container {
     bottom: var(--palatina-popup-bottom, 105px);
-    padding-right: calc(var(--palatina-inset-right) + var(--palatina-player-edge));
-    padding-left: calc(var(--palatina-inset-left) + var(--palatina-player-edge));
+    padding-right: calc(env(safe-area-inset-right) + var(--palatina-player-edge));
+    padding-left: calc(env(safe-area-inset-left) + var(--palatina-player-edge));
     transition: opacity 0.3s, visibility 0.3s;
 }
 

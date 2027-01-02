@@ -1,9 +1,9 @@
 #videoOsdPage .upNextContainer {
-    right: calc(var(--palatina-inset-right) + var(--palatina-player-edge));
-    bottom: max(var(--palatina-inset-bottom), var(--palatina-player-edge));
+    right: calc(env(safe-area-inset-right) + var(--palatina-player-edge));
+    bottom: max(env(safe-area-inset-bottom), var(--palatina-player-edge));
     box-sizing: border-box;
     width: 26rem;
-    max-width: calc(100% - var(--palatina-inset-left) - var(--palatina-inset-right) - 2 * var(--palatina-player-edge));
+    max-width: calc(100% - env(safe-area-inset-left) - env(safe-area-inset-right) - 2 * var(--palatina-player-edge));
     margin: 0;
     padding: 16px;
     border: 1px solid var(--palatina-color-divider);

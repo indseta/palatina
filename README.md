@@ -39,7 +39,7 @@ Add the site to the home screen from the browser's share or install menu. The th
 
 The home screen keeps the name and icon from the moment you add it, so remove it and add it again after a change.
 
-On phones and tablets the video player is always landscape. Where the browser cannot lock the rotation, as on iPhone and iPad, the theme turns the player itself.
+The video player locks to landscape where the system allows it: in the Jellyfin iPhone app (its Rotation Lock setting, on by default) and in Android browsers. iOS does not let web apps lock the rotation, so there the player follows the phone.
 
 ## Layout
 
