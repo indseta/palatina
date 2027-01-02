@@ -217,7 +217,7 @@ function card(client, item, index, options) {
     const mode = layout();
     const art = image(client, item, options);
     const icon = "<span class=\"cardImageIcon material-icons " + (icons[item.Type] ?? "folder") + "\" aria-hidden=\"true\"></span>";
-    const classes = ["card", options.shape + "Card", mode === "desktop" ? "card-hoverable" : "", mode === "tv" ? "show-focus" : "", "card-withuserdata", "palatina-captioned", options.uhd?.(item) ? "palatina-uhd" : ""].filter(Boolean).join(" ");
+    const classes = ["card", options.shape + "Card", mode === "desktop" ? "card-hoverable" : "", mode === "tv" ? "show-focus" : "", "card-withuserdata", "palatina-captioned"].filter(Boolean).join(" ");
     const label = " aria-label=\"" + escape(item.Name) + "\" role=\"img\"";
     const open = "<a href=\"" + route(item.Id, item.ServerId) + "\" data-action=\"link\" class=\"cardImageContainer" + (art?.cover ? " coveredImage" : "") + (art ? "" : " " + tint(item.Name)) + " cardContent itemAction" + (art ? " lazy\" data-src=\"" + art.url + "\"" + (art.blurhash ? " data-blurhash=\"" + art.blurhash + "\"" : "") : "\"") + label + ">";
     const inner = indicators(item) + (art ? "" : icon) + footer(item);

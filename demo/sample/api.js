@@ -298,8 +298,7 @@ function items(query) {
         return shuffle([...catalog.movies, ...catalog.series]);
     }
     if (query.Ids) {
-        const found = query.Ids.split(",").map((id) => catalog.all.get(id)).filter(Boolean);
-        return query.is4K ? found.filter((entry) => parseInt(entry.Id.slice(-1), 16) % 2 === 0) : found;
+        return query.Ids.split(",").map((id) => catalog.all.get(id)).filter(Boolean);
     }
     if (query.Filters === "IsPlayed" && types.includes("Movie")) {
         return shuffle([...catalog.movies, ...catalog.series]);
