@@ -32,6 +32,10 @@
     display: flex;
 }
 
+.palatina-no-fullscreen .videoOsdBottom .btnFullscreen {
+    display: none;
+}
+
 .videoOsdBottom .volumeButtons {
     margin: 0;
 }
