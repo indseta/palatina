@@ -317,6 +317,7 @@ function show(name) {
     }
     [...document.body.childNodes].filter((node) => !leaving?.nodes.includes(node)).forEach((node) => node.remove());
     document.body.prepend(...parse(screen.html).childNodes);
+    document.querySelector(".page:not(.hide)")?.dispatchEvent(new CustomEvent("viewbeforeshow", { bubbles: true }));
     panel.park(screen.kind, (hash) => data.screens[target(hash)] === screen);
     loadBackdrop(kept);
     loadImages(document.body);
