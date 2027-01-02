@@ -35,6 +35,17 @@ export function ordered(client, ids) {
     }).then((result) => ids.map((id) => result.Items.find((item) => item.Id === id)).filter(Boolean));
 }
 
+export function sharp(client, ids) {
+    return get(client, "Items", {
+        userId: client.getCurrentUserId(),
+        Ids: ids.join(","),
+        is4K: true,
+        EnableImages: false,
+        EnableUserData: false,
+        EnableTotalRecordCount: false
+    }).then((result) => new Set(result.Items.map((item) => item.Id)));
+}
+
 function latest(entries) {
     const seen = new Set();
     return entries.sort((a, b) => b.at - a.at).filter((entry) => {

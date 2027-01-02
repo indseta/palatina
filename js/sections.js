@@ -4,14 +4,17 @@ import { fill } from "./shelf.js";
 import { reveal } from "./skeleton.js";
 import { added, newest, ordered, shows, watching } from "./queries.js";
 import { picks, suggestions } from "./suggestions.js";
+import { stamped, stamps } from "./uhd.js";
 
 const wide = {
     shape: "overflowBackdrop",
-    thumb: true
+    thumb: true,
+    uhd: stamped
 };
 const tall = {
     shape: "overflowPortrait",
-    thumb: false
+    thumb: false,
+    uhd: stamped
 };
 const memory = "palatina-empty-rows";
 const mounted = new WeakMap();
@@ -159,6 +162,7 @@ function wake(entry, client) {
     }
     const fetch = () => entry.opened.fetch().then((items) => {
         remember(entry.index, !items.length);
+        stamps(client, entry.section, items);
         return items;
     });
     fill(entry.section, fetch, (items) => cards(client, items, entry.row.card));
